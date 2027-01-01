@@ -1,0 +1,84 @@
+name: Build Android APK & Deploy Website
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-apk"
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & validate all 27 chemistry questions
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate portal content & regenerate icons
+        run: |
+          node tools/validate.js
+          node tools/generate-icons.js
+          node tools/sync-android-assets.js
+
+      - name: Setup Java 17 & Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Setup Android SDK components
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android 35 SDK & build-tools
+        run: |
+          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Build Android APK (Debug / Direct Install)
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SH1222-Chemistry-Android-APK
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Assemble website + downloadable APK bundle
+        run: |
+          mkdir -p _site/downloads
+          cp index.html download.html manifest.webmanifest sw.js _site/
+          cp -r css js data assets _site/
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk _site/downloads/SH1222-Chemistry.apk
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy Website & APK Download Link to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

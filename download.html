@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SH1222 Engineering Chemistry — Download Mobile App &amp; Web Portal</title>
+<meta name="description" content="Access the SH1222 Engineering Chemistry Study Portal online via browser link or download it directly onto Android &amp; iOS phones for 100% offline study.">
+<meta name="theme-color" content="#0284C7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SH1222 Chem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --alt: #f8fafc; --text: #0f172a;
+    --muted: #475569; --border: #cbd5e1; --brand: #0284C7; --brand-dark: #0369a1;
+    --soft: #e0f2fe; --ok-bg: #f0fdf4; --ok-ink: #14532d; --ok-bd: #15803d;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+  body.dark {
+    --bg: #0b1120; --card: #1e293b; --alt: #162032; --text: #f1f5f9;
+    --muted: #cbd5e1; --border: #334155; --brand: #38bdf8; --brand-dark: #0284C7;
+    --soft: #0c2d48; --ok-bg: #052e16; --ok-ink: #dcfce7; --ok-bd: #4ade80;
+    --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    padding: env(safe-area-inset-top) 16px calc(48px + env(safe-area-inset-bottom));
+    transition: background 200ms ease, color 200ms ease;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 0; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
+  .brand strong { font-size: 1.08rem; display: block; line-height: 1.2; }
+  .brand span { font-size: 0.8rem; color: var(--muted); }
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    text-decoration: none; cursor: pointer; min-height: 44px;
+    transition: transform 150ms ease, border-color 150ms ease;
+  }
+  .btn:hover { border-color: var(--brand); transform: translateY(-1px); }
+  .btn-primary { background: var(--brand-dark); border-color: var(--brand-dark); color: #ffffff; }
+  .btn-success { background: #15803d; border-color: #15803d; color: #ffffff; }
+
+  .hero {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 28px; box-shadow: var(--shadow); margin: 8px 0 22px;
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr); gap: 24px; align-items: center;
+  }
+  .pill {
+    display: inline-block; background: var(--soft); color: var(--brand-dark);
+    font-size: 0.78rem; font-weight: 800; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px;
+  }
+  body.dark .pill { color: #7dd3fc; }
+  .hero h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.22; margin-bottom: 10px; }
+  .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 18px; }
+  .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .phone-card {
+    background: linear-gradient(145deg, #0369a1, #1d4ed8); color: #ffffff;
+    border-radius: 16px; padding: 20px; text-align: center;
+  }
+  .phone-card img { width: 76px; height: 76px; border-radius: 18px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); }
+  .phone-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .stat-box { background: rgba(255, 255, 255, 0.16); border-radius: 10px; padding: 8px 6px; font-size: 0.78rem; }
+  .stat-box strong { display: block; font-size: 1.08rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
+  }
+  .card h2 { font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .card p, .card li { font-size: 0.92rem; color: var(--muted); }
+  .card ul, .card ol { padding-left: 20px; }
+
+  .badge { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; width: fit-content; }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-bd); }
+  .badge-info { background: var(--soft); color: var(--brand-dark); }
+  body.dark .badge-info { color: #7dd3fc; }
+
+  .share-box {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 22px;
+  }
+  .url-input {
+    flex: 1; min-width: 220px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--alt); color: var(--text); font-family: monospace; font-size: 0.85rem;
+  }
+  .units-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-top: 8px; }
+  .u-tile {
+    background: var(--alt); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    border-top: 4px solid var(--c, #0284C7);
+  }
+  .u-tile strong { display: block; font-size: 0.92rem; margin-bottom: 2px; }
+  .u-tile span { font-size: 0.8rem; color: var(--muted); }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 24px; }
+  @media (max-width: 780px) {
+    .hero { grid-template-columns: 1fr; padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <div class="brand">
+      <img src="assets/icon-192.png" alt="SH1222 Chemistry Icon">
+      <div>
+        <strong>SH1222 Engineering Chemistry</strong>
+        <span>GCOEA B.Tech Sem 1 &bull; Web Portal + Mobile App</span>
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()">&#127769; Theme</button>
+      <a class="btn btn-primary" href="index.html">&#9654; Open Web App</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="pill">100% Offline Ready &bull; Web + Android + iOS</span>
+      <h1>Study Engineering Chemistry Anywhere &mdash; Via Browser Link or On Your Phone</h1>
+      <p>Use the portal directly in Chrome/Safari via a shareable link, install it straight onto your phone home screen as a fast offline app, or download the native Android APK package.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="index.html">&#127760; Launch Study Portal</a>
+        <button class="btn btn-success" id="pwaInstallBtn" onclick="installPwa()">&#128242; Install Phone App (PWA)</button>
+        <a class="btn" id="apkDownloadBtn" href="downloads/SH1222-Chemistry.apk" download="SH1222-Chemistry.apk">&#128230; Download Android APK</a>
+      </div>
+      <p id="installHint" style="margin-top:10px;font-size:0.84rem;color:var(--muted);"></p>
+    </div>
+
+    <div class="phone-card">
+      <img src="assets/icon-192.png" alt="SH1222 Chemistry App Icon">
+      <h3 style="font-size:1.15rem;">SH1222 Chem App</h3>
+      <p style="color:#e0f2fe;font-size:0.84rem;margin:4px 0 0;">Works completely offline after first load</p>
+      <div class="phone-stats">
+        <div class="stat-box"><strong>27</strong>Full Q&amp;As</div>
+        <div class="stat-box"><strong>34</strong>SVG Figs</div>
+        <div class="stat-box"><strong>5</strong>Units</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <span class="badge badge-ok">Works on Android &amp; iPhone</span>
+      <h2>&#128241; Option A: 1-Tap Phone Install (PWA)</h2>
+      <p>Zero Play Store download needed. Uses this portal’s offline Service Worker (<code>sw.js</code>) so all 27 answers and SVGs work with Wi-Fi / Mobile Data turned OFF.</p>
+      <ol>
+        <li><strong>Android (Chrome / Edge):</strong> Tap <strong>Install Phone App (PWA)</strong> above or open menu <code>&#8942;</code> &rarr; <em>Install app / Add to Home screen</em>.</li>
+        <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share &#8679;</strong> icon &rarr; choose <em>Add to Home Screen</em>.</li>
+      </ol>
+    </article>
+
+    <article class="card">
+      <span class="badge badge-info" id="apkStatusBadge">Checking APK package...</span>
+      <h2>&#129302; Option B: Native Android APK</h2>
+      <p>Standalone offline Android wrapper project inside <code>android-app/</code> (Kotlin WebView with <code>WebViewAssetLoader</code>).</p>
+      <ul>
+        <li>When hosted with the GitHub Actions CI workflow, click <strong>Download Android APK</strong> above to install <code>SH1222-Chemistry.apk</code> directly on Android phones.</li>
+        <li>Or open <code>android-app/</code> in Android Studio &rarr; <em>Build &rarr; Build APK(s)</em>.</li>
+      </ul>
+      <a class="btn" href="downloads/SH1222-Chemistry.apk" download="SH1222-Chemistry.apk">&#11015; Download SH1222-Chemistry.apk</a>
+    </article>
+  </section>
+
+  <section class="share-box">
+    <strong style="font-size:0.94rem;">&#128279; Share Link:</strong>
+    <input class="url-input" id="liveUrlInput" readonly value="">
+    <button class="btn" onclick="copyPortalUrl()">&#128203; Copy</button>
+    <button class="btn btn-primary" onclick="sharePortal()">&#128228; Share to Phone</button>
+    <span id="copyFeedback" style="font-size:0.84rem;color:var(--ok-bd);font-weight:700;"></span>
+  </section>
+
+  <section class="card" style="margin-bottom:18px;">
+    <h2>&#128218; Included Complete Syllabus (27 Six-Mark Questions)</h2>
+    <div class="units-list">
+      <div class="u-tile" style="--c:#0284C7;"><strong>Unit 1: Water Treatment</strong><span>Q1–Q7 &bull; Lime-Soda Calc, Zeolite, Ion-Exchange, Boilers, Chlorination</span></div>
+      <div class="u-tile" style="--c:#C2410C;"><strong>Unit 2: Corrosion &amp; Materials</strong><span>Q8–Q15 &bull; Dry/Wet Corrosion, Design, Hot Dipping, Composites, Refractories</span></div>
+      <div class="u-tile" style="--c:#B45309;"><strong>Unit 3: Fuels &amp; IC Engine</strong><span>Q16–Q19 &bull; Bomb Calorimeter, Dulong, Coal Analysis, FCC, Octane/Cetane</span></div>
+      <div class="u-tile" style="--c:#7C3AED;"><strong>Unit 4: Lubricants</strong><span>Q20–Q22 &bull; Classification, Hydrodynamic/Boundary/EP, Pensky–Martens, VI</span></div>
+      <div class="u-tile" style="--c:#15803D;"><strong>Unit 5: Green Chem &amp; Notes</strong><span>Q23–Q27 &bull; 12 Principles, H2-O2 Fuel Cell, Explosives, Biopolymers, Conductors</span></div>
+    </div>
+  </section>
+
+  <footer>
+    SH1222 Engineering Chemistry Portal &bull; Offline-First PWA &amp; Android Wrapper
+  </footer>
+</div>
+
+<script>
+let deferredPrompt = null;
+const isHttp = /^https?:$/i.test(window.location.protocol);
+const appBaseUrl = isHttp ? new URL('./', window.location.href).href : window.location.href;
+document.getElementById('liveUrlInput').value = isHttp
+  ? appBaseUrl
+  : 'Local preview (publish on GitHub Pages / Netlify / Cloudflare to get your https:// share link)';
+
+try {
+  const prefs = JSON.parse(localStorage.getItem('sh1222_prefs') || '{}');
+  if (prefs.theme === 'dark') document.body.classList.add('dark');
+} catch (e) {}
+
+function toggleTheme() {
+  const isDark = document.body.classList.toggle('dark');
+  try {
+    const p = JSON.parse(localStorage.getItem('sh1222_prefs') || '{}');
+    p.theme = isDark ? 'dark' : 'light';
+    localStorage.setItem('sh1222_prefs', JSON.stringify(p));
+  } catch (e) {}
+}
+
+if ('serviceWorker' in navigator && isHttp) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+window.addEventListener('beforeinstallprompt', (ev) => {
+  ev.preventDefault();
+  deferredPrompt = ev;
+  document.getElementById('installHint').textContent = 'Ready! Tap "Install Phone App (PWA)" to install directly on this device.';
+});
+
+function installPwa() {
+  const hint = document.getElementById('installHint');
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+    return;
+  }
+  if (!isHttp) {
+    hint.textContent = 'Open this page from your hosted HTTPS website link on Chrome/Safari to trigger 1-tap phone installation.';
+  } else {
+    hint.textContent = 'Chrome/Edge: Tap menu (⋮) -> Install App | iPhone Safari: Tap Share (⬆) -> Add to Home Screen.';
+  }
+}
+
+function copyPortalUrl() {
+  const val = isHttp ? appBaseUrl : window.location.href;
+  const fb = document.getElementById('copyFeedback');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(val).then(() => { fb.textContent = 'Link copied!'; }).catch(() => { fb.textContent = val; });
+  } else { fb.textContent = val; }
+}
+
+function sharePortal() {
+  if (navigator.share && isHttp) {
+    navigator.share({
+      title: 'SH1222 Engineering Chemistry Portal',
+      text: 'Access all 27 SH1222 answers, diagrams, quizzes & offline phone app:',
+      url: appBaseUrl
+    }).catch(() => {});
+  } else {
+    copyPortalUrl();
+  }
+}
+
+(function checkApkStatus() {
+  const badge = document.getElementById('apkStatusBadge');
+  if (!isHttp) {
+    badge.textContent = 'Android Studio / GitHub CI Build Ready';
+    return;
+  }
+  fetch('downloads/SH1222-Chemistry.apk', { method: 'HEAD' })
+    .then((r) => {
+      if (r.ok) {
+        badge.className = 'badge badge-ok';
+        badge.textContent = 'APK Ready for Direct Download';
+      } else {
+        badge.textContent = 'Build via GitHub Actions or android-app/';
+      }
+    })
+    .catch(() => { badge.textContent = 'Build via GitHub Actions or android-app/'; });
+})();
+</script>
+</body>
+</html>

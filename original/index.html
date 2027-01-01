@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SH1222 Engineering Chemistry — Master Study Portal</title>
+<style>
+  :root {
+    --bg: #f1f5f9; --card: #ffffff; --primary: #1d4ed8; --primary-light: #dbeafe;
+    --dark: #0f172a; --muted: #475569; --border: #cbd5e1; --trick-bg: #fefce8;
+    --trick-border: #eab308; --trick-text: #713f12; --eq-bg: #f8fafc; --success: #16a34a;
+  }
+  body.dark {
+    --bg: #0f172a; --card: #1e293b; --primary: #60a5fa; --primary-light: #1e3a8a;
+    --dark: #f1f5f9; --muted: #94a3b8; --border: #334155; --trick-bg: #422006;
+    --trick-border: #facc15; --trick-text: #fef08a; --eq-bg: #0f172a; --success: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--dark); display: flex; height: 100vh; overflow: hidden; transition: background 0.2s, color 0.2s; }
+
+  /* Sidebar */
+  .sidebar { width: 340px; background: var(--card); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: transform 0.25s ease; z-index: 20; }
+  .sidebar-header { padding: 14px 16px; background: #1d4ed8; color: #fff; }
+  .sidebar-header h1 { font-size: 1.05rem; font-weight: 700; }
+  .sidebar-header p { font-size: 0.78rem; opacity: 0.92; margin-top: 2px; }
+  .progress-wrap { margin-top: 8px; background: rgba(255,255,255,0.25); height: 6px; border-radius: 99px; overflow: hidden; }
+  .progress-bar { height: 100%; background: #4ade80; width: 0%; transition: width 0.3s; }
+  .progress-text { font-size: 0.72rem; margin-top: 4px; display: flex; justify-content: space-between; }
+
+  .search-box { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .search-box input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; outline: none; background: var(--bg); color: var(--dark); }
+  .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+
+  .unit-tabs { display: flex; gap: 4px; padding: 8px 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; background: var(--bg); }
+  .unit-tab { border: 1px solid var(--border); background: var(--card); color: var(--muted); font-size: 0.74rem; padding: 4px 9px; border-radius: 99px; cursor: pointer; font-weight: 600; }
+  .unit-tab.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+  .q-list { flex: 1; overflow-y: auto; padding: 6px; }
+  .q-btn { width: 100%; text-align: left; background: transparent; border: none; padding: 9px 10px; margin-bottom: 4px; border-radius: 6px; cursor: pointer; display: flex; align-items: flex-start; gap: 8px; border-left: 3px solid transparent; color: var(--dark); }
+  .q-btn:hover { background: var(--bg); }
+  .q-btn.active { background: var(--primary-light); border-left-color: var(--primary); font-weight: 600; }
+  .q-badge { font-size: 0.68rem; background: var(--bg); color: var(--muted); padding: 2px 6px; border-radius: 4px; font-weight: 700; flex-shrink: 0; margin-top: 1px; border: 1px solid var(--border); }
+  .q-btn.active .q-badge { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+  .q-title { font-size: 0.83rem; line-height: 1.32; flex: 1; }
+  .q-done { color: var(--success); font-weight: 800; }
+
+  /* Main Area */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .menu-btn { display: none; background: #1d4ed8; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.85rem; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .action-btn { border: 1px solid var(--border); background: var(--card); color: var(--dark); padding: 6px 11px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+  .action-btn:hover { border-color: var(--primary); }
+  .action-btn.revised { background: #dcfce7; border-color: #16a34a; color: #166534; }
+
+  .content { flex: 1; overflow-y: auto; padding: 24px 32px 70px; max-width: 1000px; width: 100%; margin: 0 auto; }
+  .unit-pill { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+  .content h2 { font-size: 1.42rem; margin-bottom: 14px; line-height: 1.35; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+  .content h3 { font-size: 1.06rem; color: var(--primary); margin: 20px 0 8px; }
+  .content h4 { font-size: 0.96rem; margin: 12px 0 5px; }
+  .content p, .content li { font-size: 0.95rem; line-height: 1.68; margin-bottom: 7px; }
+  .content ul, .content ol { padding-left: 24px; margin-bottom: 12px; }
+
+  .eq { background: var(--eq-bg); border-left: 4px solid var(--primary); padding: 10px 15px; margin: 10px 0 14px; font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.01rem; border-radius: 0 6px 6px 0; overflow-x: auto; border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 0.88rem; background: var(--card); }
+  th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+  th { background: var(--primary-light); color: var(--dark); font-weight: 700; }
+
+  /* Diagram Box (Always Pure White for Exam Sketch Clarity + Click to Zoom) */
+  .diagram-box { background: #ffffff; color: #111827; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 16px; margin: 16px 0 20px; text-align: center; cursor: zoom-in; position: relative; transition: box-shadow 0.2s; }
+  .diagram-box:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+  .diagram-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .diagram-cap { font-size: 0.8rem; color: #475569; font-weight: 600; margin-top: 10px; }
+  .zoom-hint { position: absolute; top: 8px; right: 10px; font-size: 0.7rem; background: #eff6ff; color: #1d4ed8; padding: 2px 8px; border-radius: 99px; font-weight: 600; border: 1px solid #bfdbfe; }
+
+  .trick-box { background: var(--trick-bg); color: var(--trick-text); border: 1.5px solid var(--trick-border); border-left: 5px solid var(--trick-border); border-radius: 6px; padding: 13px 16px; margin-top: 22px; }
+  .trick-box strong { display: block; margin-bottom: 4px; font-size: 0.94rem; }
+
+  .nav-footer { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+  /* Modals (Diagram Zoom & Formula Cheat Sheet) */
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.78); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+  .modal-bg.open { display: flex; }
+  .modal-card { background: #ffffff; color: #111827; border-radius: 10px; max-width: 96vw; max-height: 92vh; width: 920px; overflow: auto; padding: 20px 24px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .modal-close { position: sticky; top: 0; float: right; background: #ef4444; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+  .modal-card svg { width: 100%; height: auto; }
+
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 15; }
+
+  @media (max-width: 840px) {
+    .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); width: 85%; max-width: 320px; }
+    .sidebar.open { transform: translateX(0); }
+    .overlay.show { display: block; }
+    .menu-btn { display: inline-block; }
+    .content { padding: 16px 14px 60px; }
+  }
+  @media print {
+    .sidebar, .topbar, .nav-footer, .zoom-hint { display: none !important; }
+    body, .main, .content { height: auto; overflow: visible; display: block; max-width: 100%; background: #fff !important; color: #000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h1>SH1222 Engineering Chemistry</h1>
+    <p>GCOEA Syllabus • 27 Full 7–8 Mark Answers</p>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text"><span id="progressCount">0 / 27 Revised</span><span id="progressPct">0%</span></div>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search topic, reaction, formula..." oninput="renderList()">
+  </div>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="setUnit('ALL', this)">All</button>
+    <button class="unit-tab" onclick="setUnit('Unit 1', this)">U1</button>
+    <button class="unit-tab" onclick="setUnit('Unit 2', this)">U2</button>
+    <button class="unit-tab" onclick="setUnit('Unit 3', this)">U3</button>
+    <button class="unit-tab" onclick="setUnit('Unit 4', this)">U4</button>
+    <button class="unit-tab" onclick="setUnit('Unit 5', this)">U5</button>
+  </div>
+  <div class="q-list" id="qList"></div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Questions</button>
+    <div class="topbar-actions">
+      <button class="action-btn" onclick="openFormulaModal()">📐 Formula Sheet</button>
+      <button class="action-btn" id="reviseBtn" onclick="toggleRevised()">Mark as Revised ✓</button>
+      <button class="action-btn" onclick="toggleTheme()">🌙 Dark / Light</button>
+      <button class="action-btn" onclick="window.print()">🖨 Print / PDF</button>
+    </div>
+  </div>
+  <div class="content" id="contentArea"></div>
+</main>
+
+<!-- Diagram Zoom Lightbox -->
+<div class="modal-bg" id="zoomModal" onclick="if(event.target===this) closeZoom()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeZoom()">✕ Close</button>
+    <div id="zoomBody" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- One-Click Master Formula Cheat Sheet -->
+<div class="modal-bg" id="formulaModal" onclick="if(event.target===this) closeFormulaModal()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeFormulaModal()">✕ Close</button>
+    <h2 style="margin-bottom:12px; color:#1d4ed8;">SH1222 Master Formula &amp; Exam Cheat Sheet</h2>
+    <table>
+      <tr><th>Topic</th><th>Key Exam Formula / Rule</th></tr>
+      <tr><td><strong>CaCO<sub>3</sub> Equivalent</strong></td><td>Weight of impurity (mg/L) &times; (100 / Mol. Wt. or 2&times;Eq. Wt.)</td></tr>
+      <tr><td><strong>Lime Required</strong></td><td>(74/100) [Temp Ca + 2(Temp Mg) + Perm Mg + CO<sub>2</sub> + Acids + Fe/Al + NaHCO<sub>3</sub> &minus; NaAlO<sub>2</sub>] &times; V &times; (100/%Purity)</td></tr>
+      <tr><td><strong>Soda Required</strong></td><td>(106/100) [Perm Ca + Perm Mg + Acids + Fe/Al &minus; NaHCO<sub>3</sub>] &times; V &times; (100/%Purity)</td></tr>
+      <tr><td><strong>Bomb Calorimeter</strong></td><td>HCV = [ (m<sub>w</sub> + m<sub>e</sub>)(t<sub>2</sub> &minus; t<sub>1</sub>) &minus; (m<sub>wf</sub> &times; CV<sub>wf</sub>) ] / m<sub>f</sub></td></tr>
+      <tr><td><strong>Dulong's Formula</strong></td><td>HCV = (1/100) [ 8080 C + 34500(H &minus; O/8) + 2240 S ] kcal/kg</td></tr>
+      <tr><td><strong>NCV / LCV</strong></td><td>LCV = HCV &minus; (0.09 &times; %H &times; 587) kcal/kg</td></tr>
+      <tr><td><strong>Ultimate Analysis</strong></td><td>%C = (KOH wt &times; 1200)/(W &times; 44) | %H = (CaCl<sub>2</sub> wt &times; 200)/(W &times; 18) | %N = (V&times;N&times;1.4)/W | %S = (BaSO<sub>4</sub> &times; 3200)/(W &times; 233)</td></tr>
+      <tr><td><strong>Atom Economy</strong></td><td>%AE = (Formula Wt. of Desired Product / Sum of Formula Wt. of All Reactants) &times; 100</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Initialize Global Question Store -->
+<script>window.QUESTIONS = [];</script>
+
+<!-- Modular Unit Data Files (Antigravity will populate all 5 files) -->
+<script src="data/unit1.js"></script>
+<script src="data/unit2.js"></script>
+<script src="data/unit3.js"></script>
+<script src="data/unit4.js"></script>
+<script src="data/unit5.js"></script>
+
+<script>
+let currentUnit = 'ALL';
+let currentId = null;
+let revised = JSON.parse(localStorage.getItem('sh1222_master_revised') || '[]');
+
+function updateProgress() {
+  const total = window.QUESTIONS.length || 27;
+  const count = revised.length;
+  const pct = Math.round((count / total) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = `${count} / ${total} Revised`;
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+function setUnit(unit, btn) {
+  currentUnit = unit;
+  document.querySelectorAll('.unit-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderList();
+}
+
+function renderList() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const listEl = document.getElementById('qList');
+  const filtered = window.QUESTIONS.filter(item => {
+    const unitOk = currentUnit === 'ALL' || item.unit === currentUnit;
+    const textOk = !q || (item.title + ' ' + (item.keywords || '') + ' ' + item.code + ' ' + item.unit).toLowerCase().includes(q);
+    return unitOk && textOk;
+  });
+  if (!filtered.length) {
+    listEl.innerHTML = '<p style="padding:14px;font-size:0.85rem;color:var(--muted);">No matching questions loaded yet.</p>';
+    return;
+  }
+  listEl.innerHTML = filtered.map(item => `
+    <button class="q-btn ${item.id === currentId ? 'active' : ''}" onclick="selectQuestion(${item.id})">
+      <span class="q-badge">${item.code}</span>
+      <span class="q-title">${item.title}</span>
+      ${revised.includes(item.id) ? '<span class="q-done">✓</span>' : ''}
+    </button>
+  `).join('');
+}
+
+function selectQuestion(id) {
+  currentId = id;
+  const item = window.QUESTIONS.find(x => x.id === id);
+  if (!item) return;
+  const idx = window.QUESTIONS.findIndex(x => x.id === id);
+  const prevId = idx > 0 ? window.QUESTIONS[idx - 1].id : null;
+  const nextId = idx < window.QUESTIONS.length - 1 ? window.QUESTIONS[idx + 1].id : null;
+
+  const isRev = revised.includes(id);
+  const rBtn = document.getElementById('reviseBtn');
+  rBtn.className = isRev ? 'action-btn revised' : 'action-btn';
+  rBtn.textContent = isRev ? 'Revised ✓' : 'Mark as Revised ✓';
+
+  document.getElementById('contentArea').innerHTML = `
+    <span class="unit-pill">${item.unit} • ${item.code}</span>
+    <h2>${item.title}</h2>
+    ${item.diagram ? `<div class="diagram-box" onclick="openZoom(this)"><span class="zoom-hint">🔍 Click to Zoom</span>${item.diagram}<div class="diagram-cap">${item.cap || ''}</div></div>` : ''}
+    ${item.body}
+    <div class="trick-box">${item.trick}</div>
+    <div class="nav-footer">
+      <button class="action-btn" ${prevId ? `onclick="selectQuestion(${prevId})"` : 'disabled style="opacity:0.4"'}>&larr; Previous Question</button>
+      <button class="action-btn" ${nextId ? `onclick="selectQuestion(${nextId})"` : 'disabled style="opacity:0.4"'}>Next Question &rarr;</button>
+    </div>
+  `;
+  document.getElementById('contentArea').scrollTop = 0;
+  renderList();
+  if (window.innerWidth <= 840) toggleSidebar(false);
+}
+
+function toggleRevised() {
+  if (currentId === null) return;
+  if (revised.includes(currentId)) revised = revised.filter(x => x !== currentId);
+  else revised.push(currentId);
+  localStorage.setItem('sh1222_master_revised', JSON.stringify(revised));
+  updateProgress();
+  selectQuestion(currentId);
+}
+
+function toggleTheme() { document.body.classList.toggle('dark'); }
+function openZoom(el) {
+  const clone = el.cloneNode(true);
+  const hint = clone.querySelector('.zoom-hint');
+  if (hint) hint.remove();
+  document.getElementById('zoomBody').innerHTML = clone.innerHTML;
+  document.getElementById('zoomModal').classList.add('open');
+}
+function closeZoom() { document.getElementById('zoomModal').classList.remove('open'); }
+function openFormulaModal() { document.getElementById('formulaModal').classList.add('open'); }
+function closeFormulaModal() { document.getElementById('formulaModal').classList.remove('open'); }
+
+function toggleSidebar(force) {
+  const sb = document.getElementById('sidebar');
+  const ov = document.getElementById('overlay');
+  const open = force !== undefined ? force : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  ov.classList.toggle('show', open);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  updateProgress();
+  if (window.QUESTIONS.length > 0) selectQuestion(window.QUESTIONS[0].id);
+  else document.getElementById('contentArea').innerHTML = '<h2>Waiting for data/unit1.js – unit5.js</h2><p>Run the Master Prompt in Antigravity IDE to populate all 27 full-length answers and textbook-grade SVG diagrams.</p>';
+});
+</script>
+</body>
+</html>

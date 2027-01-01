@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SH1222 Engineering Chemistry — Master Study Portal</title>
+<meta name="description" content="Offline-ready B.Tech Semester 1 Engineering Chemistry study portal &amp; mobile app (GCOEA SH1222): 27 complete 6-mark answers, 34 interactive diagrams, Lime-Soda calculator &amp; mock exams.">
+<meta name="theme-color" content="#0284C7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SH1222 Chem">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="theme-light" data-unit="Unit 1">
+
+<div class="overlay" id="overlay" onclick="window.toggleSidebar(false)"></div>
+
+<aside class="sidebar" id="sidebar" aria-label="Question Navigation">
+  <div class="sidebar-header" id="sidebarHeader">
+    <div class="brand-row">
+      <div>
+        <h1>SH1222 Chemistry</h1>
+        <p>B.Tech Sem 1 &bull; 27 Questions (6 Marks)</p>
+      </div>
+      <button class="home-chip" onclick="window.showDashboard()" title="Go to Home Dashboard">&#127968; Home</button>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-text">
+      <span id="progressCount">0 / 27 Revised</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input type="search" id="searchInput" placeholder="Search full answers, equations... ( / )" oninput="window.renderList(); window.refreshHighlight();" aria-label="Search full answers">
+  </div>
+
+  <div class="unit-tabs" id="unitTabs">
+    <button class="unit-tab active" data-unit="ALL" onclick="window.setUnit('ALL', this)">All</button>
+    <button class="unit-tab" data-unit="Unit 1" onclick="window.setUnit('Unit 1', this)">U1</button>
+    <button class="unit-tab" data-unit="Unit 2" onclick="window.setUnit('Unit 2', this)">U2</button>
+    <button class="unit-tab" data-unit="Unit 3" onclick="window.setUnit('Unit 3', this)">U3</button>
+    <button class="unit-tab" data-unit="Unit 4" onclick="window.setUnit('Unit 4', this)">U4</button>
+    <button class="unit-tab" data-unit="Unit 5" onclick="window.setUnit('Unit 5', this)">U5</button>
+    <button class="unit-tab" data-unit="BOOKMARKED" onclick="window.setUnit('BOOKMARKED', this)">&#9733; Saved</button>
+    <button class="unit-tab" data-unit="DUE" id="dueTabBtn" onclick="window.setUnit('DUE', this)">Due (0)</button>
+  </div>
+
+  <div class="q-list" id="qList"></div>
+
+  <div class="sidebar-footer">
+    <button class="action-btn" onclick="window.openBackupModal()">&#128190; Export / Import</button>
+    <button class="action-btn" onclick="window.openMockModal()">&#9201; Mock Test</button>
+  </div>
+</aside>
+
+<main class="main" id="mainPane">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="window.toggleSidebar()">&#9776; Menu</button>
+      <button class="action-btn" onclick="window.showDashboard()">&#127968; Home</button>
+      <button class="action-btn" id="recallBtn" onclick="window.toggleRecallMode()">&#129504; Recall</button>
+      <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas &amp; Calc</button>
+      <button class="action-btn" onclick="window.openFlashcardsModal()">&#127183; Flashcards</button>
+      <button class="action-btn" onclick="window.openQuizModal()">&#128221; Unit Quiz</button>
+      <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; Mobile App / Link</button>
+    </div>
+    <div class="topbar-actions">
+      <div class="font-controls" role="group" aria-label="Text size">
+        <button class="action-btn font-btn" onclick="window.adjustFont(-1)" title="Smaller text">A-</button>
+        <button class="action-btn font-btn" onclick="window.adjustFont(0)" title="Default text">A</button>
+        <button class="action-btn font-btn" onclick="window.adjustFont(1)" title="Larger text">A+</button>
+      </div>
+      <button class="action-btn" id="themeBtn" onclick="window.cycleTheme()">&#9728; Light</button>
+      <div class="print-menu-wrap">
+        <button class="action-btn" onclick="window.togglePrintMenu(event)">&#128424; Print &#9662;</button>
+        <div class="print-menu" id="printMenu">
+          <button onclick="window.printScope('current')">Print Current Question</button>
+          <button onclick="window.printScope('unit')">Print Current Unit</button>
+          <button onclick="window.printScope('all')">Print All Questions</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspaceArea"></div>
+  <div class="print-container" id="printArea" aria-hidden="true"></div>
+</main>
+
+<!-- Zoom Lightbox -->
+<div class="modal-bg" id="zoomModal" onclick="if(event.target===this) window.closeModal('zoomModal')">
+  <div class="modal-card modal-zoom">
+    <div class="modal-head">
+      <strong id="zoomTitle">Diagram Preview</strong>
+      <div class="zoom-controls">
+        <button class="action-btn" id="zoomModeBtn" onclick="window.toggleZoomSketch()">Exam Sketch</button>
+        <button class="action-btn" id="zoomLabelBtn" onclick="window.toggleZoomLabels()">Hide Labels</button>
+        <button class="action-btn" id="zoomAnimBtn" onclick="window.toggleFlowPause()">Pause Flow</button>
+        <button class="action-btn" onclick="window.downloadZoomPng()">Download PNG</button>
+        <button class="modal-close" onclick="window.closeModal('zoomModal')">&#10005; Close</button>
+      </div>
+    </div>
+    <div id="zoomBody" class="svg-stage"></div>
+    <p class="diagram-cap" id="zoomCap"></p>
+  </div>
+</div>
+
+<!-- Formula Sheet + Lime-Soda Calculator Modal -->
+<div class="modal-bg" id="formulaModal" onclick="if(event.target===this) window.closeModal('formulaModal')">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div class="modal-tabs">
+        <button class="diag-btn active" id="ftab-formulas" onclick="window.switchFormulaTab('formulas')">&#128208; Formula &amp; Reaction Sheet</button>
+        <button class="diag-btn" id="ftab-calc" onclick="window.switchFormulaTab('calc')">&#129518; Lime-Soda Step Calculator</button>
+      </div>
+      <button class="modal-close" onclick="window.closeModal('formulaModal')">&#10005; Close</button>
+    </div>
+    <div id="formulaTabBody"></div>
+    <div id="calcTabBody" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- Flashcards Modal -->
+<div class="modal-bg" id="flashModal" onclick="if(event.target===this) window.closeModal('flashModal')">
+  <div class="modal-card modal-narrow">
+    <div class="modal-head">
+      <strong id="flashHeader">Flashcards &amp; Spaced Revision</strong>
+      <button class="modal-close" onclick="window.closeModal('flashModal')">&#10005; Close</button>
+    </div>
+    <div id="flashBody"></div>
+  </div>
+</div>
+
+<!-- Unit Quiz Modal -->
+<div class="modal-bg" id="quizModal" onclick="if(event.target===this) window.closeModal('quizModal')">
+  <div class="modal-card modal-narrow">
+    <div class="modal-head">
+      <strong id="quizHeader">Unit Practice Quiz</strong>
+      <button class="modal-close" onclick="window.closeModal('quizModal')">&#10005; Close</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- Timed Mock Test Modal -->
+<div class="modal-bg" id="mockModal" onclick="if(event.target===this) window.closeModal('mockModal')">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong>Timed Exam Mock Test</strong>
+      <button class="modal-close" onclick="window.closeModal('mockModal')">&#10005; Close</button>
+    </div>
+    <div id="mockBody"></div>
+  </div>
+</div>
+
+<!-- Export / Import Backup Modal -->
+<div class="modal-bg" id="backupModal" onclick="if(event.target===this) window.closeModal('backupModal')">
+  <div class="modal-card modal-narrow">
+    <div class="modal-head">
+      <strong>Backup &amp; Restore Progress</strong>
+      <button class="modal-close" onclick="window.closeModal('backupModal')">&#10005; Close</button>
+    </div>
+    <div id="backupBody">
+      <p>Export your revised questions, spaced-revision schedule, bookmarks, personal notes, and exam date to a JSON file, or restore a previous backup.</p>
+      <div class="backup-actions">
+        <button class="action-btn btn-primary" onclick="window.exportProgressFile()">&#11015; Download Progress (.json)</button>
+        <label class="action-btn" style="cursor:pointer;">
+          &#11014; Import Progress (.json)
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none;" onchange="window.importProgressFile(event)">
+        </label>
+      </div>
+      <p id="backupStatus" style="margin-top:10px; font-size:0.88rem; color:var(--muted);"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile App Install, APK Download & Share Link Modal -->
+<div class="modal-bg" id="appModal" onclick="if(event.target===this) window.closeModal('appModal')">
+  <div class="modal-card modal-narrow">
+    <div class="modal-head">
+      <strong>&#128241; Phone App, Website Link &amp; APK Download</strong>
+      <button class="modal-close" onclick="window.closeModal('appModal')">&#10005; Close</button>
+    </div>
+    <div id="appModalBody"></div>
+  </div>
+</div>
+
+<script>window.QUESTIONS = [];</script>
+<script src="data/q01.js"></script>
+<script src="data/q02.js"></script>
+<script src="data/q03.js"></script>
+<script src="data/q04.js"></script>
+<script src="data/q05.js"></script>
+<script src="data/q06.js"></script>
+<script src="data/q07.js"></script>
+<script src="data/q08.js"></script>
+<script src="data/q09.js"></script>
+<script src="data/q10.js"></script>
+<script src="data/q11.js"></script>
+<script src="data/q12.js"></script>
+<script src="data/q13.js"></script>
+<script src="data/q14.js"></script>
+<script src="data/q15.js"></script>
+<script src="data/q16.js"></script>
+<script src="data/q17.js"></script>
+<script src="data/q18.js"></script>
+<script src="data/q19.js"></script>
+<script src="data/q20.js"></script>
+<script src="data/q21.js"></script>
+<script src="data/q22.js"></script>
+<script src="data/q23.js"></script>
+<script src="data/q24.js"></script>
+<script src="data/q25.js"></script>
+<script src="data/q26.js"></script>
+<script src="data/q27.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

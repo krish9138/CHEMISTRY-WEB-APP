@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.SH1222Chemistry" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorPrimaryDark">@color/brand_dark</item>
+        <item name="android:statusBarColor">@color/brand_blue</item>
+    </style>
+</resources>

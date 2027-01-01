@@ -1,0 +1,7 @@
+dist/
+.cloudflare/
+.env
+.env.*
+node_modules/
+*.keystore
+*.jks
