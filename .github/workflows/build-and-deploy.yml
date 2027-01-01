@@ -79,13 +79,13 @@ jobs:
           if gh release view apk-latest >/dev/null 2>&1; then
             gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
             gh release edit apk-latest \
-              --title "SH1222 & ME1308 Study Portal Android APK (v2.0.1)" \
-              --notes "Auto-built offline Android APK (v2.0.1) with mobile topbar & scroll fix, containing SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs)."
+              --title "SH1222 & ME1308 Study Portal Android APK (v2.1.0)" \
+              --notes "Auto-built offline Android APK (v2.1.0) with Android 15 insets fix, smooth single-container scrolling, instant cross-subject search (71 Qs), and Scroll-to-Top pill."
           else
             gh release create apk-latest build-apk/SH1222-Chemistry.apk \
               --target "${{ github.sha }}" \
-              --title "SH1222 & ME1308 Study Portal Android APK (v2.0.1)" \
-              --notes "Auto-built offline Android APK (v2.0.1) with mobile topbar & scroll fix, containing SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs)."
+              --title "SH1222 & ME1308 Study Portal Android APK (v2.1.0)" \
+              --notes "Auto-built offline Android APK (v2.1.0) with Android 15 insets fix, smooth single-container scrolling, instant cross-subject search (71 Qs), and Scroll-to-Top pill."
           fi
 
   deploy_pages:

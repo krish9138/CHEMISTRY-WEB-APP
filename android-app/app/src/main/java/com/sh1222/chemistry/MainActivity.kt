@@ -13,6 +13,8 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.provider.MediaStore
 import android.util.Base64
+import android.view.View
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -21,15 +23,21 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.FrameLayout
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.webkit.WebViewAssetLoader
 import java.nio.charset.StandardCharsets
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var rootLayout: FrameLayout
     private lateinit var webView: WebView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingBytes: ByteArray? = null
@@ -60,10 +68,50 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.statusBarColor = Color.parseColor("#0284C7")
+        // Android 15 (targetSdk 35) safe edge-to-edge handling with explicit system bar & IME insets
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        val initialBarColor = Color.parseColor("#0284C7")
+        @Suppress("DEPRECATION")
+        window.statusBarColor = initialBarColor
+        @Suppress("DEPRECATION")
+        window.navigationBarColor = Color.parseColor("#0f172a")
 
-        webView = WebView(this)
-        setContentView(webView)
+        rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(initialBarColor)
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+
+        webView = WebView(this).apply {
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+            overScrollMode = View.OVER_SCROLL_NEVER
+            isHorizontalScrollBarEnabled = false
+            isVerticalScrollBarEnabled = true
+            isScrollContainer = true
+        }
+
+        rootLayout.addView(webView)
+        setContentView(rootLayout)
+
+        // Apply crisp system bar, notch/cutout & keyboard padding so content never slides under bars
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { view, windowInsets ->
+            val insets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout() or
+                    WindowInsetsCompat.Type.ime()
+            )
+            view.setPadding(insets.left, insets.top, insets.right, insets.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
+
+        val insetsController = WindowInsetsControllerCompat(window, rootLayout)
+        insetsController.isAppearanceLightStatusBars = false
+        insetsController.isAppearanceLightNavigationBars = false
 
         val assetLoader = WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
@@ -74,7 +122,10 @@ class MainActivity : AppCompatActivity() {
             domStorageEnabled = true
             allowFileAccess = false
             allowContentAccess = true
-            builtInZoomControls = true
+            // Keep pinch-zoom disabled on page body so vertical touch scrolling stays buttery smooth
+            // (Users have A-/A/A+ text scaling and the full-screen Diagram Zoom modal.)
+            setSupportZoom(false)
+            builtInZoomControls = false
             displayZoomControls = false
             useWideViewPort = true
             loadWithOverviewMode = true
@@ -168,6 +219,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     inner class AndroidBridge {
+        @JavascriptInterface
+        fun setThemeColor(hex: String) {
+            runOnUiThread {
+                try {
+                    val color = Color.parseColor(hex)
+                    rootLayout.setBackgroundColor(color)
+                    @Suppress("DEPRECATION")
+                    window.statusBarColor = color
+                } catch (_: Exception) {
+                    // Ignore malformed color values
+                }
+            }
+        }
+
         @JavascriptInterface
         fun saveFile(filename: String, mimeType: String, payload: String, isBase64: Boolean) {
             val bytes = try {

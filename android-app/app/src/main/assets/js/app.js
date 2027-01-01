@@ -212,6 +212,9 @@
     document.title = c.docTitle;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', c.themeColor);
+    if (window.AndroidBridge && window.AndroidBridge.setThemeColor) {
+      try { window.AndroidBridge.setThemeColor(c.themeColor); } catch (e) {}
+    }
 
     document.querySelectorAll('.me-switch-btn').forEach(btn => {
       btn.classList.toggle('active', btn.getAttribute('data-subj') === currentSubject);
@@ -387,11 +390,189 @@
     });
   }
 
+  let searchDebounce = null;
+  let globalSearchScope = 'ALL';
+
+  function updateSidebarClearBtn() {
+    const val = (document.getElementById('searchInput')?.value || '').trim();
+    document.getElementById('sidebarSearchClear')?.classList.toggle('show', val.length > 0);
+  }
+
+  window.onSidebarSearchInput = function () {
+    updateSidebarClearBtn();
+    window.renderList();
+    if (searchDebounce) clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => { window.refreshHighlight(); }, 250);
+  };
+
+  window.clearSidebarSearch = function () {
+    const el = document.getElementById('searchInput');
+    if (el) el.value = '';
+    updateSidebarClearBtn();
+    window.renderList();
+    window.refreshHighlight();
+  };
+
   window.refreshHighlight = function () {
     if (currentView === 'question' && currentId !== null) {
-      window.selectQuestion(currentId, false);
+      const area = document.getElementById('workspaceArea');
+      if (!area) return;
+      // Strip old search marks without destroying scroll position, TTS, or diagram state
+      area.querySelectorAll('mark.search-hit').forEach(mk => {
+        const txt = document.createTextNode(mk.textContent || '');
+        mk.parentNode.replaceChild(txt, mk);
+      });
+      if (area.normalize) area.normalize();
+      const q = (document.getElementById('searchInput')?.value || '').trim();
+      if (q) highlightMatches(area, q);
     } else if (currentView === 'home' && tricksOnlyMode) {
       window.showDashboard(false);
+    }
+  };
+
+  function buildSnippet(item, query) {
+    const plain = [
+      item.keywords || '',
+      (item.memory && item.memory.mnemonic) || '',
+      ...(item.sections || []).map(s => stripHtml(s.html))
+    ].join(' • ').replace(/\s+/g, ' ').trim();
+    const low = plain.toLowerCase();
+    const qLow = query.toLowerCase();
+    const pos = low.indexOf(qLow);
+    if (pos === -1) return plain.slice(0, 115) + (plain.length > 115 ? '…' : '');
+    const start = Math.max(0, pos - 38);
+    const end = Math.min(plain.length, pos + qLow.length + 72);
+    const raw = (start > 0 ? '…' : '') + plain.slice(start, end) + (end < plain.length ? '…' : '');
+    const escHtml = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const escRe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return escHtml.replace(new RegExp(`(${escRe})`, 'gi'), '<mark class="search-hit">$1</mark>');
+  }
+
+  function syncScrollLock() {
+    const anyModal = !!document.querySelector('.modal-bg.open');
+    const sbOpen = !!document.getElementById('sidebar')?.classList.contains('open');
+    document.body.classList.toggle('scroll-locked', anyModal || sbOpen);
+  }
+
+  window.openSearchModal = function (prefill) {
+    const modal = document.getElementById('searchModal');
+    if (!modal) return;
+    modal.classList.add('open');
+    syncScrollLock();
+    const inp = document.getElementById('globalSearchInput');
+    if (inp) {
+      if (typeof prefill === 'string') inp.value = prefill;
+      window.runGlobalSearch(inp.value);
+      setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+    }
+  };
+
+  window.clearGlobalSearch = function () {
+    const inp = document.getElementById('globalSearchInput');
+    if (inp) { inp.value = ''; try { inp.focus(); } catch (e) {} }
+    window.runGlobalSearch('');
+  };
+
+  window.setGlobalSearchScope = function (scope) {
+    globalSearchScope = scope || 'ALL';
+    ['ALL', 'chem', 'me'].forEach(k => {
+      document.getElementById(`gscope-${k}`)?.classList.toggle('active', k === globalSearchScope);
+    });
+    window.runGlobalSearch(document.getElementById('globalSearchInput')?.value || '');
+  };
+
+  window.runGlobalSearch = function (rawQuery) {
+    const q = (rawQuery || '').trim();
+    const qLow = q.toLowerCase();
+    document.getElementById('globalSearchClear')?.classList.toggle('show', q.length > 0);
+    const out = document.getElementById('globalSearchResults');
+    if (!out) return;
+
+    const chemQs = (window.QUESTIONS || []).map(item => ({ subj: 'chem', label: 'Chem', item }));
+    const meQs = (window.ME_QUESTIONS || []).map(item => ({ subj: 'me', label: 'ME1308', item }));
+    const allCount = chemQs.length + meQs.length;
+    const gAll = document.getElementById('gscope-ALL');
+    const gChem = document.getElementById('gscope-chem');
+    const gMe = document.getElementById('gscope-me');
+    if (gAll) gAll.textContent = `All (${allCount})`;
+    if (gChem) gChem.textContent = `Chemistry (${chemQs.length})`;
+    if (gMe) gMe.textContent = `ME1308 (${meQs.length})`;
+
+    if (!qLow) {
+      const quick = ['Hardness', 'Lime-Soda', 'Zeolite', 'Corrosion', 'Dulong', 'McLeod', 'Bourdon', 'Rotameter', 'Thermocouple', 'Pyrometer', 'Stroboscope'];
+      out.innerHTML = `
+        <p style="font-size:0.86rem;color:var(--muted);margin:4px 0;">Search across <strong>${allCount} questions</strong> (titles, definitions, formulas, mnemonics &amp; keywords), or tap a popular exam topic:</p>
+        <div class="gsearch-chips">
+          ${quick.map(t => `<button class="gsearch-chip" onclick="window.openSearchModal('${t}')">${t}</button>`).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    let pool = [];
+    if (globalSearchScope === 'ALL' || globalSearchScope === 'chem') pool = pool.concat(chemQs);
+    if (globalSearchScope === 'ALL' || globalSearchScope === 'me') pool = pool.concat(meQs);
+
+    const hits = [];
+    pool.forEach(entry => {
+      const it = entry.item;
+      const hay = getSearchText(it);
+      if (hay.includes(qLow)) {
+        let score = 0;
+        if ((it.code || '').toLowerCase().includes(qLow)) score += 100;
+        if ((it.title || '').toLowerCase().includes(qLow)) score += 60;
+        if ((it.keywords || '').toLowerCase().includes(qLow)) score += 30;
+        if ((it.memory && it.memory.mnemonic || '').toLowerCase().includes(qLow)) score += 20;
+        hits.push({ ...entry, score });
+      }
+    });
+    hits.sort((a, b) => b.score - a.score);
+
+    if (!hits.length) {
+      out.innerHTML = `<p style="padding:14px;font-size:0.88rem;color:var(--muted);">No matches found for <strong>${q.replace(/</g, '&lt;')}</strong>. Try a shorter keyword like <em>boiler</em>, <em>strain</em>, or <em>RTD</em>.</p>`;
+      return;
+    }
+
+    out.innerHTML = hits.slice(0, 40).map(h => {
+      const it = h.item;
+      const escTitle = it.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const escRe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const hiTitle = escTitle.replace(new RegExp(`(${escRe})`, 'gi'), '<mark class="search-hit">$1</mark>');
+      return `
+        <button class="gsearch-item subj-${h.subj}" onclick="window.openSearchResult('${h.subj}', ${idArg(it.id)}, '${encodeURIComponent(q)}')">
+          <div class="gsearch-head">
+            <span class="gsearch-subj-pill">${h.label}</span>
+            <span class="q-badge">${it.code}</span>
+            <span style="font-size:0.74rem;color:var(--muted);">${it.unit}</span>
+          </div>
+          <strong style="font-size:0.93rem;">${hiTitle}</strong>
+          <span class="gsearch-snippet">${buildSnippet(it, q)}</span>
+        </button>
+      `;
+    }).join('');
+  };
+
+  window.openSearchResult = function (subj, id, encodedQuery) {
+    const q = decodeURIComponent(encodedQuery || '');
+    window.closeModal('searchModal');
+    if (subj !== currentSubject) {
+      currentSubject = subj;
+      safeWrite(SUBJECT_KEY, subj);
+      currentUnit = 'ALL';
+      applySubjectChrome();
+      updateProgress();
+    }
+    const sbInput = document.getElementById('searchInput');
+    if (sbInput) sbInput.value = q;
+    updateSidebarClearBtn();
+    window.selectQuestion(id, true);
+  };
+
+  window.scrollToTop = function () {
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { try { window.scrollTo(0, 0); } catch (_) {} }
+    const ws = document.getElementById('workspaceArea');
+    if (ws && ws.scrollTop > 0) {
+      try { ws.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { ws.scrollTop = 0; }
     }
   };
 
@@ -1529,6 +1710,7 @@
   window.closeModal = function (id) {
     if (id === 'mockModal' && mockTimer) clearInterval(mockTimer);
     document.getElementById(id)?.classList.remove('open');
+    syncScrollLock();
   };
 
   window.toggleSidebar = function (force) {
@@ -1537,11 +1719,22 @@
     const open = force !== undefined ? force : !sb.classList.contains('open');
     sb.classList.toggle('open', open);
     ov.classList.toggle('show', open);
+    syncScrollLock();
   };
 
   window.togglePrintMenu = function (ev) {
     if (ev) ev.stopPropagation();
-    document.getElementById('printMenu').classList.toggle('open');
+    const menu = document.getElementById('printMenu');
+    if (!menu) return;
+    const isOpen = menu.classList.toggle('open');
+    if (isOpen && window.innerWidth <= 860 && ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect) {
+      const rect = ev.currentTarget.getBoundingClientRect();
+      menu.style.top = Math.round(rect.bottom + 6) + 'px';
+      menu.style.right = '10px';
+    } else if (menu.style) {
+      menu.style.top = '';
+      menu.style.right = '';
+    }
   };
 
   window.printScope = function (scope) {
@@ -1584,18 +1777,21 @@
     return null;
   }
 
-  // Swipe gestures on mobile
-  let touchX = 0, touchY = 0;
+  // Swipe gestures on mobile (ignore scrollable regions & controls so vertical/horizontal scroll never jumps questions)
+  let touchX = 0, touchY = 0, touchBlocked = false;
   document.addEventListener('touchstart', ev => {
-    if (!ev.touches || !ev.touches.length) return;
+    if (!ev.touches || ev.touches.length !== 1) { touchBlocked = true; return; }
+    const t = ev.target;
+    touchBlocked = !!(t && t.closest && t.closest('.topbar, .sidebar, .modal-bg, .table-wrap, .me-eq, .eq, .block-eq, .svg-stage, .diagram-toolbar, input, textarea, select, button'));
     touchX = ev.touches[0].clientX;
     touchY = ev.touches[0].clientY;
   }, { passive: true });
   document.addEventListener('touchend', ev => {
-    if (currentView !== 'question' || !ev.changedTouches || !ev.changedTouches.length) return;
+    if (touchBlocked || currentView !== 'question' || !ev.changedTouches || !ev.changedTouches.length) return;
+    if (document.querySelector('.modal-bg.open') || document.getElementById('sidebar')?.classList.contains('open')) return;
     const dx = ev.changedTouches[0].clientX - touchX;
     const dy = ev.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 70 && Math.abs(dy) < 50) {
+    if (Math.abs(dx) > 105 && Math.abs(dy) < 35 && Math.abs(dx) > Math.abs(dy) * 2.5) {
       const qs = qsAll();
       const idx = qs.findIndex(q => q.id === currentId);
       if (dx < 0 && idx < qs.length - 1) window.selectQuestion(qs[idx + 1].id);
@@ -1607,12 +1803,17 @@
 
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') {
-      ['zoomModal', 'formulaModal', 'flashModal', 'quizModal', 'mockModal', 'backupModal', 'appModal'].forEach(id => window.closeModal(id));
+      ['searchModal', 'zoomModal', 'formulaModal', 'flashModal', 'quizModal', 'mockModal', 'backupModal', 'appModal'].forEach(id => window.closeModal(id));
+      return;
+    }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
+      ev.preventDefault();
+      window.openSearchModal();
       return;
     }
     if (ev.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
       ev.preventDefault();
-      document.getElementById('searchInput')?.focus();
+      window.openSearchModal();
       return;
     }
     if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement.tagName)) return;
@@ -1769,5 +1970,17 @@
 
     if (r && r.type === 'question') window.selectQuestion(r.id, false);
     else window.showDashboard(false);
+
+    // Floating Scroll-to-Top button visibility (works on both mobile document scroll & desktop workspace scroll)
+    const topBtn = document.getElementById('scrollTopBtn');
+    const ws = document.getElementById('workspaceArea');
+    const updateTopBtn = () => {
+      if (!topBtn) return;
+      const y = Math.max(window.scrollY || 0, ws ? ws.scrollTop : 0);
+      topBtn.classList.toggle('visible', y > 360);
+    };
+    window.addEventListener('scroll', updateTopBtn, { passive: true });
+    if (ws && ws.addEventListener) ws.addEventListener('scroll', updateTopBtn, { passive: true });
+    updateTopBtn();
   });
 })();

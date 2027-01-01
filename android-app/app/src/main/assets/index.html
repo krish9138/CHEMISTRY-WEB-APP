@@ -35,7 +35,10 @@
   </div>
 
   <div class="search-box">
-    <input type="search" id="searchInput" placeholder="Search full answers, equations... ( / )" oninput="window.renderList(); window.refreshHighlight();" aria-label="Search full answers">
+    <div class="search-box-wrap">
+      <input type="search" id="searchInput" placeholder="Filter sidebar questions... ( / )" oninput="window.onSidebarSearchInput()" aria-label="Search full answers">
+      <button class="search-clear-btn" id="sidebarSearchClear" onclick="window.clearSidebarSearch()" title="Clear search" aria-label="Clear search">&times;</button>
+    </div>
   </div>
 
   <div class="unit-tabs" id="unitTabs">
@@ -71,6 +74,7 @@
         <button class="me-switch-btn active" data-subj="chem" onclick="window.switchSubject('chem')">Engineering Chemistry</button>
         <button class="me-switch-btn" data-subj="me" onclick="window.switchSubject('me')">Mechanical Measurements (ME1308)</button>
       </div>
+      <button class="topbar-search-btn" id="topbarSearchBtn" onclick="window.openSearchModal()" title="Search all 71 questions ( / or Ctrl+K )" aria-label="Search all questions">&#128269; Search</button>
     </div>
     <div class="topbar-strip">
       <div class="topbar-left">
@@ -191,6 +195,29 @@
     </div>
   </div>
 </div>
+
+<!-- Global Instant Search Modal (Across Both Subjects: 71 Questions) -->
+<div class="modal-bg" id="searchModal" onclick="if(event.target===this) window.closeModal('searchModal')">
+  <div class="modal-card modal-narrow gsearch-modal">
+    <div class="modal-head">
+      <strong>&#128269; Instant Search (Chemistry + ME1308)</strong>
+      <button class="modal-close" onclick="window.closeModal('searchModal')">&#10005; Close</button>
+    </div>
+    <div class="search-box-wrap" style="margin-bottom:10px;">
+      <input type="search" id="globalSearchInput" class="gsearch-input" placeholder="Type any topic, formula, reaction, device... (e.g. McLeod, Lime-Soda)" oninput="window.runGlobalSearch(this.value)" aria-label="Global search">
+      <button class="search-clear-btn" id="globalSearchClear" onclick="window.clearGlobalSearch()" title="Clear" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="gsearch-scopes" role="group" aria-label="Search scope">
+      <button class="unit-tab active" data-gscope="ALL" id="gscope-ALL" onclick="window.setGlobalSearchScope('ALL')">All (71)</button>
+      <button class="unit-tab" data-gscope="chem" id="gscope-chem" onclick="window.setGlobalSearchScope('chem')">Chemistry (27)</button>
+      <button class="unit-tab" data-gscope="me" id="gscope-me" onclick="window.setGlobalSearchScope('me')">ME1308 (44)</button>
+    </div>
+    <div id="globalSearchResults" class="gsearch-results"></div>
+  </div>
+</div>
+
+<!-- Scroll-to-Top Floating Button -->
+<button class="scroll-top-btn" id="scrollTopBtn" onclick="window.scrollToTop()" aria-label="Scroll to top" title="Back to top">&#8593; Top</button>
 
 <!-- Mobile App Install, APK Download & Share Link Modal -->
 <div class="modal-bg" id="appModal" onclick="if(event.target===this) window.closeModal('appModal')">
