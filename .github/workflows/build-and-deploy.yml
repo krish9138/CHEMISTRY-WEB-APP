@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,10 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build_and_deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build_apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -36,18 +33,23 @@ jobs:
           node tools/generate-icons.js
           node tools/sync-android-assets.js
 
-      - name: Setup Java 17 & Android SDK
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Setup Android SDK components
-        uses: android-actions/setup-android@v3
-
       - name: Install Android 35 SDK & build-tools
         run: |
-          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || find "${ANDROID_HOME:-/usr/local/lib/android/sdk}" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          fi
+          echo "Using sdkmanager: $SDKMANAGER"
+          set +o pipefail
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          set -o pipefail
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -58,18 +60,51 @@ jobs:
         working-directory: android-app
         run: gradle assembleDebug --no-daemon
 
+      - name: Copy compiled APK
+        run: |
+          mkdir -p build-apk
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk build-apk/SH1222-Chemistry.apk
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: SH1222-Chemistry-Android-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: build-apk/SH1222-Chemistry.apk
+
+      - name: Publish direct APK download on GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view apk-latest >/dev/null 2>&1; then
+            gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
+          else
+            gh release create apk-latest build-apk/SH1222-Chemistry.apk \
+              --target "${{ github.sha }}" \
+              --title "SH1222 Engineering Chemistry Android APK" \
+              --notes "Auto-built offline Android APK for SH1222 Engineering Chemistry."
+          fi
+
+  deploy_pages:
+    needs: build_apk
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download built APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: SH1222-Chemistry-Android-APK
+          path: _site/downloads
 
       - name: Assemble website + downloadable APK bundle
         run: |
-          mkdir -p _site/downloads
           cp index.html download.html manifest.webmanifest sw.js _site/
           cp -r css js data assets _site/
-          cp android-app/app/build/outputs/apk/debug/app-debug.apk _site/downloads/SH1222-Chemistry.apk
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
