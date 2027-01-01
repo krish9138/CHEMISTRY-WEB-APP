@@ -232,7 +232,7 @@ body {
 }
 
 /* Main Pane */
-.main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 
 .topbar {
   background: var(--card);
@@ -243,9 +243,17 @@ body {
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+  flex-shrink: 0;
+  z-index: 25;
 }
 
-.topbar-left, .topbar-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.topbar-row-main, .topbar-strip, .topbar-left, .topbar-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.topbar-strip { flex: 1; justify-content: space-between; min-width: 0; }
 
 .menu-btn {
   display: none;
@@ -318,6 +326,7 @@ button:disabled {
 
 .workspace {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   padding: 20px 24px 80px;
@@ -642,17 +651,82 @@ mark.search-hit { background: #fde047; color: #0f172a; padding: 0 2px; border-ra
 }
 
 @media (max-width: 860px) {
-  .sidebar { position: fixed; top: 0; bottom: 0; left: 0; transform: translateX(-100%); width: 85vw; max-width: 320px; }
+  html, body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: none;
+  }
+  body {
+    display: block;
+    padding-top: env(safe-area-inset-top);
+  }
+  .sidebar { position: fixed; top: 0; bottom: 0; left: 0; height: 100%; transform: translateX(-100%); width: 85vw; max-width: 320px; z-index: 40; }
   .sidebar.open { transform: translateX(0); }
-  .overlay.show { display: block; }
-  .menu-btn { display: inline-block; }
-  .action-btn, .menu-btn, .diag-btn, .unit-tab { min-height: 36px; }
-  .topbar { padding: 8px 10px; gap: 6px; }
-  .topbar-left, .topbar-actions { gap: 6px; }
-  .workspace { padding: 12px 12px calc(78px + env(safe-area-inset-bottom)); }
+  .overlay.show { display: block; z-index: 35; }
+  .main { display: block; overflow: visible !important; min-height: 100vh; height: auto !important; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 36px; padding: 6px 10px; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 10px;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  }
+  .topbar-row-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+  }
+  .topbar-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .topbar-strip::-webkit-scrollbar { display: none; }
+  .topbar-left, .topbar-actions {
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    gap: 6px;
+  }
+  .action-btn, .diag-btn, .unit-tab { min-height: 34px; }
+  .print-menu.open {
+    position: fixed;
+    top: 96px;
+    right: 10px;
+    z-index: 55;
+  }
+  .workspace {
+    overflow: visible !important;
+    height: auto !important;
+    padding: 12px 12px calc(28px + env(safe-area-inset-bottom));
+  }
+  .section-card, .diagram-box { scroll-margin-top: 106px; }
+  .diagram-toolbar { gap: 6px; }
+  .diagram-tabs, .diagram-tools { gap: 5px; }
   .nav-footer {
-    position: sticky; bottom: 0; background: var(--card); border-top: 1px solid var(--border);
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); margin: 12px -12px -12px; z-index: 15;
+    position: static;
+    background: transparent;
+    border-top: 1px solid var(--border);
+    padding: 14px 0 6px;
+    margin: 14px 0 0;
+    z-index: auto;
   }
 }
 
@@ -812,8 +886,16 @@ body.me-subject .hero-badge.me-amber-badge {
 }
 @media (max-width: 860px) {
   .me-collapse-btn { display: none; }
-  .me-switcher { width: 100%; justify-content: stretch; }
-  .me-switch-btn { flex: 1; text-align: center; font-size: 0.72rem; padding: 5px 6px; overflow: hidden; text-overflow: ellipsis; }
+  .me-switcher { flex: 1; min-width: 0; width: auto; justify-content: stretch; }
+  .me-switch-btn {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.15;
+    padding: 5px 6px;
+    white-space: normal;
+  }
 }
 
 /* Question-Number Grid (Sidebar & Dashboard) */

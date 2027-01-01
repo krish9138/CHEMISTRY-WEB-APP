@@ -535,6 +535,7 @@
       </div>
     `;
     areaEl.scrollTop = 0;
+    try { if (window.innerWidth <= 860 && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
     window.renderList();
     if (window.innerWidth <= 860) window.toggleSidebar(false);
   };
@@ -842,6 +843,7 @@
     const area = document.getElementById('workspaceArea');
     area.innerHTML = renderQuestionHtml(item, false) + srsBar + navBar;
     area.scrollTop = 0;
+    try { if (window.innerWidth <= 860 && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
 
     const q = (document.getElementById('searchInput')?.value || '').trim();
     if (q) highlightMatches(area, q);

@@ -63,35 +63,39 @@
 </aside>
 
 <main class="main" id="mainPane">
-  <header class="topbar">
-    <div class="topbar-left">
+  <header class="topbar" id="topbar">
+    <div class="topbar-row-main">
       <button class="menu-btn" onclick="window.toggleSidebar()">&#9776; Menu</button>
       <button class="me-collapse-btn" id="meCollapseBtn" onclick="window.toggleDesktopSidebar()" title="Collapse / Expand Sidebar">&#9776;</button>
       <div class="me-switcher" role="group" aria-label="Subject Switcher">
         <button class="me-switch-btn active" data-subj="chem" onclick="window.switchSubject('chem')">Engineering Chemistry</button>
         <button class="me-switch-btn" data-subj="me" onclick="window.switchSubject('me')">Mechanical Measurements (ME1308)</button>
       </div>
-      <button class="action-btn" onclick="window.showDashboard()">&#127968; Home</button>
-      <button class="action-btn me-tricks-btn" id="meTricksBtn" onclick="window.toggleTricksMode()" title="Quick Revision: Tricks Only">&#9889; Tricks Only</button>
-      <button class="action-btn" id="recallBtn" onclick="window.toggleRecallMode()">&#129504; Recall</button>
-      <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas</button>
-      <button class="action-btn" onclick="window.openFlashcardsModal()">&#127183; Flashcards</button>
-      <button class="action-btn" onclick="window.openQuizModal()">&#128221; Quiz</button>
-      <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; App / Link</button>
     </div>
-    <div class="topbar-actions">
-      <div class="font-controls" role="group" aria-label="Text size">
-        <button class="action-btn font-btn" onclick="window.adjustFont(-1)" title="Smaller text">A-</button>
-        <button class="action-btn font-btn" onclick="window.adjustFont(0)" title="Default text">A</button>
-        <button class="action-btn font-btn" onclick="window.adjustFont(1)" title="Larger text">A+</button>
+    <div class="topbar-strip">
+      <div class="topbar-left">
+        <button class="action-btn" onclick="window.showDashboard()">&#127968; Home</button>
+        <button class="action-btn me-tricks-btn" id="meTricksBtn" onclick="window.toggleTricksMode()" title="Quick Revision: Tricks Only">&#9889; Tricks Only</button>
+        <button class="action-btn" id="recallBtn" onclick="window.toggleRecallMode()">&#129504; Recall</button>
+        <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas</button>
+        <button class="action-btn" onclick="window.openFlashcardsModal()">&#127183; Flashcards</button>
+        <button class="action-btn" onclick="window.openQuizModal()">&#128221; Quiz</button>
+        <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; App / Link</button>
       </div>
-      <button class="action-btn" id="themeBtn" onclick="window.cycleTheme()">&#9728; Light</button>
-      <div class="print-menu-wrap">
-        <button class="action-btn" onclick="window.togglePrintMenu(event)">&#128424; Print &#9662;</button>
-        <div class="print-menu" id="printMenu">
-          <button onclick="window.printScope('current')">Print Current Question</button>
-          <button onclick="window.printScope('unit')">Print Current Unit</button>
-          <button onclick="window.printScope('all')">Print All Questions</button>
+      <div class="topbar-actions">
+        <div class="font-controls" role="group" aria-label="Text size">
+          <button class="action-btn font-btn" onclick="window.adjustFont(-1)" title="Smaller text">A-</button>
+          <button class="action-btn font-btn" onclick="window.adjustFont(0)" title="Default text">A</button>
+          <button class="action-btn font-btn" onclick="window.adjustFont(1)" title="Larger text">A+</button>
+        </div>
+        <button class="action-btn" id="themeBtn" onclick="window.cycleTheme()">&#9728; Light</button>
+        <div class="print-menu-wrap">
+          <button class="action-btn" onclick="window.togglePrintMenu(event)">&#128424; Print &#9662;</button>
+          <div class="print-menu" id="printMenu">
+            <button onclick="window.printScope('current')">Print Current Question</button>
+            <button onclick="window.printScope('unit')">Print Current Unit</button>
+            <button onclick="window.printScope('all')">Print All Questions</button>
+          </div>
         </div>
       </div>
     </div>

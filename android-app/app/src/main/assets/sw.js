@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sh1222-me1308-v3-offline-1';
+const CACHE_NAME = 'sh1222-me1308-v3-offline-2';
 
 const CORE_ASSETS = [
   './',
