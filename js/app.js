@@ -1,16 +1,29 @@
 (function () {
-  const KEYS = {
+  const SUBJECT_KEY = 'portal_subject';
+
+  const CHEM_KEYS = {
     REVISED: 'sh1222_revised',
     LEGACY: 'sh1222_master_revised',
     SRS: 'sh1222_srs',
     BOOKMARKS: 'sh1222_bookmarks',
     NOTES: 'sh1222_notes',
     EXAM: 'sh1222_examDate',
-    LAST: 'sh1222_lastId',
-    PREFS: 'sh1222_prefs'
+    LAST: 'sh1222_lastId'
   };
 
-  const UNIT_META = [
+  const ME_KEYS = {
+    REVISED: 'me1308_revised',
+    LEGACY: '',
+    SRS: 'me1308_srs',
+    BOOKMARKS: 'me1308_bookmarks',
+    NOTES: 'me1308_notes',
+    EXAM: 'me1308_examDate',
+    LAST: 'me1308_lastId'
+  };
+
+  const PREFS_KEY = 'sh1222_prefs';
+
+  const CHEM_UNIT_META = [
     {
       unit: 'Unit 1', short: 'U1', name: 'Water Treatment', color: '#0284C7', soft: '#e0f2fe',
       icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.5C12 2.5 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-7-12.5-7-12.5z"/></svg>'
@@ -33,6 +46,58 @@
     }
   ];
 
+  const ME_UNIT_META = [
+    {
+      unit: 'QB-1', short: 'QB-1', name: 'Measurement System, Characteristics & Pressure', color: '#0F766E', soft: '#ccfbf1',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4"/><path d="M8 17h8"/></svg>'
+    },
+    {
+      unit: 'QB-2', short: 'QB-2', name: 'Force, Torque & Flow Measurements', color: '#0D9488', soft: '#ccfbf1',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16"/><path d="M7 8l-3 4 3 4"/><path d="M17 8l3 4-3 4"/><circle cx="12" cy="12" r="3"/></svg>'
+    },
+    {
+      unit: 'QB-3', short: 'QB-3', name: 'Temperature, Liquid Level & Speed', color: '#115E59', soft: '#d1fae5',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2 2 0 0 0-4 0v11.26a4 4 0 1 0 4 0z"/></svg>'
+    }
+  ];
+
+  const SUBJECTS = {
+    chem: {
+      id: 'chem',
+      docTitle: 'SH1222 Engineering Chemistry — Master Study Portal',
+      brandTitle: 'SH1222 Chemistry',
+      brandSub: 'B.Tech Sem 1 • 27 Questions (6 Marks)',
+      eyebrow: 'GCOEA B.Tech Sem 1 • SH1222',
+      dashTitle: 'Engineering Chemistry Master Portal',
+      dashDesc: '6-mark structured answers, interactive textbook schematics, active recall, flashcards, Lime-Soda step calculator, and timed mock tests — 100% offline.',
+      marksLabel: '6 Marks',
+      defaultTotal: 27,
+      defaultUnit: 'Unit 1',
+      themeColor: '#0284C7',
+      trickHeading: '💡 Memory System & 30-Second Recall',
+      keys: CHEM_KEYS,
+      units: CHEM_UNIT_META,
+      getQuestions: () => window.QUESTIONS || []
+    },
+    me: {
+      id: 'me',
+      docTitle: 'ME1308 Mechanical Measurements — Master Study Portal',
+      brandTitle: 'ME1308 Measurements',
+      brandSub: 'Mechanical Measurements • 44 Questions (6–8 Marks)',
+      eyebrow: 'ME1308 Mechanical Measurements • Question Banks 1–3',
+      dashTitle: 'Mechanical Measurements (ME1308) Portal',
+      dashDesc: 'Complete 6–8 mark university exam answers across QB-1, QB-2 & QB-3 with HTML/CSS derivations, interactive SVG schematics, 3-minute exam sketches, and Tricks Only revision.',
+      marksLabel: '6–8 Marks',
+      defaultTotal: 44,
+      defaultUnit: 'QB-1',
+      themeColor: '#0F766E',
+      trickHeading: '💡 3-Minute Exam Mastery Trick',
+      keys: ME_KEYS,
+      units: ME_UNIT_META,
+      getQuestions: () => window.ME_QUESTIONS || []
+    }
+  };
+
   function safeRead(key, fallback) {
     try {
       const raw = window.localStorage.getItem(key);
@@ -52,28 +117,42 @@
     }
   }
 
-  let revised = safeRead(KEYS.REVISED, null);
-  if (!Array.isArray(revised)) {
-    const legacy = safeRead(KEYS.LEGACY, []);
-    revised = Array.isArray(legacy) ? legacy : [];
-    safeWrite(KEYS.REVISED, revised);
+  function loadSubjectState(keys) {
+    let revised = safeRead(keys.REVISED, null);
+    if (!Array.isArray(revised)) {
+      const legacy = keys.LEGACY ? safeRead(keys.LEGACY, []) : [];
+      revised = Array.isArray(legacy) ? legacy : [];
+      safeWrite(keys.REVISED, revised);
+    }
+    let srsData = safeRead(keys.SRS, {});
+    if (!srsData || typeof srsData !== 'object' || Array.isArray(srsData)) srsData = {};
+    let bookmarks = safeRead(keys.BOOKMARKS, []);
+    if (!Array.isArray(bookmarks)) bookmarks = [];
+    let notes = safeRead(keys.NOTES, {});
+    if (!notes || typeof notes !== 'object' || Array.isArray(notes)) notes = {};
+    let examDate = safeRead(keys.EXAM, '');
+    if (typeof examDate !== 'string') examDate = '';
+    const lastId = safeRead(keys.LAST, null);
+    return { revised, srsData, bookmarks, notes, examDate, lastId };
   }
-  let srsData = safeRead(KEYS.SRS, {});
-  if (!srsData || typeof srsData !== 'object' || Array.isArray(srsData)) srsData = {};
-  let bookmarks = safeRead(KEYS.BOOKMARKS, []);
-  if (!Array.isArray(bookmarks)) bookmarks = [];
-  let notes = safeRead(KEYS.NOTES, {});
-  if (!notes || typeof notes !== 'object' || Array.isArray(notes)) notes = {};
-  let examDate = safeRead(KEYS.EXAM, '');
-  if (typeof examDate !== 'string') examDate = '';
-  let lastId = safeRead(KEYS.LAST, null);
-  let prefs = safeRead(KEYS.PREFS, { theme: 'light', scale: 1 });
+
+  const states = {
+    chem: loadSubjectState(CHEM_KEYS),
+    me: loadSubjectState(ME_KEYS)
+  };
+
+  let prefs = safeRead(PREFS_KEY, { theme: 'light', scale: 1 });
   if (!prefs || typeof prefs !== 'object') prefs = { theme: 'light', scale: 1 };
 
+  let currentSubject = safeRead(SUBJECT_KEY, 'chem');
+  if (currentSubject !== 'chem' && currentSubject !== 'me') currentSubject = 'chem';
+
   let currentUnit = 'ALL';
-  let currentView = 'home'; // 'home' | 'question'
+  let currentView = 'home';
   let currentId = null;
+  let sidebarView = 'list';
   let twoMinMode = false;
+  let tricksOnlyMode = false;
   let recallMode = false;
   let flowPaused = false;
   let drawTimers = {};
@@ -84,6 +163,18 @@
   let mockTimer = null;
   let ttsRate = 1;
 
+  function cfg() { return SUBJECTS[currentSubject]; }
+  function st() { return states[currentSubject]; }
+  function qsAll() { return cfg().getQuestions(); }
+
+  function idArg(id) {
+    return typeof id === 'number' ? String(id) : "'" + String(id).replace(/'/g, "\\'") + "'";
+  }
+
+  function domId(id) {
+    return String(id).replace(/[^a-zA-Z0-9_-]/g, '_');
+  }
+
   function stripHtml(html) {
     return (html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   }
@@ -93,11 +184,13 @@
     const mem = item.memory || {};
     const memText = [mem.mnemonic || '', (mem.expansion || []).join(' '), mem.story || '', mem.flow || '', (mem.revise30s || []).join(' ')].join(' ');
     const stText = (item.selfTest || []).map(x => x.q + ' ' + x.a).join(' ');
-    return [item.code, item.unit, item.title, item.keywords || '', secText, memText, stText, (item.commonMistakes || []).join(' ')].join(' ').toLowerCase();
+    const r2 = item.revision2Min || {};
+    const r2Text = [(r2.keywords || []).join(' '), stripHtml(r2.equations || ''), (r2.bullets || []).join(' ')].join(' ');
+    return [item.code, item.unit, item.title, item.keywords || '', secText, memText, stText, r2Text, (item.commonMistakes || []).join(' ')].join(' ').toLowerCase();
   }
 
   function isDueToday(id) {
-    const rec = srsData[id];
+    const rec = st().srsData[id];
     if (!rec || typeof rec.dueAt !== 'number') return true;
     const end = new Date();
     end.setHours(23, 59, 59, 999);
@@ -112,54 +205,154 @@
     if (btn) btn.textContent = labels[prefs.theme] || '☀ Light';
   }
 
+  function applySubjectChrome() {
+    const c = cfg();
+    const isMe = currentSubject === 'me';
+    document.body.classList.toggle('me-subject', isMe);
+    document.title = c.docTitle;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', c.themeColor);
+
+    document.querySelectorAll('.me-switch-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-subj') === currentSubject);
+    });
+
+    const titleEl = document.getElementById('brandTitle');
+    const subEl = document.getElementById('brandSubtitle');
+    if (titleEl) titleEl.textContent = c.brandTitle;
+    if (subEl) subEl.textContent = c.brandSub;
+
+    renderUnitTabs();
+  }
+
+  function renderUnitTabs() {
+    const tabsEl = document.getElementById('unitTabs');
+    if (!tabsEl) return;
+    const qs = qsAll();
+    const c = cfg();
+    const dueCount = qs.filter(q => isDueToday(q.id)).length;
+
+    let tabs = [];
+    if (currentSubject === 'chem') {
+      tabs = [
+        { unit: 'ALL', label: 'All' },
+        ...c.units.map(u => ({ unit: u.unit, label: u.short })),
+        { unit: 'BOOKMARKED', label: '&#9733; Saved' },
+        { unit: 'DUE', label: `Due (${dueCount})`, id: 'dueTabBtn' }
+      ];
+    } else {
+      tabs = [
+        { unit: 'ALL', label: `All (${qs.length})` },
+        ...c.units.map(u => {
+          const cnt = qs.filter(q => q.unit === u.unit).length;
+          return { unit: u.unit, label: `${u.short} (${cnt})`, title: u.name };
+        }),
+        { unit: 'BOOKMARKED', label: '&#9733; Saved' },
+        { unit: 'DUE', label: `Due (${dueCount})`, id: 'dueTabBtn' }
+      ];
+    }
+
+    tabsEl.innerHTML = tabs.map(t => `
+      <button class="unit-tab ${currentUnit === t.unit ? 'active' : ''}" ${t.id ? `id="${t.id}"` : ''} ${t.title ? `title="${t.title}"` : ''} data-unit="${t.unit}" onclick="window.setUnit('${t.unit}', this)">${t.label}</button>
+    `).join('');
+  }
+
   function updateProgress() {
-    const qs = window.QUESTIONS || [];
-    const total = qs.length || 27;
+    const c = cfg();
+    const s = st();
+    const qs = qsAll();
+    const total = qs.length || c.defaultTotal;
     const valid = new Set(qs.map(x => x.id));
-    const count = revised.filter(id => valid.has(id)).length;
+    const count = s.revised.filter(id => valid.has(id)).length;
     const pct = total ? Math.round((count / total) * 100) : 0;
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressCount').textContent = `${count} / ${total} Revised`;
-    document.getElementById('progressPct').textContent = `${pct}%`;
+
+    const bar = document.getElementById('progressBar');
+    const cntEl = document.getElementById('progressCount');
+    const pctEl = document.getElementById('progressPct');
+    if (bar) bar.style.width = pct + '%';
+    if (cntEl) cntEl.textContent = `${count} / ${total} Revised`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
 
     const dueCount = qs.filter(q => isDueToday(q.id)).length;
     const dueBtn = document.getElementById('dueTabBtn');
     if (dueBtn) dueBtn.textContent = `Due (${dueCount})`;
   }
 
+  window.switchSubject = function (subj, updateHash = true) {
+    if (!SUBJECTS[subj]) return;
+    stopSpeech();
+    currentSubject = subj;
+    safeWrite(SUBJECT_KEY, subj);
+    currentUnit = 'ALL';
+    currentId = null;
+    const searchEl = document.getElementById('searchInput');
+    if (searchEl) searchEl.value = '';
+    applySubjectChrome();
+    updateProgress();
+    window.showDashboard(updateHash);
+  };
+
+  window.setSidebarView = function (mode) {
+    sidebarView = mode === 'grid' ? 'grid' : 'list';
+    document.getElementById('viewListBtn')?.classList.toggle('active', sidebarView === 'list');
+    document.getElementById('viewGridBtn')?.classList.toggle('active', sidebarView === 'grid');
+    window.renderList();
+  };
+
+  window.toggleDesktopSidebar = function () {
+    document.body.classList.toggle('me-sidebar-collapsed');
+  };
+
   window.setUnit = function (unit, btn) {
     currentUnit = unit;
     document.querySelectorAll('.unit-tab').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
+    else document.querySelector(`.unit-tab[data-unit="${unit}"]`)?.classList.add('active');
     window.renderList();
+    if (currentView === 'home' && tricksOnlyMode) window.showDashboard(false);
   };
 
-  window.renderList = function () {
-    const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-    const listEl = document.getElementById('qList');
-    const qs = window.QUESTIONS || [];
-
-    const filtered = qs.filter(item => {
+  function getFilteredQuestions() {
+    const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+    const s = st();
+    return qsAll().filter(item => {
       const unitOk =
         currentUnit === 'ALL' ||
         (currentUnit === 'DUE' && isDueToday(item.id)) ||
-        (currentUnit === 'BOOKMARKED' && bookmarks.includes(item.id)) ||
+        (currentUnit === 'BOOKMARKED' && s.bookmarks.includes(item.id)) ||
         item.unit === currentUnit;
       const textOk = !q || getSearchText(item).includes(q);
       return unitOk && textOk;
     });
+  }
+
+  window.renderList = function () {
+    const listEl = document.getElementById('qList');
+    if (!listEl) return;
+    const filtered = getFilteredQuestions();
+    const s = st();
 
     if (!filtered.length) {
       listEl.innerHTML = '<p style="padding:14px;font-size:0.85rem;color:var(--muted);">No matching questions.</p>';
       return;
     }
 
+    if (sidebarView === 'grid') {
+      listEl.innerHTML = `<div class="me-qgrid">${filtered.map(item => `
+        <button class="me-grid-chip ${currentView === 'question' && item.id === currentId ? 'active' : ''} ${s.revised.includes(item.id) ? 'revised' : ''}" title="${item.title.replace(/"/g, '&quot;')}" onclick="window.selectQuestion(${idArg(item.id)})">
+          <span>${item.code}</span>
+          <span>${s.revised.includes(item.id) ? '&#10003;' : (s.bookmarks.includes(item.id) ? '&#9733;' : '')}</span>
+        </button>
+      `).join('')}</div>`;
+      return;
+    }
+
     listEl.innerHTML = filtered.map(item => `
-      <button class="q-btn ${currentView === 'question' && item.id === currentId ? 'active' : ''}" onclick="window.selectQuestion(${item.id})">
+      <button class="q-btn ${currentView === 'question' && item.id === currentId ? 'active' : ''}" onclick="window.selectQuestion(${idArg(item.id)})">
         <span class="q-badge">${item.code}</span>
         <span class="q-title">${item.title}</span>
-        ${bookmarks.includes(item.id) ? '<span title="Bookmarked" style="color:#eab308;">&#9733;</span>' : ''}
-        ${revised.includes(item.id) ? '<span class="q-done">&#10003;</span>' : ''}
+        ${s.bookmarks.includes(item.id) ? '<span title="Bookmarked" style="color:#eab308;">&#9733;</span>' : ''}
+        ${s.revised.includes(item.id) ? '<span class="q-done">&#10003;</span>' : ''}
       </button>
     `).join('');
   };
@@ -197,35 +390,72 @@
   window.refreshHighlight = function () {
     if (currentView === 'question' && currentId !== null) {
       window.selectQuestion(currentId, false);
+    } else if (currentView === 'home' && tricksOnlyMode) {
+      window.showDashboard(false);
     }
   };
 
+  function buildDashboardTricksHtml(pool) {
+    if (!pool.length) return '<div class="section-card"><p>No questions match the current filter.</p></div>';
+    return `
+      <div class="section-card" style="border-left:4px solid var(--me-amber);">
+        <div class="section-header">
+          <h3>&#9889; Quick Revision (Tricks Only) &mdash; ${pool.length} Questions</h3>
+          <button class="action-btn" onclick="window.toggleTricksMode()">Exit Tricks Only</button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--muted);">Rapid memory tricks + core equations across the current filter. Tap any question to open its full answer and interactive diagram.</p>
+      </div>
+      <div class="me-trick-deck">
+        ${pool.map(q => {
+          const m = q.memory || {};
+          const r2 = q.revision2Min || {};
+          return `
+            <div class="me-trick-card">
+              <div class="me-trick-head">
+                <div>
+                  <span class="q-badge">${q.code}</span>
+                  <strong style="margin-left:6px;font-size:0.94rem;">${q.title}</strong>
+                </div>
+                <button class="action-btn" onclick="window.selectQuestion(${idArg(q.id)})">Open</button>
+              </div>
+              <p style="margin:0;"><strong>Trick:</strong> ${m.mnemonic || 'Review core keywords'}</p>
+              ${m.flow ? `<div style="font-size:0.82rem;"><strong>Flow:</strong> ${m.flow}</div>` : ''}
+              ${r2.equations ? `<div class="me-trick-eq">${r2.equations}</div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
   window.showDashboard = function (updateHash = true) {
     stopSpeech();
+    const c = cfg();
+    const s = st();
     currentView = 'home';
-    document.body.setAttribute('data-unit', 'Unit 1');
+    document.body.setAttribute('data-unit', c.defaultUnit);
     if (updateHash) {
       try { window.history.replaceState(null, '', '#home'); } catch (e) { window.location.hash = '#home'; }
     }
 
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const dueQs = qs.filter(q => isDueToday(q.id));
-    const continueItem = qs.find(q => q.id === lastId) || qs[0];
+    const continueItem = qs.find(q => q.id === s.lastId) || qs[0];
 
     let countdownText = 'Set your exam date to track days left.';
-    if (examDate) {
-      const diff = Math.ceil((new Date(examDate + 'T09:00:00') - new Date()) / 86400000);
+    if (s.examDate) {
+      const diff = Math.ceil((new Date(s.examDate + 'T09:00:00') - new Date()) / 86400000);
       countdownText = diff > 0 ? `${diff} day(s) remaining!` : (diff === 0 ? 'Exam is TODAY — best of luck!' : 'Exam date passed');
     }
 
-    const unitCardsHtml = UNIT_META.map(um => {
+    const unitCardsHtml = c.units.map(um => {
       const uQs = qs.filter(q => q.unit === um.unit);
       const total = uQs.length;
-      const done = uQs.filter(q => revised.includes(q.id)).length;
+      const done = uQs.filter(q => s.revised.includes(q.id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
       const r = 19;
-      const c = 2 * Math.PI * r;
-      const offset = c - (pct / 100) * c;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (pct / 100) * circ;
 
       return `
         <div class="unit-card" style="--card-accent:${um.color}; --card-soft:${um.soft};">
@@ -240,33 +470,53 @@
             <div class="ring-wrap">
               <svg width="48" height="48" viewBox="0 0 48 48">
                 <circle cx="24" cy="24" r="${r}" fill="none" stroke="var(--border)" stroke-width="4"/>
-                <circle cx="24" cy="24" r="${r}" fill="none" stroke="${um.color}" stroke-width="4" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 24 24)" stroke-linecap="round"/>
+                <circle cx="24" cy="24" r="${r}" fill="none" stroke="${um.color}" stroke-width="4" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" transform="rotate(-90 24 24)" stroke-linecap="round"/>
               </svg>
               <span class="ring-label">${pct}%</span>
             </div>
           </div>
           <p>${done} / ${total} questions revised ${total === 0 ? '(Coming next)' : ''}</p>
           <div class="unit-card-btns">
-            <button class="action-btn btn-primary" style="background:${um.color};border-color:${um.color};${total ? '' : 'opacity:0.42;'}" ${total ? `onclick="window.openUnit('${um.unit}')"` : 'disabled'}>Open Unit</button>
-            <button class="action-btn" ${total ? `onclick="window.openQuizModal('${um.unit}')"` : 'disabled'}>Unit Quiz</button>
+            <button class="action-btn btn-primary" style="background:${um.color};border-color:${um.color};${total ? '' : 'opacity:0.42;'}" ${total ? `onclick="window.openUnit('${um.unit}')"` : 'disabled'}>Open ${um.short}</button>
+            <button class="action-btn" ${total ? `onclick="window.openQuizModal('${um.unit}')"` : 'disabled'}>Quiz</button>
             <button class="action-btn" ${total ? `onclick="window.openFlashcardsModal('${um.unit}')"` : 'disabled'}>Flashcards</button>
           </div>
         </div>
       `;
     }).join('');
 
+    const gridHtml = qs.length ? `
+      <div class="me-grid-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="font-size:0.96rem;margin:0;color:var(--u-color);">Question-Number Quick Grid (${qs.length})</h3>
+          <span style="font-size:0.78rem;color:var(--muted);">Click any code to jump &bull; &#10003; Revised &bull; &#9733; Saved</span>
+        </div>
+        <div class="me-qgrid-dash">
+          ${qs.map(q => `
+            <button class="me-grid-chip ${s.revised.includes(q.id) ? 'revised' : ''}" title="${q.title.replace(/"/g, '&quot;')}" onclick="window.selectQuestion(${idArg(q.id)})">
+              <span>${q.code}</span>
+              <span>${s.revised.includes(q.id) ? '&#10003;' : (s.bookmarks.includes(q.id) ? '&#9733;' : '')}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    ` : '<div class="section-card"><p>Questions for this subject are being loaded.</p></div>';
+
+    const tricksSection = tricksOnlyMode ? buildDashboardTricksHtml(getFilteredQuestions()) : '';
+
     const areaEl = document.getElementById('workspaceArea');
     areaEl.innerHTML = `
       <div class="dashboard">
         <div class="dash-hero">
           <div style="flex:1;min-width:240px;">
-            <span class="unit-pill" style="background:var(--u-soft);color:var(--u-ink);padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:700;">GCOEA B.Tech Sem 1 &bull; SH1222</span>
-            <h2 style="margin:8px 0 6px;">Engineering Chemistry Master Portal</h2>
-            <p style="color:var(--muted);font-size:0.92rem;">6-mark structured answers, interactive textbook schematics, active recall, flashcards, Lime-Soda step calculator, and timed mock tests — 100% offline.</p>
+            <span class="unit-pill" style="background:var(--u-soft);color:var(--u-ink);padding:3px 10px;border-radius:99px;font-size:0.75rem;font-weight:700;">${c.eyebrow}</span>
+            <h2 style="margin:8px 0 6px;">${c.dashTitle}</h2>
+            <p style="color:var(--muted);font-size:0.92rem;">${c.dashDesc}</p>
             <div class="dash-actions">
-              ${continueItem ? `<button class="action-btn btn-primary" onclick="window.selectQuestion(${continueItem.id})">&#9654; Continue: ${continueItem.code}</button>` : ''}
+              ${continueItem ? `<button class="action-btn btn-primary" onclick="window.selectQuestion(${idArg(continueItem.id)})">&#9654; Continue: ${continueItem.code}</button>` : ''}
+              <button class="action-btn me-tricks-btn ${tricksOnlyMode ? 'active-mode' : ''}" onclick="window.toggleTricksMode()">&#9889; Quick Revision (Tricks Only)</button>
               <button class="action-btn" onclick="window.openDueReview()">&#128197; Due Today (${dueQs.length})</button>
-              <button class="action-btn" onclick="window.openFormulaModal('calc')">&#129518; Lime-Soda Calculator</button>
+              <button class="action-btn" onclick="window.openFormulaModal('${currentSubject === 'chem' ? 'calc' : 'formulas'}')">&#128208; ${currentSubject === 'chem' ? 'Lime-Soda Calculator' : 'Formula Sheet'}</button>
               <button class="action-btn" onclick="window.openMockModal()">&#9201; Timed Mock Test</button>
               <button class="action-btn" onclick="window.openBackupModal()">&#128190; Export / Import</button>
               <button class="action-btn" onclick="window.openAppModal()">&#128241; Phone App / Share</button>
@@ -274,12 +524,14 @@
           </div>
           <div class="countdown-box">
             <label for="examDateInput">Exam Countdown Date</label>
-            <input type="date" id="examDateInput" value="${examDate}" onchange="window.saveExamDate(this.value)">
+            <input type="date" id="examDateInput" value="${s.examDate}" onchange="window.saveExamDate(this.value)">
             <div class="countdown-days">${countdownText}</div>
           </div>
         </div>
 
+        ${tricksSection}
         <div class="unit-grid">${unitCardsHtml}</div>
+        ${gridHtml}
       </div>
     `;
     areaEl.scrollTop = 0;
@@ -288,13 +540,13 @@
   };
 
   window.saveExamDate = function (val) {
-    examDate = val || '';
-    safeWrite(KEYS.EXAM, examDate);
+    st().examDate = val || '';
+    safeWrite(cfg().keys.EXAM, st().examDate);
     window.showDashboard(false);
   };
 
   window.openUnit = function (unit) {
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const tabBtn = document.querySelector(`.unit-tab[data-unit="${unit}"]`);
     window.setUnit(unit, tabBtn);
     const first = qs.find(q => q.unit === unit);
@@ -302,7 +554,7 @@
   };
 
   window.openDueReview = function () {
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const dueTab = document.getElementById('dueTabBtn');
     window.setUnit('DUE', dueTab);
     const firstDue = qs.find(q => isDueToday(q.id));
@@ -311,36 +563,38 @@
   };
 
   function buildDiagramHtml(item, d, idx, includeToolbar) {
-    const key = `${item.id}-${idx}`;
+    const dId = domId(item.id);
+    const key = `${dId}-${idx}`;
     const stageId = `stage-${key}`;
     const steps = d.drawSteps || [];
+    const arg = idArg(item.id);
     return `
       <div class="diagram-box">
         ${includeToolbar ? `
         <div class="diagram-toolbar">
           <div class="diagram-tabs">
-            <button class="diag-btn active" id="tab-det-${key}" onclick="window.switchDiagMode(${item.id}, ${idx}, false)">Detailed (learn)</button>
-            <button class="diag-btn" id="tab-sk-${key}" onclick="window.switchDiagMode(${item.id}, ${idx}, true)">Exam sketch (3 min)</button>
+            <button class="diag-btn active" id="tab-det-${key}" onclick="window.switchDiagMode(${arg}, ${idx}, false)">Detailed (learn)</button>
+            <button class="diag-btn" id="tab-sk-${key}" onclick="window.switchDiagMode(${arg}, ${idx}, true)">Exam sketch (3 min)</button>
           </div>
           <div class="diagram-tools">
-            <button class="diag-btn" id="lbl-btn-${key}" onclick="window.toggleDiagLabels(${item.id}, ${idx})">Hide Labels (Quiz)</button>
-            ${steps.length ? `<button class="diag-btn" id="dp-btn-${key}" onclick="window.toggleDrawPlayer(${item.id}, ${idx})">&#9998; Draw Player</button>` : ''}
+            <button class="diag-btn" id="lbl-btn-${key}" onclick="window.toggleDiagLabels(${arg}, ${idx})">Hide Labels (Quiz)</button>
+            ${steps.length ? `<button class="diag-btn" id="dp-btn-${key}" onclick="window.toggleDrawPlayer(${arg}, ${idx})">&#9998; Draw Player</button>` : ''}
             <button class="diag-btn" onclick="window.toggleFlowPause()">${flowPaused ? '&#9654; Resume Flow' : '&#9208; Pause Flow'}</button>
-            <button class="diag-btn" onclick="window.openDiagramZoom(${item.id}, ${idx})">&#128269; Zoom</button>
-            <button class="diag-btn" onclick="window.downloadDiagramPng(${item.id}, ${idx})">&#11015; PNG</button>
+            <button class="diag-btn" onclick="window.openDiagramZoom(${arg}, ${idx})">&#128269; Zoom</button>
+            <button class="diag-btn" onclick="window.downloadDiagramPng(${arg}, ${idx})">&#11015; PNG</button>
           </div>
         </div>` : ''}
-        <div class="svg-stage" id="${stageId}" onclick="window.handleStageClick(event, ${item.id}, ${idx})">${d.svg}</div>
+        <div class="svg-stage" id="${stageId}" onclick="window.handleStageClick(event, ${arg}, ${idx})">${d.svg}</div>
         <div class="diagram-cap">${d.caption || d.title || ''}</div>
         ${steps.length ? `
           <div class="draw-player" id="dp-${key}">
             <div class="draw-player-bar">
               <strong id="dp-status-${key}">Step 1 of ${steps.length}</strong>
               <div style="display:flex;gap:4px;">
-                <button class="diag-btn" onclick="window.stepDraw(${item.id}, ${idx}, -1)">&#9664; Prev</button>
-                <button class="diag-btn" id="dp-play-${key}" onclick="window.toggleDrawAuto(${item.id}, ${idx})">&#9654; Play</button>
-                <button class="diag-btn" onclick="window.stepDraw(${item.id}, ${idx}, 1)">Next &#9654;</button>
-                <button class="diag-btn" onclick="window.resetDraw(${item.id}, ${idx})">Show Full</button>
+                <button class="diag-btn" onclick="window.stepDraw(${arg}, ${idx}, -1)">&#9664; Prev</button>
+                <button class="diag-btn" id="dp-play-${key}" onclick="window.toggleDrawAuto(${arg}, ${idx})">&#9654; Play</button>
+                <button class="diag-btn" onclick="window.stepDraw(${arg}, ${idx}, 1)">Next &#9654;</button>
+                <button class="diag-btn" onclick="window.resetDraw(${arg}, ${idx})">Show Full</button>
               </div>
             </div>
             <p id="dp-text-${key}" style="margin:0;">${steps[0]}</p>
@@ -350,10 +604,52 @@
   }
 
   function renderQuestionHtml(item, isBatchPrint) {
-    const wordCount = stripHtml((item.sections || []).map(s => s.html).join(' ')).split(/\s+/).filter(Boolean).length;
+    const c = cfg();
+    const s = st();
+    const arg = idArg(item.id);
+    const dId = domId(item.id);
+    const wordCount = stripHtml((item.sections || []).map(sec => sec.html).join(' ')).split(/\s+/).filter(Boolean).length;
     const readMin = Math.max(1, Math.ceil(wordCount / 180));
-    const isBookmarked = bookmarks.includes(item.id);
+    const isBookmarked = s.bookmarks.includes(item.id);
     const diagramsHtml = (item.diagrams || []).map((d, idx) => buildDiagramHtml(item, d, idx, !isBatchPrint)).join('');
+
+    const mem = item.memory || {};
+    const memoryHtml = mem.mnemonic ? `
+      <div class="memory-card">
+        <h3>${c.trickHeading}</h3>
+        <p><strong>Mnemonic / Trick:</strong> ${mem.mnemonic}</p>
+        ${mem.expansion && mem.expansion.length ? `<ul>${mem.expansion.map(e => `<li>${e}</li>`).join('')}</ul>` : ''}
+        ${mem.story ? `<p><strong>Story / Analogy:</strong> ${mem.story}</p>` : ''}
+        ${mem.flow ? `<div class="eq" style="margin:8px 0;"><strong>Flow:</strong> ${mem.flow}</div>` : ''}
+        ${mem.revise30s && mem.revise30s.length ? `<p><strong>30-Second Revision:</strong></p><ul>${mem.revise30s.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
+      </div>
+    ` : '';
+
+    if (tricksOnlyMode) {
+      const r2 = item.revision2Min || {};
+      const tricksBody = `
+        <div class="answer-main">
+          <div class="hero-band">
+            <div class="hero-badges">
+              <span class="hero-badge">${item.unit} &bull; ${item.code}</span>
+              <span class="hero-badge me-amber-badge">Quick Revision &bull; Tricks Only</span>
+              <span class="hero-badge">${item.marks ? `${item.marks} Marks` : c.marksLabel}</span>
+            </div>
+            <h2>${item.title}</h2>
+            ${!isBatchPrint ? `
+            <div class="hero-controls">
+              <button class="hero-btn active" onclick="window.toggleTricksMode()">Show Full Answer</button>
+              <button class="hero-btn ${isBookmarked ? 'active' : ''}" onclick="window.toggleBookmark(${arg})">${isBookmarked ? '&#9733; Saved' : '&#9734; Save'}</button>
+              <button class="hero-btn ${s.revised.includes(item.id) ? 'active' : ''}" onclick="window.toggleRevised()">${s.revised.includes(item.id) ? 'Revised &#10003;' : 'Mark Revised'}</button>
+            </div>` : ''}
+          </div>
+          ${memoryHtml}
+          ${r2.equations ? `<div class="section-card"><h3>Key Equations &amp; Formulae</h3><div class="me-eq">${r2.equations}</div></div>` : ''}
+          ${diagramsHtml}
+        </div>
+      `;
+      return tricksBody;
+    }
 
     if (twoMinMode && !isBatchPrint && item.revision2Min) {
       const r2 = item.revision2Min;
@@ -365,12 +661,13 @@
           </div>
           <h2>${item.title}</h2>
           <div class="hero-controls">
-            <button class="hero-btn active" onclick="window.toggleTwoMinMode()">Switch to Full 6-Mark Answer</button>
-            <button class="hero-btn" onclick="window.toggleBookmark(${item.id})">${isBookmarked ? '&#9733; Bookmarked' : '&#9734; Bookmark'}</button>
+            <button class="hero-btn active" onclick="window.toggleTwoMinMode()">Switch to Full Answer</button>
+            <button class="hero-btn" onclick="window.toggleBookmark(${arg})">${isBookmarked ? '&#9733; Bookmarked' : '&#9734; Bookmark'}</button>
           </div>
         </div>
         <div class="section-card block-def"><h3>Must-Write Keywords</h3><ul>${(r2.keywords || []).map(k => `<li>${k}</li>`).join('')}</ul></div>
-        <div class="section-card"><h3>Key Equations &amp; Data</h3><div class="eq">${r2.equations || ''}</div><ul>${(r2.bullets || []).map(b => `<li>${b}</li>`).join('')}</ul></div>
+        <div class="section-card"><h3>Key Equations &amp; Data</h3><div class="me-eq">${r2.equations || ''}</div><ul>${(r2.bullets || []).map(b => `<li>${b}</li>`).join('')}</ul></div>
+        ${memoryHtml}
         ${diagramsHtml}
       `;
     }
@@ -389,28 +686,16 @@
       </section>
     `).join('');
 
-    const mem = item.memory || {};
-    const memoryHtml = mem.mnemonic ? `
-      <div class="memory-card">
-        <h3>&#128161; Memory System &amp; 30-Second Recall</h3>
-        <p><strong>Mnemonic:</strong> ${mem.mnemonic}</p>
-        ${mem.expansion && mem.expansion.length ? `<ul>${mem.expansion.map(e => `<li>${e}</li>`).join('')}</ul>` : ''}
-        ${mem.story ? `<p><strong>Story / Analogy:</strong> ${mem.story}</p>` : ''}
-        ${mem.flow ? `<div class="eq" style="margin:8px 0;"><strong>Flow:</strong> ${mem.flow}</div>` : ''}
-        ${mem.revise30s && mem.revise30s.length ? `<p><strong>30-Second Revision:</strong></p><ul>${mem.revise30s.map(r => `<li>${r}</li>`).join('')}</ul>` : ''}
-      </div>
-    ` : '';
-
     const selfTestHtml = (item.selfTest && item.selfTest.length) ? `
       <div class="section-card self-test-card">
         <div class="section-header"><h3>&#9989; Self-Test Practice (${item.selfTest.length} Questions)</h3></div>
-        ${item.selfTest.map((st, idx) => `
+        ${item.selfTest.map((stItem, idx) => `
           <div class="self-test-item">
             <div class="st-q">
-              <span><strong>Q${idx + 1}.</strong> ${st.q}</span>
-              <button class="action-btn" onclick="window.toggleSelfTest(${item.id}, ${idx}, this)">Show Answer</button>
+              <span><strong>Q${idx + 1}.</strong> ${stItem.q}</span>
+              <button class="action-btn" onclick="window.toggleSelfTest(${arg}, ${idx}, this)">Show Answer</button>
             </div>
-            <div class="st-a" id="st-a-${item.id}-${idx}">${st.a}</div>
+            <div class="st-a" id="st-a-${dId}-${idx}">${stItem.a}</div>
           </div>
         `).join('')}
       </div>
@@ -426,25 +711,29 @@
     const notesHtml = !isBatchPrint ? `
       <div class="section-card">
         <div class="section-header"><h3>&#128221; Personal Notes</h3><span style="font-size:0.76rem;color:var(--muted);">Auto-saved locally</span></div>
-        <textarea class="notes-textarea" placeholder="Write your own shortcut, class note, or professor tip..." oninput="window.saveNote(${item.id}, this.value)">${(notes[item.id] || '').replace(/</g, '&lt;')}</textarea>
+        <textarea class="notes-textarea" placeholder="Write your own shortcut, class note, or professor tip..." oninput="window.saveNote(${arg}, this.value)">${(s.notes[item.id] || '').replace(/</g, '&lt;')}</textarea>
       </div>
     ` : '';
+
+    const markSplit = currentSubject === 'me'
+      ? 'Definition &amp; Principle: 1 &bull; Derivation / Equations: 1.5 &bull; Labelled Diagram: 1.5 &bull; Construction &amp; Working: 1.5 &bull; Merits, Limits &amp; Uses: 1.5'
+      : 'Definition &amp; Principle: 1 &bull; Explanation / Mechanism: 2 &bull; Equations / Table: 1 &bull; Labelled Diagram: 1.5 &bull; Uses / Advantages: 0.5';
 
     const mainCol = `
       <div class="answer-main">
         <div class="hero-band">
           <div class="hero-badges">
             <span class="hero-badge">${item.unit} &bull; ${item.code}</span>
-            <span class="hero-badge">6 Marks</span>
+            <span class="hero-badge me-amber-badge">${item.marks ? `${item.marks} Marks` : c.marksLabel}</span>
             <span class="hero-badge">~${readMin} min read</span>
           </div>
           <h2>${item.title}</h2>
           ${!isBatchPrint ? `
           <div class="hero-controls">
-            <button class="hero-btn ${twoMinMode ? 'active' : ''}" onclick="window.toggleTwoMinMode()">${twoMinMode ? 'Full 6-Mark Answer' : '2-Minute Revision'}</button>
-            <button class="hero-btn ${isBookmarked ? 'active' : ''}" onclick="window.toggleBookmark(${item.id})">${isBookmarked ? '&#9733; Saved' : '&#9734; Save'}</button>
-            <button class="hero-btn" onclick="window.openFlashcardsModal(null, ${item.id})">&#127183; Flashcards</button>
-            <button class="hero-btn ${revised.includes(item.id) ? 'active' : ''}" onclick="window.toggleRevised()">${revised.includes(item.id) ? 'Revised &#10003;' : 'Mark Revised'}</button>
+            <button class="hero-btn ${twoMinMode ? 'active' : ''}" onclick="window.toggleTwoMinMode()">${twoMinMode ? 'Full Answer' : '2-Minute Revision'}</button>
+            <button class="hero-btn ${isBookmarked ? 'active' : ''}" onclick="window.toggleBookmark(${arg})">${isBookmarked ? '&#9733; Saved' : '&#9734; Save'}</button>
+            <button class="hero-btn" onclick="window.openFlashcardsModal(null, ${arg})">&#127183; Flashcards</button>
+            <button class="hero-btn ${s.revised.includes(item.id) ? 'active' : ''}" onclick="window.toggleRevised()">${s.revised.includes(item.id) ? 'Revised &#10003;' : 'Mark Revised'}</button>
           </div>` : ''}
         </div>
 
@@ -452,7 +741,7 @@
         <div class="tts-bar">
           <span style="font-size:0.84rem;font-weight:600;" id="ttsStatus">&#128266; Read Aloud</span>
           <div class="tts-controls">
-            <button class="action-btn" onclick="window.ttsPlay(${item.id})">&#9654; Play</button>
+            <button class="action-btn" onclick="window.ttsPlay(${arg})">&#9654; Play</button>
             <button class="action-btn" onclick="window.ttsPauseResume()">&#9208; Pause/Resume</button>
             <button class="action-btn" onclick="window.ttsStop()">&#9209; Stop</button>
             <select class="action-btn" onchange="window.setTtsRate(this.value)" aria-label="Speech speed">
@@ -465,8 +754,8 @@
         </div>` : ''}
 
         <div class="examiner-box">
-          <strong>Suggested 6-Mark Split (Suggested guide, not official):</strong>
-          Definition &amp; Principle: 1 &bull; Explanation / Mechanism: 2 &bull; Equations / Table: 1 &bull; Labelled Diagram: 1.5 &bull; Uses / Advantages: 0.5
+          <strong>Suggested Marks Split (Guide, not official):</strong>
+          ${markSplit}
         </div>
 
         ${!isBatchPrint && recallMode ? `
@@ -493,7 +782,7 @@
           <h4>On This Page</h4>
           ${tocHtml}
           <hr style="margin:10px 0;border:none;border-top:1px solid var(--border);">
-          <button class="action-btn" style="width:100%;margin-bottom:6px;" onclick="window.openQuizModal(${JSON.stringify(item.unit).replace(/"/g, '&quot;')})">&#128221; ${item.unit} Quiz</button>
+          <button class="action-btn" style="width:100%;margin-bottom:6px;" onclick="window.openQuizModal('${item.unit}')">&#128221; ${item.unit} Quiz</button>
           <button class="action-btn" style="width:100%;" onclick="window.showDashboard()">&#127968; Back to Dashboard</button>
         </aside>
       </div>
@@ -501,7 +790,7 @@
   }
 
   window.selectQuestion = function (id, updateHash = true) {
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const item = qs.find(x => x.id === id);
     if (!item) return;
 
@@ -510,20 +799,23 @@
     drawTimers = {};
     drawState = {};
 
+    const s = st();
     currentView = 'question';
     currentId = id;
-    lastId = id;
-    safeWrite(KEYS.LAST, id);
+    s.lastId = id;
+    safeWrite(cfg().keys.LAST, id);
     document.body.setAttribute('data-unit', item.unit);
 
     if (updateHash) {
-      try { window.history.replaceState(null, '', '#q' + id); } catch (e) { window.location.hash = '#q' + id; }
+      const hashVal = currentSubject === 'me' ? '#me-' + id : '#q' + id;
+      try { window.history.replaceState(null, '', hashVal); } catch (e) { window.location.hash = hashVal; }
     }
 
     const idx = qs.findIndex(x => x.id === id);
     const prevId = idx > 0 ? qs[idx - 1].id : null;
     const nextId = idx < qs.length - 1 ? qs[idx + 1].id : null;
-    const srsRec = srsData[id];
+    const arg = idArg(id);
+    const srsRec = s.srsData[id];
     const srsStatus = srsRec
       ? `Spaced Revision: <strong>${srsRec.rating}</strong> &bull; Next due <strong>${new Date(srsRec.dueAt).toLocaleDateString()}</strong>`
       : 'Spaced Revision: Rate your confidence after reading:';
@@ -532,18 +824,18 @@
       <div class="srs-bar">
         <span>${srsStatus}</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="action-btn" style="border-color:#dc2626;color:#dc2626;" onclick="window.rateQuestion(${id}, 'Again')">Again (Today)</button>
-          <button class="action-btn" style="border-color:#ca8a04;color:#b45309;" onclick="window.rateQuestion(${id}, 'Hard')">Hard (1d)</button>
-          <button class="action-btn" style="border-color:#15803D;color:#15803D;" onclick="window.rateQuestion(${id}, 'Easy')">Easy (3d+)</button>
+          <button class="action-btn" style="border-color:#dc2626;color:#dc2626;" onclick="window.rateQuestion(${arg}, 'Again')">Again (Today)</button>
+          <button class="action-btn" style="border-color:#ca8a04;color:#b45309;" onclick="window.rateQuestion(${arg}, 'Hard')">Hard (1d)</button>
+          <button class="action-btn" style="border-color:#15803D;color:#15803D;" onclick="window.rateQuestion(${arg}, 'Easy')">Easy (3d+)</button>
         </div>
       </div>
     `;
 
     const navBar = `
       <div class="nav-footer">
-        <button class="action-btn" ${prevId ? `onclick="window.selectQuestion(${prevId})"` : 'disabled style="opacity:0.4"'}>&larr; Previous</button>
-        <button class="action-btn" onclick="window.showDashboard()">&#127968; Units</button>
-        <button class="action-btn" ${nextId ? `onclick="window.selectQuestion(${nextId})"` : 'disabled style="opacity:0.4"'}>Next &rarr;</button>
+        <button class="action-btn" ${prevId !== null ? `onclick="window.selectQuestion(${idArg(prevId)})"` : 'disabled style="opacity:0.4"'}>&larr; Previous</button>
+        <button class="action-btn" onclick="window.showDashboard()">&#127968; Overview</button>
+        <button class="action-btn" ${nextId !== null ? `onclick="window.selectQuestion(${idArg(nextId)})"` : 'disabled style="opacity:0.4"'}>Next &rarr;</button>
       </div>
     `;
 
@@ -551,7 +843,7 @@
     area.innerHTML = renderQuestionHtml(item, false) + srsBar + navBar;
     area.scrollTop = 0;
 
-    const q = (document.getElementById('searchInput').value || '').trim();
+    const q = (document.getElementById('searchInput')?.value || '').trim();
     if (q) highlightMatches(area, q);
 
     window.renderList();
@@ -560,20 +852,20 @@
 
   /* Diagram Controls + Step-by-Step Draw Player */
   window.switchDiagMode = function (qId, idx, useSketch) {
-    const item = (window.QUESTIONS || []).find(q => q.id === qId);
+    const item = qsAll().find(q => q.id === qId);
     if (!item || !item.diagrams[idx]) return;
     const d = item.diagrams[idx];
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     const stage = document.getElementById(`stage-${key}`);
     if (!stage) return;
     stage.innerHTML = useSketch ? (d.examSketch || d.svg) : d.svg;
-    document.getElementById(`tab-det-${key}`).classList.toggle('active', !useSketch);
-    document.getElementById(`tab-sk-${key}`).classList.toggle('active', useSketch);
+    document.getElementById(`tab-det-${key}`)?.classList.toggle('active', !useSketch);
+    document.getElementById(`tab-sk-${key}`)?.classList.toggle('active', useSketch);
     window.resetDraw(qId, idx, true);
   };
 
   window.toggleDiagLabels = function (qId, idx) {
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     const stage = document.getElementById(`stage-${key}`);
     const btn = document.getElementById(`lbl-btn-${key}`);
     if (!stage) return;
@@ -586,7 +878,7 @@
   };
 
   window.handleStageClick = function (ev, qId, idx) {
-    const stage = document.getElementById(`stage-${qId}-${idx}`);
+    const stage = document.getElementById(`stage-${domId(qId)}-${idx}`);
     if (!stage) return;
     if (stage.classList.contains('labels-hidden')) {
       const lbl = ev.target.closest ? ev.target.closest('.svg-label-item') : null;
@@ -606,27 +898,27 @@
   };
 
   function applyDrawStep(qId, idx, stepNum) {
-    const key = `${qId}-${idx}`;
-    const item = (window.QUESTIONS || []).find(q => q.id === qId);
+    const key = `${domId(qId)}-${idx}`;
+    const item = qsAll().find(q => q.id === qId);
     const d = item && item.diagrams[idx];
     const stage = document.getElementById(`stage-${key}`);
     if (!d || !stage) return;
     const steps = d.drawSteps || [];
     const total = steps.length;
-    const s = Math.max(1, Math.min(total, stepNum));
-    drawState[key] = s;
+    const step = Math.max(1, Math.min(total, stepNum));
+    drawState[key] = step;
     stage.querySelectorAll('[data-step]').forEach(el => {
       const elStep = Number(el.getAttribute('data-step'));
-      el.classList.toggle('draw-step-hidden', elStep > s);
+      el.classList.toggle('draw-step-hidden', elStep > step);
     });
     const stEl = document.getElementById(`dp-status-${key}`);
     const txEl = document.getElementById(`dp-text-${key}`);
-    if (stEl) stEl.textContent = `Step ${s} of ${total}`;
-    if (txEl) txEl.textContent = steps[s - 1] || '';
+    if (stEl) stEl.textContent = `Step ${step} of ${total}`;
+    if (txEl) txEl.textContent = steps[step - 1] || '';
   }
 
   window.toggleDrawPlayer = function (qId, idx) {
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     const box = document.getElementById(`dp-${key}`);
     if (!box) return;
     const open = box.classList.toggle('open');
@@ -635,13 +927,13 @@
   };
 
   window.stepDraw = function (qId, idx, delta) {
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     const cur = drawState[key] || 1;
     applyDrawStep(qId, idx, cur + delta);
   };
 
   window.toggleDrawAuto = function (qId, idx) {
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     const btn = document.getElementById(`dp-play-${key}`);
     if (drawTimers[key]) {
       clearInterval(drawTimers[key]);
@@ -649,7 +941,7 @@
       if (btn) btn.innerHTML = '&#9654; Play';
       return;
     }
-    const item = (window.QUESTIONS || []).find(q => q.id === qId);
+    const item = qsAll().find(q => q.id === qId);
     const total = (item && item.diagrams[idx] && item.diagrams[idx].drawSteps || []).length;
     if (!total) return;
     if ((drawState[key] || 1) >= total) applyDrawStep(qId, idx, 1);
@@ -667,7 +959,7 @@
   };
 
   window.resetDraw = function (qId, idx, keepBoxState) {
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     if (drawTimers[key]) { clearInterval(drawTimers[key]); delete drawTimers[key]; }
     const stage = document.getElementById(`stage-${key}`);
     if (stage) stage.querySelectorAll('[data-step]').forEach(el => el.classList.remove('draw-step-hidden'));
@@ -713,15 +1005,15 @@
   }
 
   window.downloadDiagramPng = function (qId, idx) {
-    const item = (window.QUESTIONS || []).find(q => q.id === qId);
-    const svgEl = document.getElementById(`stage-${qId}-${idx}`)?.querySelector('svg');
+    const item = qsAll().find(q => q.id === qId);
+    const svgEl = document.getElementById(`stage-${domId(qId)}-${idx}`)?.querySelector('svg');
     exportSvgAsPng(svgEl, `${item ? item.code : 'diagram'}-fig${idx + 1}.png`);
   };
 
   window.openDiagramZoom = function (qId, idx) {
-    const item = (window.QUESTIONS || []).find(q => q.id === qId);
+    const item = qsAll().find(q => q.id === qId);
     if (!item || !item.diagrams[idx]) return;
-    const key = `${qId}-${idx}`;
+    const key = `${domId(qId)}-${idx}`;
     zoomState = {
       qId, diagIdx: idx,
       sketch: document.getElementById(`tab-sk-${key}`)?.classList.contains('active') || false,
@@ -732,7 +1024,7 @@
   };
 
   function renderZoomModal() {
-    const item = (window.QUESTIONS || []).find(q => q.id === zoomState.qId);
+    const item = qsAll().find(q => q.id === zoomState.qId);
     if (!item) return;
     const d = item.diagrams[zoomState.diagIdx];
     const body = document.getElementById('zoomBody');
@@ -753,25 +1045,34 @@
   window.toggleZoomSketch = function () { zoomState.sketch = !zoomState.sketch; renderZoomModal(); };
   window.toggleZoomLabels = function () { zoomState.hideLabels = !zoomState.hideLabels; renderZoomModal(); };
   window.downloadZoomPng = function () {
-    const item = (window.QUESTIONS || []).find(q => q.id === zoomState.qId);
+    const item = qsAll().find(q => q.id === zoomState.qId);
     exportSvgAsPng(document.getElementById('zoomBody').querySelector('svg'), `${item ? item.code : 'diagram'}-fig${zoomState.diagIdx + 1}.png`);
   };
 
   /* Study Mode Toggles */
+  window.toggleTricksMode = function () {
+    tricksOnlyMode = !tricksOnlyMode;
+    document.getElementById('meTricksBtn')?.classList.toggle('active-mode', tricksOnlyMode);
+    if (currentView === 'question' && currentId !== null) window.selectQuestion(currentId, false);
+    else window.showDashboard(false);
+  };
+
   window.toggleTwoMinMode = function () {
     twoMinMode = !twoMinMode;
     if (currentView === 'question' && currentId !== null) window.selectQuestion(currentId, false);
   };
+
   window.toggleRecallMode = function () {
     recallMode = !recallMode;
-    document.getElementById('recallBtn').classList.toggle('active-mode', recallMode);
-    const qs = window.QUESTIONS || [];
+    document.getElementById('recallBtn')?.classList.toggle('active-mode', recallMode);
+    const qs = qsAll();
     if (currentView === 'question' && currentId !== null) {
       window.selectQuestion(currentId, false);
     } else if (recallMode && qs.length) {
-      window.selectQuestion(lastId || qs[0].id, true);
+      window.selectQuestion(st().lastId || qs[0].id, true);
     }
   };
+
   window.revealSection = function (sIdx, btn) {
     const el = document.getElementById(`sec-body-${sIdx}`);
     if (!el) return;
@@ -782,43 +1083,48 @@
     document.querySelectorAll('.section-body').forEach(el => el.classList.remove('recall-hidden'));
   };
   window.toggleSelfTest = function (qId, idx, btn) {
-    const a = document.getElementById(`st-a-${qId}-${idx}`);
+    const a = document.getElementById(`st-a-${domId(qId)}-${idx}`);
     if (!a) return;
     const open = a.classList.toggle('open');
     btn.textContent = open ? 'Hide Answer' : 'Show Answer';
   };
 
   window.toggleBookmark = function (id) {
-    if (bookmarks.includes(id)) bookmarks = bookmarks.filter(x => x !== id);
-    else bookmarks.push(id);
-    safeWrite(KEYS.BOOKMARKS, bookmarks);
+    const s = st();
+    if (s.bookmarks.includes(id)) s.bookmarks = s.bookmarks.filter(x => x !== id);
+    else s.bookmarks.push(id);
+    safeWrite(cfg().keys.BOOKMARKS, s.bookmarks);
     if (currentView === 'question' && currentId === id) window.selectQuestion(id, false);
+    else if (currentView === 'home') window.showDashboard(false);
     else window.renderList();
   };
 
   window.saveNote = function (id, text) {
-    notes[id] = text;
-    safeWrite(KEYS.NOTES, notes);
+    const s = st();
+    s.notes[id] = text;
+    safeWrite(cfg().keys.NOTES, s.notes);
   };
 
   window.toggleRevised = function () {
     if (currentId === null) return;
-    if (revised.includes(currentId)) revised = revised.filter(x => x !== currentId);
-    else revised.push(currentId);
-    safeWrite(KEYS.REVISED, revised);
+    const s = st();
+    if (s.revised.includes(currentId)) s.revised = s.revised.filter(x => x !== currentId);
+    else s.revised.push(currentId);
+    safeWrite(cfg().keys.REVISED, s.revised);
     updateProgress();
     window.selectQuestion(currentId, false);
   };
 
   window.rateQuestion = function (id, rating) {
+    const s = st();
     const now = Date.now();
-    const prev = srsData[id] && typeof srsData[id].intervalDays === 'number' ? srsData[id].intervalDays : 0;
+    const prev = s.srsData[id] && typeof s.srsData[id].intervalDays === 'number' ? s.srsData[id].intervalDays : 0;
     const intervalDays = rating === 'Hard' ? 1 : (rating === 'Easy' ? Math.max(3, prev ? prev * 2 : 3) : 0);
-    srsData[id] = { rating, intervalDays, dueAt: now + intervalDays * 86400000 };
-    safeWrite(KEYS.SRS, srsData);
-    if (rating === 'Easy' && !revised.includes(id)) {
-      revised.push(id);
-      safeWrite(KEYS.REVISED, revised);
+    s.srsData[id] = { rating, intervalDays, dueAt: now + intervalDays * 86400000 };
+    safeWrite(cfg().keys.SRS, s.srsData);
+    if (rating === 'Easy' && !s.revised.includes(id)) {
+      s.revised.push(id);
+      safeWrite(cfg().keys.REVISED, s.revised);
     }
     updateProgress();
     if (currentView === 'question' && currentId === id) window.selectQuestion(id, false);
@@ -843,7 +1149,35 @@
   ];
 
   function renderFormulaAndCalc() {
-    document.getElementById('formulaTabBody').innerHTML = `
+    const fBody = document.getElementById('formulaTabBody');
+    const cBody = document.getElementById('calcTabBody');
+    const calcBtn = document.getElementById('ftab-calc');
+
+    if (currentSubject === 'me') {
+      if (calcBtn) calcBtn.style.display = 'none';
+      document.getElementById('ftab-formulas').innerHTML = '&#128208; ME1308 Master Formula Sheet';
+      fBody.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <tr><th>Topic</th><th>Formula / Equation</th></tr>
+            <tr><td><strong>Inputs Model &amp; Negative Feedback</strong></td><td>output = F<sub>D</sub>(i<sub>M</sub>)&middot;i<sub>D</sub> + F<sub>I</sub>(i<sub>M</sub>)&middot;i<sub>I</sub> &nbsp;|&nbsp; y = K<sub>A</sub>x / (1 + K<sub>A</sub>K<sub>F</sub>) &asymp; x / K<sub>F</sub></td></tr>
+            <tr><td><strong>1st-Order &amp; Strain Gauge</strong></td><td>&tau;(dy/dt) + y = Kx; Step: y = KA(1 &minus; e<sup>&minus;t/&tau;</sup>) &nbsp;|&nbsp; K = 1 + 2&nu; + (d&rho;/&rho;)/&epsilon;; Quarter bridge V<sub>o</sub> &asymp; V<sub>s</sub>K&epsilon;/4</td></tr>
+            <tr><td><strong>Diaphragm, McLeod, Bridgman, Vacuum</strong></td><td>y = 3PR<sup>4</sup>(1&minus;&nu;<sup>2</sup>)/(16Et<sup>3</sup>) &nbsp;|&nbsp; P<sub>1</sub> = ah<sup>2</sup>/(V &minus; ah) &asymp; ah<sup>2</sup>/V &nbsp;|&nbsp; R = R<sub>0</sub>(1 + b&Delta;P) &nbsp;|&nbsp; Knudsen P &asymp; 4FT/(A&Delta;T); Ion P = I<sub>p</sub>/(SI<sub>e</sub>)</td></tr>
+            <tr><td><strong>Proving Ring, Hydraulic, Strain &amp; Torsion</strong></td><td>&delta; &asymp; 0.149 FR<sup>3</sup>/(EI) &nbsp;|&nbsp; F = P&middot;A &nbsp;|&nbsp; dV<sub>o</sub> = (1+&nu;)K&epsilon;V<sub>s</sub>/2 &nbsp;|&nbsp; &tau; = 16T/(&pi;D<sup>3</sup>); T = &pi;D<sup>3</sup>GV<sub>o</sub>/(8KV<sub>s</sub>); P = 2&pi;NT/60</td></tr>
+            <tr><td><strong>Orifice, Pitot, Rotameter, EMF, Turbine</strong></td><td>Q = C<sub>d</sub>A<sub>0</sub>A<sub>1</sub>&radic;(2gh)/&radic;(A<sub>1</sub><sup>2</sup>&minus;A<sub>0</sub><sup>2</sup>) &nbsp;|&nbsp; V = C<sub>v</sub>&radic;(2g&Delta;h) &nbsp;|&nbsp; Q<sub>rot</sub> &prop; A<sub>a</sub>&radic;(&rho;<sub>f</sub>&minus;&rho;) &nbsp;|&nbsp; E = BDV; Q = (&pi;D/4B)E &nbsp;|&nbsp; Q = f/K<sub>flow</sub></td></tr>
+            <tr><td><strong>Thermometry &amp; Radiation</strong></td><td>K = &deg;C + 273.15; F = 9C/5 + 32 &nbsp;|&nbsp; &Delta;T<sub>stem</sub> = 0.00016n(t<sub>1</sub>&minus;t<sub>2</sub>) &nbsp;|&nbsp; r &asymp; 2t/[3(&alpha;<sub>h</sub>&minus;&alpha;<sub>l</sub>)(T&minus;T<sub>0</sub>)] &nbsp;|&nbsp; R<sub>t</sub> = R<sub>ref</sub>(1+&alpha;&Delta;t); NTC R = R<sub>0</sub>exp[&beta;(1/T&minus;1/T<sub>0</sub>)]</td></tr>
+            <tr><td><strong>Level &amp; Speed</strong></td><td>F<sub>disp</sub> = W &minus; &rho;gAL &nbsp;|&nbsp; h = (P<sub>H</sub>&minus;P<sub>L</sub>)/(&rho;g) &nbsp;|&nbsp; C = 2&pi;&epsilon;<sub>0</sub>[&epsilon;<sub>L</sub>h+&epsilon;<sub>g</sub>(L&minus;h)]/ln(D/d) &nbsp;|&nbsp; N = 60f/T; Strobo N = 60f<sub>max</sub>, n = f<sub>1</sub>f<sub>2</sub>(m&minus;1)/(f<sub>1</sub>&minus;f<sub>2</sub>)</td></tr>
+          </table>
+        </div>
+      `;
+      cBody.innerHTML = '';
+      return;
+    }
+
+    if (calcBtn) calcBtn.style.display = 'inline-block';
+    document.getElementById('ftab-formulas').innerHTML = '&#128208; Formula &amp; Reaction Sheet';
+
+    fBody.innerHTML = `
       <div class="table-wrap">
         <table>
           <tr><th>Topic</th><th>Formula / Equation</th></tr>
@@ -859,7 +1193,7 @@
       </div>
     `;
 
-    document.getElementById('calcTabBody').innerHTML = `
+    cBody.innerHTML = `
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
         <button class="action-btn" onclick="window.loadCalcPreset(1)">Load Q4 Problem 1 (10,000 L)</button>
         <button class="action-btn" onclick="window.loadCalcPreset(2)">Load Q4 Problem 2 (20,000 L)</button>
@@ -919,22 +1253,23 @@
   };
 
   window.openFormulaModal = function (tab = 'formulas') {
-    if (!document.getElementById('formulaTabBody').innerHTML) renderFormulaAndCalc();
-    window.switchFormulaTab(tab);
+    renderFormulaAndCalc();
+    window.switchFormulaTab(currentSubject === 'me' ? 'formulas' : tab);
     document.getElementById('formulaModal').classList.add('open');
   };
 
   window.switchFormulaTab = function (tab) {
-    document.getElementById('formulaTabBody').style.display = tab === 'formulas' ? 'block' : 'none';
-    document.getElementById('calcTabBody').style.display = tab === 'calc' ? 'block' : 'none';
-    document.getElementById('ftab-formulas').classList.toggle('active', tab === 'formulas');
-    document.getElementById('ftab-calc').classList.toggle('active', tab === 'calc');
+    const showCalc = currentSubject === 'chem' && tab === 'calc';
+    document.getElementById('formulaTabBody').style.display = showCalc ? 'none' : 'block';
+    document.getElementById('calcTabBody').style.display = showCalc ? 'block' : 'none';
+    document.getElementById('ftab-formulas')?.classList.toggle('active', !showCalc);
+    document.getElementById('ftab-calc')?.classList.toggle('active', showCalc);
   };
 
   /* Flashcards */
   window.openFlashcardsModal = function (unitFilter, qIdFilter) {
-    const qs = window.QUESTIONS || [];
-    const pool = qIdFilter ? qs.filter(q => q.id === qIdFilter)
+    const qs = qsAll();
+    const pool = qIdFilter !== undefined && qIdFilter !== null ? qs.filter(q => q.id === qIdFilter)
       : (unitFilter && unitFilter !== 'ALL' ? qs.filter(q => q.unit === unitFilter) : qs);
     const cards = [];
     pool.forEach(q => (q.flashcards || []).forEach(fc => cards.push({ ...fc, qId: q.id, code: q.code })));
@@ -949,18 +1284,19 @@
       body.innerHTML = '<p>No flashcards loaded for this filter yet.</p>';
       return;
     }
-    const c = flashState.cards[flashState.idx];
+    const card = flashState.cards[flashState.idx];
+    const arg = idArg(card.qId);
     body.innerHTML = `
-      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Card ${flashState.idx + 1} / ${flashState.cards.length} (${c.code}) &bull; Tap card to flip</p>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:8px;">Card ${flashState.idx + 1} / ${flashState.cards.length} (${card.code}) &bull; Tap card to flip</p>
       <div class="flashcard-box" onclick="window.flipFlashcard()">
-        <strong style="font-size:1.05rem;">${flashState.flipped ? c.back : c.front}</strong>
+        <strong style="font-size:1.05rem;">${flashState.flipped ? card.back : card.front}</strong>
         <span style="font-size:0.76rem;color:var(--muted);margin-top:10px;">${flashState.flipped ? '(Answer)' : '(Question — tap to reveal)'}</span>
       </div>
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;gap:6px;">
-          <button class="action-btn" style="border-color:#dc2626;color:#dc2626;" onclick="window.rateQuestion(${c.qId}, 'Again'); window.nextFlashcard();">Again</button>
-          <button class="action-btn" style="border-color:#ca8a04;color:#b45309;" onclick="window.rateQuestion(${c.qId}, 'Hard'); window.nextFlashcard();">Hard</button>
-          <button class="action-btn" style="border-color:#15803D;color:#15803D;" onclick="window.rateQuestion(${c.qId}, 'Easy'); window.nextFlashcard();">Easy</button>
+          <button class="action-btn" style="border-color:#dc2626;color:#dc2626;" onclick="window.rateQuestion(${arg}, 'Again'); window.nextFlashcard();">Again</button>
+          <button class="action-btn" style="border-color:#ca8a04;color:#b45309;" onclick="window.rateQuestion(${arg}, 'Hard'); window.nextFlashcard();">Hard</button>
+          <button class="action-btn" style="border-color:#15803D;color:#15803D;" onclick="window.rateQuestion(${arg}, 'Easy'); window.nextFlashcard();">Easy</button>
         </div>
         <button class="action-btn" onclick="window.nextFlashcard()">Next Card &rarr;</button>
       </div>
@@ -976,7 +1312,7 @@
 
   /* Unit Quiz */
   window.openQuizModal = function (unitFilter) {
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const cur = qs.find(q => q.id === currentId);
     const targetUnit = (unitFilter && unitFilter !== 'ALL') ? unitFilter : (unitFilter === 'ALL' ? null : (cur ? cur.unit : null));
     const pool = targetUnit ? qs.filter(q => q.unit === targetUnit) : qs;
@@ -1024,9 +1360,9 @@
   /* Timed Mock Test */
   window.openMockModal = function () {
     if (mockTimer) clearInterval(mockTimer);
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     document.getElementById('mockBody').innerHTML = `
-      <p>Generate a randomized 6-mark exam mock paper from loaded questions (${qs.length} available) with a live timer and self-marking checklist.</p>
+      <p>Generate a randomized exam mock paper from loaded ${cfg().brandTitle} questions (${qs.length} available) with a live timer and self-marking checklist.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
         <button class="action-btn btn-primary" onclick="window.startMock(3, 15)">Quick Mock (3 Qs, 15 min)</button>
         <button class="action-btn" onclick="window.startMock(5, 25)">Full Section Mock (5 Qs, 25 min)</button>
@@ -1037,26 +1373,28 @@
 
   window.startMock = function (count, mins) {
     if (mockTimer) clearInterval(mockTimer);
-    const pool = [...(window.QUESTIONS || [])].sort(() => Math.random() - 0.5).slice(0, Math.min(count, (window.QUESTIONS || []).length));
+    const qs = qsAll();
+    const pool = [...qs].sort(() => Math.random() - 0.5).slice(0, Math.min(count, qs.length));
+    const perQ = currentSubject === 'me' ? 7 : 6;
     let secs = mins * 60;
     document.getElementById('mockBody').innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--u-soft);border-radius:8px;margin-bottom:12px;">
-        <strong>Mock Paper (${pool.length} &times; 6 = ${pool.length * 6} Marks)</strong>
+        <strong>Mock Paper (${pool.length} &times; ${perQ} = ${pool.length * perQ} Marks)</strong>
         <strong id="mockTimerDisplay">${mins}:00</strong>
       </div>
       ${pool.map((q, i) => `
         <div class="section-card" style="margin-bottom:10px;">
-          <p><strong>Q${i + 1} (${q.code} — 6 Marks):</strong> ${q.title}</p>
+          <p><strong>Q${i + 1} (${q.code} — ${perQ} Marks):</strong> ${q.title}</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:0.84rem;margin-top:6px;">
             <label><input type="checkbox" class="mock-chk" value="1"> Def/Principle (1)</label>
-            <label><input type="checkbox" class="mock-chk" value="2"> Explanation (2)</label>
-            <label><input type="checkbox" class="mock-chk" value="1"> Equations/Table (1)</label>
+            <label><input type="checkbox" class="mock-chk" value="${currentSubject === 'me' ? 2 : 2}"> Working (2)</label>
+            <label><input type="checkbox" class="mock-chk" value="${currentSubject === 'me' ? 1.5 : 1}"> Equations/Table (${currentSubject === 'me' ? 1.5 : 1})</label>
             <label><input type="checkbox" class="mock-chk" value="1.5"> Diagram (1.5)</label>
-            <label><input type="checkbox" class="mock-chk" value="0.5"> Uses/Adv (0.5)</label>
+            <label><input type="checkbox" class="mock-chk" value="${currentSubject === 'me' ? 1 : 0.5}"> Merits/Uses (${currentSubject === 'me' ? 1 : 0.5})</label>
           </div>
         </div>
       `).join('')}
-      <button class="action-btn btn-primary" onclick="window.scoreMock(${pool.length * 6})">Finish &amp; Calculate Score</button>
+      <button class="action-btn btn-primary" onclick="window.scoreMock(${pool.length * perQ})">Finish &amp; Calculate Score</button>
       <p id="mockScoreOut" style="margin-top:10px;font-weight:700;"></p>
     `;
     mockTimer = setInterval(() => {
@@ -1064,8 +1402,8 @@
       const el = document.getElementById('mockTimerDisplay');
       if (!el) { clearInterval(mockTimer); return; }
       const m = Math.floor(Math.max(0, secs) / 60);
-      const s = String(Math.max(0, secs) % 60).padStart(2, '0');
-      el.textContent = `${m}:${s}`;
+      const sec = String(Math.max(0, secs) % 60).padStart(2, '0');
+      el.textContent = `${m}:${sec}`;
       if (secs <= 0) clearInterval(mockTimer);
     }, 1000);
   };
@@ -1077,23 +1415,42 @@
     document.getElementById('mockScoreOut').textContent = `Self-Marked Score: ${total} / ${maxMarks} Marks`;
   };
 
-  /* Backup Export / Import */
+  /* Backup Export / Import (Preserving both Chemistry & ME1308 separately) */
   window.openBackupModal = function () { document.getElementById('backupModal').classList.add('open'); };
   window.exportProgressFile = function () {
-    const data = { revised, srsData, bookmarks, notes, examDate, prefs, exportedAt: new Date().toISOString() };
+    const data = {
+      revised: states.chem.revised,
+      srsData: states.chem.srsData,
+      bookmarks: states.chem.bookmarks,
+      notes: states.chem.notes,
+      examDate: states.chem.examDate,
+      me1308: states.me,
+      prefs,
+      currentSubject,
+      exportedAt: new Date().toISOString()
+    };
     const jsonText = JSON.stringify(data, null, 2);
     if (window.AndroidBridge && window.AndroidBridge.saveFile) {
-      window.AndroidBridge.saveFile('sh1222_progress_backup.json', 'application/json', jsonText, false);
+      window.AndroidBridge.saveFile('portal_progress_backup.json', 'application/json', jsonText, false);
       document.getElementById('backupStatus').textContent = 'Backup saved via Android Downloads.';
       return;
     }
     const blob = new Blob([jsonText], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sh1222_progress_backup.json';
+    a.download = 'portal_progress_backup.json';
     a.click();
-    document.getElementById('backupStatus').textContent = 'Backup downloaded as sh1222_progress_backup.json.';
+    document.getElementById('backupStatus').textContent = 'Backup downloaded as portal_progress_backup.json.';
   };
+
+  function restoreBucket(bucket, keys, src) {
+    if (!src || typeof src !== 'object') return;
+    if (Array.isArray(src.revised)) { bucket.revised = src.revised; safeWrite(keys.REVISED, bucket.revised); }
+    if (src.srsData && typeof src.srsData === 'object') { bucket.srsData = src.srsData; safeWrite(keys.SRS, bucket.srsData); }
+    if (Array.isArray(src.bookmarks)) { bucket.bookmarks = src.bookmarks; safeWrite(keys.BOOKMARKS, bucket.bookmarks); }
+    if (src.notes && typeof src.notes === 'object') { bucket.notes = src.notes; safeWrite(keys.NOTES, bucket.notes); }
+    if (typeof src.examDate === 'string') { bucket.examDate = src.examDate; safeWrite(keys.EXAM, bucket.examDate); }
+  }
 
   window.importProgressFile = function (ev) {
     const file = ev.target.files && ev.target.files[0];
@@ -1102,11 +1459,8 @@
     reader.onload = function () {
       try {
         const d = JSON.parse(String(reader.result));
-        if (Array.isArray(d.revised)) { revised = d.revised; safeWrite(KEYS.REVISED, revised); }
-        if (d.srsData && typeof d.srsData === 'object') { srsData = d.srsData; safeWrite(KEYS.SRS, srsData); }
-        if (Array.isArray(d.bookmarks)) { bookmarks = d.bookmarks; safeWrite(KEYS.BOOKMARKS, bookmarks); }
-        if (d.notes && typeof d.notes === 'object') { notes = d.notes; safeWrite(KEYS.NOTES, notes); }
-        if (typeof d.examDate === 'string') { examDate = d.examDate; safeWrite(KEYS.EXAM, examDate); }
+        restoreBucket(states.chem, CHEM_KEYS, d);
+        restoreBucket(states.me, ME_KEYS, d.me1308);
         updateProgress();
         if (currentView === 'home') window.showDashboard(false);
         else if (currentId !== null) window.selectQuestion(currentId, false);
@@ -1124,20 +1478,20 @@
   }
 
   window.ttsPlay = function (id) {
-    const item = (window.QUESTIONS || []).find(q => q.id === id);
+    const item = qsAll().find(q => q.id === id);
     if (!item || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
-      const st = document.getElementById('ttsStatus');
-      if (st) st.textContent = 'Speech synthesis unavailable in this browser.';
+      const stEl = document.getElementById('ttsStatus');
+      if (stEl) stEl.textContent = 'Speech synthesis unavailable in this browser.';
       return;
     }
     stopSpeech();
-    const text = item.title + '. ' + (item.sections || []).map(s => s.heading + '. ' + stripHtml(s.html)).join(' ');
+    const text = item.title + '. ' + (item.sections || []).map(sec => sec.heading + '. ' + stripHtml(sec.html)).join(' ');
     const utt = new SpeechSynthesisUtterance(text);
     utt.rate = ttsRate;
-    utt.onend = () => { const st = document.getElementById('ttsStatus'); if (st) st.textContent = '🔊 Finished reading'; };
+    utt.onend = () => { const stEl = document.getElementById('ttsStatus'); if (stEl) stEl.textContent = '🔊 Finished reading'; };
     window.speechSynthesis.speak(utt);
-    const st = document.getElementById('ttsStatus');
-    if (st) st.textContent = `🔊 Reading (${ttsRate}x)...`;
+    const stEl = document.getElementById('ttsStatus');
+    if (stEl) stEl.textContent = `🔊 Reading (${ttsRate}x)...`;
   };
 
   window.ttsPauseResume = function () {
@@ -1148,8 +1502,8 @@
 
   window.ttsStop = function () {
     stopSpeech();
-    const st = document.getElementById('ttsStatus');
-    if (st) st.textContent = '🔊 Read Aloud stopped';
+    const stEl = document.getElementById('ttsStatus');
+    if (stEl) stEl.textContent = '🔊 Read Aloud stopped';
   };
 
   window.setTtsRate = function (r) { ttsRate = parseFloat(r) || 1; };
@@ -1160,14 +1514,14 @@
     const idx = order.indexOf(prefs.theme || 'light');
     prefs.theme = order[(idx + 1) % order.length];
     applyTheme();
-    safeWrite(KEYS.PREFS, prefs);
+    safeWrite(PREFS_KEY, prefs);
   };
 
   window.adjustFont = function (delta) {
     if (delta === 0) prefs.scale = 1;
     else prefs.scale = Math.min(1.24, Math.max(0.86, Number(((prefs.scale || 1) + delta * 0.08).toFixed(2))));
     document.documentElement.style.setProperty('--scale', String(prefs.scale));
-    safeWrite(KEYS.PREFS, prefs);
+    safeWrite(PREFS_KEY, prefs);
   };
 
   window.closeModal = function (id) {
@@ -1190,7 +1544,7 @@
 
   window.printScope = function (scope) {
     document.getElementById('printMenu').classList.remove('open');
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     if (scope === 'current') {
       if (currentView === 'home' && qs.length) window.selectQuestion(qs[0].id, false);
       document.body.classList.remove('print-batch');
@@ -1210,11 +1564,22 @@
 
   function resolveHashRoute() {
     const h = window.location.hash || '';
-    if (h === '#home') return 'home';
-    const m = h.match(/^#q(\d+)$/i);
-    if (!m) return null;
-    const id = Number(m[1]);
-    return (window.QUESTIONS || []).some(q => q.id === id) ? id : null;
+    if (h === '#home') return { type: 'home' };
+    const meM = h.match(/^#me-(.+)$/i);
+    if (meM) {
+      const targetId = meM[1];
+      if ((window.ME_QUESTIONS || []).some(q => q.id === targetId)) {
+        return { type: 'question', subject: 'me', id: targetId };
+      }
+    }
+    const qM = h.match(/^#q(\d+)$/i);
+    if (qM) {
+      const id = Number(qM[1]);
+      if ((window.QUESTIONS || []).some(q => q.id === id)) {
+        return { type: 'question', subject: 'chem', id };
+      }
+    }
+    return null;
   }
 
   // Swipe gestures on mobile
@@ -1229,7 +1594,7 @@
     const dx = ev.changedTouches[0].clientX - touchX;
     const dy = ev.changedTouches[0].clientY - touchY;
     if (Math.abs(dx) > 70 && Math.abs(dy) < 50) {
-      const qs = window.QUESTIONS || [];
+      const qs = qsAll();
       const idx = qs.findIndex(q => q.id === currentId);
       if (dx < 0 && idx < qs.length - 1) window.selectQuestion(qs[idx + 1].id);
       if (dx > 0 && idx > 0) window.selectQuestion(qs[idx - 1].id);
@@ -1250,7 +1615,7 @@
     }
     if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/i.test(document.activeElement.tagName)) return;
     if (document.querySelector('.modal-bg.open') || currentView !== 'question') return;
-    const qs = window.QUESTIONS || [];
+    const qs = qsAll();
     const idx = qs.findIndex(q => q.id === currentId);
     if (ev.key === 'ArrowLeft' && idx > 0) window.selectQuestion(qs[idx - 1].id);
     if (ev.key === 'ArrowRight' && idx >= 0 && idx < qs.length - 1) window.selectQuestion(qs[idx + 1].id);
@@ -1258,8 +1623,17 @@
 
   window.addEventListener('hashchange', () => {
     const r = resolveHashRoute();
-    if (r === 'home') window.showDashboard(false);
-    else if (typeof r === 'number' && r !== currentId) window.selectQuestion(r, false);
+    if (!r) return;
+    if (r.type === 'home') window.showDashboard(false);
+    else if (r.type === 'question') {
+      if (r.subject !== currentSubject) {
+        currentSubject = r.subject;
+        safeWrite(SUBJECT_KEY, currentSubject);
+        applySubjectChrome();
+        updateProgress();
+      }
+      if (r.id !== currentId) window.selectQuestion(r.id, false);
+    }
   });
 
   /* Mobile PWA Install, Share Link & Android APK Modal */
@@ -1359,8 +1733,8 @@
     const status = document.getElementById('appShareStatus');
     if (navigator.share && url) {
       navigator.share({
-        title: 'SH1222 Engineering Chemistry Portal',
-        text: 'All 27 SH1222 Engineering Chemistry 6-mark answers, diagrams, flashcards & mock tests!',
+        title: cfg().docTitle,
+        text: 'Offline B.Tech Engineering Chemistry & Mechanical Measurements (ME1308) Study Portal!',
         url
       }).catch(() => {});
     } else {
@@ -1381,9 +1755,17 @@
     registerOfflineServiceWorker();
     applyTheme();
     document.documentElement.style.setProperty('--scale', String(prefs.scale || 1));
-    updateProgress();
+
     const r = resolveHashRoute();
-    if (typeof r === 'number') window.selectQuestion(r, false);
+    if (r && r.type === 'question') {
+      currentSubject = r.subject;
+      safeWrite(SUBJECT_KEY, currentSubject);
+    }
+
+    applySubjectChrome();
+    updateProgress();
+
+    if (r && r.type === 'question') window.selectQuestion(r.id, false);
     else window.showDashboard(false);
   });
 })();

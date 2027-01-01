@@ -1,5 +1,6 @@
 dist/
 .cloudflare/
+backup/
 .env
 .env.*
 node_modules/

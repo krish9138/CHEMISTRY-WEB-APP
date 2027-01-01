@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "SH1222 Engineering Chemistry — Master Study Portal",
-  "short_name": "SH1222 Chem",
-  "description": "Offline B.Tech Semester 1 Engineering Chemistry study portal (GCOEA SH1222): 27 complete 6-mark answers, 34 interactive textbook SVGs, flashcard SRS, Lime-Soda calculator, and timed mock exams.",
+  "name": "SH1222 Chemistry & ME1308 Mechanical Measurements — Study Portal",
+  "short_name": "SH1222 & ME1308",
+  "description": "Offline B.Tech study portal (GCOEA): SH1222 Engineering Chemistry (27 answers, 36 SVGs) & ME1308 Mechanical Measurements (44 answers, 44 SVGs), flashcards, calculators, quizzes & mock exams.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

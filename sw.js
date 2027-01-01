@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sh1222-chem-v2-offline-1';
+const CACHE_NAME = 'sh1222-me1308-v3-offline-1';
 
 const CORE_ASSETS = [
   './',
@@ -17,7 +17,19 @@ const CORE_ASSETS = [
   './data/q11.js', './data/q12.js', './data/q13.js', './data/q14.js', './data/q15.js',
   './data/q16.js', './data/q17.js', './data/q18.js', './data/q19.js', './data/q20.js',
   './data/q21.js', './data/q22.js', './data/q23.js', './data/q24.js', './data/q25.js',
-  './data/q26.js', './data/q27.js'
+  './data/q26.js', './data/q27.js',
+  './data/me/qb1-01.js', './data/me/qb1-02.js', './data/me/qb1-03.js', './data/me/qb1-04.js',
+  './data/me/qb1-05.js', './data/me/qb1-06.js', './data/me/qb1-07.js', './data/me/qb1-08.js',
+  './data/me/qb1-09.js', './data/me/qb1-10.js', './data/me/qb1-11.js', './data/me/qb1-12.js',
+  './data/me/qb2-01.js', './data/me/qb2-02.js', './data/me/qb2-03.js', './data/me/qb2-04.js',
+  './data/me/qb2-05.js', './data/me/qb2-06.js', './data/me/qb2-07.js', './data/me/qb2-08.js',
+  './data/me/qb2-09.js', './data/me/qb2-10.js',
+  './data/me/qb3-01.js', './data/me/qb3-02.js', './data/me/qb3-03.js', './data/me/qb3-04.js',
+  './data/me/qb3-05.js', './data/me/qb3-06.js', './data/me/qb3-07.js', './data/me/qb3-08.js',
+  './data/me/qb3-09.js', './data/me/qb3-10.js', './data/me/qb3-11.js', './data/me/qb3-12.js',
+  './data/me/qb3-13.js', './data/me/qb3-14.js', './data/me/qb3-15.js', './data/me/qb3-16.js',
+  './data/me/qb3-17.js', './data/me/qb3-18.js', './data/me/qb3-19.js', './data/me/qb3-20.js',
+  './data/me/qb3-21.js', './data/me/qb3-22.js'
 ];
 
 self.addEventListener('install', (event) => {

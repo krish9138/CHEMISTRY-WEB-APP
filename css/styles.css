@@ -689,7 +689,7 @@ mark.search-hit { background: #fde047; color: #0f172a; padding: 0 2px; border-ra
 }
 
 @media print {
-  .sidebar, .topbar, .nav-footer, .diagram-toolbar, .draw-player, .srs-bar, .tts-bar, .sticky-toc, .hero-controls, .self-test-card button {
+  .sidebar, .topbar, .nav-footer, .diagram-toolbar, .draw-player, .srs-bar, .tts-bar, .sticky-toc, .hero-controls, .self-test-card button, .me-switcher, .me-collapse-btn, .me-view-toggle {
     display: none !important;
   }
   body, .main, .workspace {
@@ -698,8 +698,278 @@ mark.search-hit { background: #fde047; color: #0f172a; padding: 0 2px; border-ra
   }
   .answer-shell { display: block !important; }
   .section-body.recall-hidden, .st-a { display: block !important; }
-  .diagram-box, .eq, .block-eq, .memory-card, .section-card, .table-wrap { break-inside: avoid; page-break-inside: avoid; }
+  .diagram-box, .eq, .block-eq, .memory-card, .section-card, .table-wrap, .me-trick-card { break-inside: avoid; page-break-inside: avoid; }
   body.print-batch .workspace { display: none !important; }
   body.print-batch .print-container { display: block !important; }
   .print-question-break { page-break-after: always; break-after: page; }
+}
+
+/* ==========================================================================
+   ME1308 Mechanical Measurements Theme, Switcher, Grid, Fractions & Tricks
+   ========================================================================== */
+:root {
+  --me-teal: #0F766E;
+  --me-teal-dark: #115E59;
+  --me-teal-soft: #ccfbf1;
+  --me-teal-ink: #134e4a;
+  --me-amber: #d97706;
+  --me-amber-bg: #fef3c7;
+  --me-amber-ink: #78350f;
+}
+
+body.me-subject {
+  --u-color: #0F766E;
+  --u-soft: #ccfbf1;
+  --u-ink: #115E59;
+  --def-bg: #f0fdfa;
+  --def-bd: #0F766E;
+  --def-ink: #134e4a;
+}
+
+body.me-subject[data-unit="QB-1"] { --u-color: #0F766E; --u-soft: #ccfbf1; --u-ink: #115E59; }
+body.me-subject[data-unit="QB-2"] { --u-color: #0D9488; --u-soft: #ccfbf1; --u-ink: #115E59; }
+body.me-subject[data-unit="QB-3"] { --u-color: #115E59; --u-soft: #d1fae5; --u-ink: #064e3b; }
+
+body.theme-dark.me-subject {
+  --u-color: #0F766E;
+  --u-soft: #134e4a;
+  --u-ink: #5eead4;
+  --def-bg: #0b2b28;
+  --def-bd: #2dd4bf;
+  --def-ink: #ccfbf1;
+  --me-amber: #fbbf24;
+  --me-amber-bg: #451a03;
+  --me-amber-ink: #fde68a;
+}
+
+body.theme-sepia.me-subject {
+  --u-color: #0F766E;
+  --u-soft: #d7ebe7;
+  --u-ink: #115E59;
+}
+
+/* Subject Switcher */
+.me-switcher {
+  display: inline-flex;
+  background: var(--card-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 3px;
+  max-width: 100%;
+}
+.me-switch-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease;
+}
+.me-switch-btn.active[data-subj="chem"] {
+  background: #0284C7;
+  color: #ffffff;
+}
+.me-switch-btn.active[data-subj="me"] {
+  background: #0F766E;
+  color: #ffffff;
+}
+
+body.me-subject .hero-badge.me-amber-badge {
+  background: rgba(245, 158, 11, 0.25);
+  border-color: rgba(251, 191, 36, 0.75);
+  color: #fef3c7;
+}
+
+.me-tricks-btn.active-mode {
+  background: #d97706 !important;
+  border-color: #d97706 !important;
+  color: #ffffff !important;
+}
+
+/* Desktop Collapsible Sidebar */
+.me-collapse-btn {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (min-width: 861px) {
+  body.me-sidebar-collapsed .sidebar {
+    width: 0 !important;
+    min-width: 0 !important;
+    border-right: none !important;
+    overflow: hidden !important;
+  }
+}
+@media (max-width: 860px) {
+  .me-collapse-btn { display: none; }
+  .me-switcher { width: 100%; justify-content: stretch; }
+  .me-switch-btn { flex: 1; text-align: center; font-size: 0.72rem; padding: 5px 6px; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Question-Number Grid (Sidebar & Dashboard) */
+.me-view-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+.me-view-btn {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--card-alt);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.me-view-btn.active {
+  background: var(--u-color);
+  color: #ffffff;
+  border-color: var(--u-color);
+}
+
+.me-qgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 6px;
+  padding: 6px;
+}
+.me-qgrid-dash {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+.me-grid-chip {
+  border: 1px solid var(--border);
+  background: var(--card-alt);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 6px 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+.me-grid-chip:hover { border-color: var(--u-color); transform: translateY(-1px); }
+.me-grid-chip.active { background: var(--u-color); color: #ffffff; border-color: var(--u-color); }
+.me-grid-chip.revised { border-color: var(--adv-bd); background: var(--adv-bg); color: var(--adv-ink); }
+.me-grid-chip.active.revised { background: var(--u-color); color: #ffffff; border-color: var(--u-color); }
+
+/* Offline HTML/CSS Fractions & Square Roots */
+.me-eq {
+  background: var(--eq-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--u-color);
+  color: var(--eq-ink);
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin: 10px 0;
+  font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+  font-size: 1.02em;
+  line-height: 1.7;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.me-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  font-size: 0.9em;
+  line-height: 1.12;
+  text-align: center;
+}
+.me-num {
+  border-bottom: 1.4px solid currentColor;
+  padding: 0 4px 1px;
+  display: block;
+}
+.me-den {
+  padding: 1px 4px 0;
+  display: block;
+}
+.me-sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+}
+.me-rad-sym {
+  font-size: 1.08em;
+  line-height: 1;
+  padding-top: 2px;
+}
+.me-rad {
+  border-top: 1.4px solid currentColor;
+  padding: 1px 4px 0 2px;
+  display: inline-block;
+}
+
+/* Quick Revision (Tricks Only) Cards */
+.me-trick-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.me-trick-card {
+  background: var(--mem-bg);
+  border: 1.5px solid var(--mem-bd);
+  border-left: 5px solid var(--me-amber);
+  color: var(--mem-ink);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.me-trick-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.me-trick-eq {
+  background: rgba(255, 255, 255, 0.55);
+  color: #0f172a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: 'Cambria Math', Georgia, serif;
+  font-size: 0.86em;
+  overflow-x: auto;
+}
+body.theme-dark .me-trick-eq {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+}
+.me-grid-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+body.me-subject .svg-stage.labels-hidden .svg-label-item:not(.revealed) .label-bg {
+  fill: #ccfbf1;
+  stroke: #0F766E;
 }

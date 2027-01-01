@@ -22,14 +22,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js & validate all 27 chemistry questions
+      - name: Setup Node.js & validate all 71 questions (SH1222 + ME1308)
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
-      - name: Validate portal content & regenerate icons
+      - name: Validate portal content & sync Android assets
         run: |
           node tools/validate.js
+          node tools/validate_me.js
           node tools/generate-icons.js
           node tools/sync-android-assets.js
 
@@ -77,11 +78,14 @@ jobs:
         run: |
           if gh release view apk-latest >/dev/null 2>&1; then
             gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
+            gh release edit apk-latest \
+              --title "SH1222 & ME1308 Study Portal Android APK (v2.0.0)" \
+              --notes "Auto-built offline Android APK containing SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs)."
           else
             gh release create apk-latest build-apk/SH1222-Chemistry.apk \
               --target "${{ github.sha }}" \
-              --title "SH1222 Engineering Chemistry Android APK" \
-              --notes "Auto-built offline Android APK for SH1222 Engineering Chemistry."
+              --title "SH1222 & ME1308 Study Portal Android APK (v2.0.0)" \
+              --notes "Auto-built offline Android APK containing SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs)."
           fi
 
   deploy_pages:

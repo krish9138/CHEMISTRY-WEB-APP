@@ -18,3 +18,24 @@ Per Rule A2.7, any apparent discrepancy in PART B is NOT silently altered in the
    - PART B expands `E` as `E-factor (maximise feed in product)` (noting in standard green chemistry E-factor = kg waste / kg product, so minimizing E-factor maximizes feed in product). Preserved PART B verbatim.
 6. **Original Single-File Backup Note:**
    - `chemistry_app.html` was not present in the workspace folder; prior `index.html` and `data/unit1.js`–`unit5.js` are backed up inside `original/`.
+
+---
+
+## Mechanical Measurements (ME1308) Verification Log
+
+Per ME1308 rules and Case Study Section 4, doubtful or convention-sensitive points are preserved verbatim in `data/me/` and logged here for textbook cross-check:
+
+7. **QB1-Q1 — Active vs. Passive Instrument Convention:**
+   - **Content states:** Active = self-generating (e.g., thermocouple, Bourdon gauge); Passive = externally powered (e.g., strain gauge, capacitance probe).
+   - **Note to verify:** Some textbooks (e.g., Alan S. Morris) use the opposite convention for active vs. passive instruments. Both the convention choice and textbook note are explicitly preserved inside QB1-Q1.
+8. **QB1-Q8, QB1-Q10, QB1-Q12, QB2-Q1, QB3-Q1, QB3-Q5, QB3-Q6, QB3-Q9, QB3-Q18, QB3-Q19 — Instrument Ranges:**
+   - Ranges quoted across QB-1, QB-2, and QB-3 (e.g., McLeod `10^-6` to a few torr, Knudsen `10^-6` to `10^-2` torr, Ionization `10^-8` to `10^-3` torr, Proving ring `2 kN` to `2000 kN`, Pneumatic load cell up to `25–30 kN`, Thermocouple `-200 to 1600 °C+`, RTD `-200 to 850 °C`, Optical pyrometer `700 to 3000 °C+`, Centrifugal tachometer up to `40,000 rpm`, Revolution counter `< 2000–3000 rpm`) vary by source, fluid/gas, and mechanical geometry; preserved verbatim.
+9. **QB1-Q10 & QB1-Q12 — McLeod, Knudsen & Ionization Gauges:**
+   - Actual lower/upper pressure limits depend on bulb-to-capillary volume ratio (`V / a`), mean free path relative to vane-plate gap, and collector/filament geometry.
+10. **QB2-Q1 — Proving Ring Thin-Ring Formula vs. Real Ring Calibration:**
+    - Theoretical thin-ring deflection formulas `δ = (π/4 − 2/π)·F·R³/(E·I) ≈ 0.149 F·R³/(E·I)` and `δ = (π/2 − 4/π)·F·D³/(16EI)` hold strictly for thin circular rings (`R >> t`); real thick/forged alloy steel proving rings use an experimentally determined calibration constant `K` (`F = K·δ`) and temperature modulus correction factor.
+11. **QB1-Q7 — Strain Gauge Sensitivity Equation (`K = 1 + 2ν + (dρ/ρ)/ε`):**
+    - Uses cylindrical Poisson contraction `dA/A = 2 dD/D = -2ν dL/L`; semiconductor gauges derive high `K` (~100+) predominantly from the piezoresistive `(dρ/ρ)/ε` term.
+12. **QB3-Q12 — Displacer Density Note:**
+    - Displacer force `F = W − ρ·g·A·L` directly tracks liquid density `ρ` and submerged length `L`; load cells measure total tank mass directly without liquid contact, so density only enters when converting mass to level `h = m / (ρ·A)`.
+

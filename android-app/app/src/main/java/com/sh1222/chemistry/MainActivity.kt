@@ -218,8 +218,8 @@ class MainActivity : AppCompatActivity() {
         fun printPage() {
             runOnUiThread {
                 val pm = getSystemService(Context.PRINT_SERVICE) as? PrintManager ?: return@runOnUiThread
-                val adapter = webView.createPrintDocumentAdapter("SH1222-Chemistry-Notes")
-                pm.print("SH1222 Chemistry Print", adapter, PrintAttributes.Builder().build())
+                val adapter = webView.createPrintDocumentAdapter("SH1222-ME1308-Notes")
+                pm.print("Study Portal Print", adapter, PrintAttributes.Builder().build())
             }
         }
     }

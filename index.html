@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>SH1222 Engineering Chemistry — Master Study Portal</title>
-<meta name="description" content="Offline-ready B.Tech Semester 1 Engineering Chemistry study portal &amp; mobile app (GCOEA SH1222): 27 complete 6-mark answers, 34 interactive diagrams, Lime-Soda calculator &amp; mock exams.">
+<title>SH1222 Chemistry &amp; ME1308 Mechanical Measurements — Study Portal</title>
+<meta name="description" content="Offline-ready B.Tech study portal &amp; mobile app (GCOEA): SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs), flashcards, calculators &amp; mock exams.">
 <meta name="theme-color" content="#0284C7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SH1222 Chem">
+<meta name="apple-mobile-web-app-title" content="SH1222 &amp; ME1308">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -22,8 +22,8 @@
   <div class="sidebar-header" id="sidebarHeader">
     <div class="brand-row">
       <div>
-        <h1>SH1222 Chemistry</h1>
-        <p>B.Tech Sem 1 &bull; 27 Questions (6 Marks)</p>
+        <h1 id="brandTitle">SH1222 Chemistry</h1>
+        <p id="brandSubtitle">B.Tech Sem 1 &bull; 27 Questions (6 Marks)</p>
       </div>
       <button class="home-chip" onclick="window.showDashboard()" title="Go to Home Dashboard">&#127968; Home</button>
     </div>
@@ -49,6 +49,11 @@
     <button class="unit-tab" data-unit="DUE" id="dueTabBtn" onclick="window.setUnit('DUE', this)">Due (0)</button>
   </div>
 
+  <div class="me-view-toggle" role="group" aria-label="Sidebar View">
+    <button class="me-view-btn active" id="viewListBtn" onclick="window.setSidebarView('list')">&#9776; List</button>
+    <button class="me-view-btn" id="viewGridBtn" onclick="window.setSidebarView('grid')">&#8862; Number Grid</button>
+  </div>
+
   <div class="q-list" id="qList"></div>
 
   <div class="sidebar-footer">
@@ -61,12 +66,18 @@
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" onclick="window.toggleSidebar()">&#9776; Menu</button>
+      <button class="me-collapse-btn" id="meCollapseBtn" onclick="window.toggleDesktopSidebar()" title="Collapse / Expand Sidebar">&#9776;</button>
+      <div class="me-switcher" role="group" aria-label="Subject Switcher">
+        <button class="me-switch-btn active" data-subj="chem" onclick="window.switchSubject('chem')">Engineering Chemistry</button>
+        <button class="me-switch-btn" data-subj="me" onclick="window.switchSubject('me')">Mechanical Measurements (ME1308)</button>
+      </div>
       <button class="action-btn" onclick="window.showDashboard()">&#127968; Home</button>
+      <button class="action-btn me-tricks-btn" id="meTricksBtn" onclick="window.toggleTricksMode()" title="Quick Revision: Tricks Only">&#9889; Tricks Only</button>
       <button class="action-btn" id="recallBtn" onclick="window.toggleRecallMode()">&#129504; Recall</button>
-      <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas &amp; Calc</button>
+      <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas</button>
       <button class="action-btn" onclick="window.openFlashcardsModal()">&#127183; Flashcards</button>
-      <button class="action-btn" onclick="window.openQuizModal()">&#128221; Unit Quiz</button>
-      <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; Mobile App / Link</button>
+      <button class="action-btn" onclick="window.openQuizModal()">&#128221; Quiz</button>
+      <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; App / Link</button>
     </div>
     <div class="topbar-actions">
       <div class="font-controls" role="group" aria-label="Text size">
@@ -216,6 +227,51 @@
 <script src="data/q25.js"></script>
 <script src="data/q26.js"></script>
 <script src="data/q27.js"></script>
+<script>window.ME_QUESTIONS = [];</script>
+<script src="data/me/qb1-01.js"></script>
+<script src="data/me/qb1-02.js"></script>
+<script src="data/me/qb1-03.js"></script>
+<script src="data/me/qb1-04.js"></script>
+<script src="data/me/qb1-05.js"></script>
+<script src="data/me/qb1-06.js"></script>
+<script src="data/me/qb1-07.js"></script>
+<script src="data/me/qb1-08.js"></script>
+<script src="data/me/qb1-09.js"></script>
+<script src="data/me/qb1-10.js"></script>
+<script src="data/me/qb1-11.js"></script>
+<script src="data/me/qb1-12.js"></script>
+<script src="data/me/qb2-01.js"></script>
+<script src="data/me/qb2-02.js"></script>
+<script src="data/me/qb2-03.js"></script>
+<script src="data/me/qb2-04.js"></script>
+<script src="data/me/qb2-05.js"></script>
+<script src="data/me/qb2-06.js"></script>
+<script src="data/me/qb2-07.js"></script>
+<script src="data/me/qb2-08.js"></script>
+<script src="data/me/qb2-09.js"></script>
+<script src="data/me/qb2-10.js"></script>
+<script src="data/me/qb3-01.js"></script>
+<script src="data/me/qb3-02.js"></script>
+<script src="data/me/qb3-03.js"></script>
+<script src="data/me/qb3-04.js"></script>
+<script src="data/me/qb3-05.js"></script>
+<script src="data/me/qb3-06.js"></script>
+<script src="data/me/qb3-07.js"></script>
+<script src="data/me/qb3-08.js"></script>
+<script src="data/me/qb3-09.js"></script>
+<script src="data/me/qb3-10.js"></script>
+<script src="data/me/qb3-11.js"></script>
+<script src="data/me/qb3-12.js"></script>
+<script src="data/me/qb3-13.js"></script>
+<script src="data/me/qb3-14.js"></script>
+<script src="data/me/qb3-15.js"></script>
+<script src="data/me/qb3-16.js"></script>
+<script src="data/me/qb3-17.js"></script>
+<script src="data/me/qb3-18.js"></script>
+<script src="data/me/qb3-19.js"></script>
+<script src="data/me/qb3-20.js"></script>
+<script src="data/me/qb3-21.js"></script>
+<script src="data/me/qb3-22.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
