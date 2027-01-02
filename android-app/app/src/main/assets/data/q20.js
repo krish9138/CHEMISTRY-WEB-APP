@@ -159,14 +159,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Lubricants)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Lubricant:</strong> a substance that reduces friction between two sliding surfaces in contact. <strong>Lubrication:</strong> reducing friction by introducing lubricant between them.</div>
-      <p><strong>Functions:</strong> reduces wear and tear; coolant, absorbs frictional heat and avoids expansion of metal; raises efficiency; reduces maintenance and running cost; seal in IC engine; reduces corrosion.</p>
-      <p><strong>Classification (physical state):</strong> solid (graphite, talc, mica, MoS<sub>2</sub>); semi-solid (greases, vaseline); liquid: vegetable (olive, palm), animal (whale, lard), mineral (petroleum), blended (mineral oil with additives), synthetic.</p>`
-    },
-    {
-      heading: 'Additional points — Definition, Origin of Friction & Eight Functions of Lubricants',
+      heading: '1. Definition, Origin of Friction & Eight Functions of Lubricants',
       icon: '&#128738;',
       html: `
         <div class="block-def">
@@ -177,7 +170,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Classification Based on Physical State & Additives (Fig. 4.1)',
+      heading: '2. Classification Based on Physical State & Additives (Fig. 4.1)',
       icon: '&#9881;',
       html: `
         <ol>
@@ -196,7 +189,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Requisites of a Good Lubricant, Selection Criteria & Conclusion',
+      heading: '3. Requisites of a Good Lubricant, Selection Criteria & Conclusion',
       icon: '&#9878;',
       html: `
         <p><strong>Characteristics of an Ideal Lubricant:</strong> Suitable viscosity matched to load/speed; <strong>high viscosity index</strong> (resists thinning when hot); <strong>high flash and fire points</strong> safely above working temperature; <strong>low pour point</strong> for cold startups; high oxidation and thermal stability (low carbon/sludge forming); high oiliness; and zero corrosivity toward bearings or seals.</p>
@@ -214,10 +207,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'WC-EM-SC; S-S-L',
+    mnemonic: 'S-S-L Classes (Liquid = V-A-M-B-S) | Functions = Cool-Seal-Clean-Quiet-Cheap',
     expansion: [
-      'Functions: Wear, Coolant, Efficiency, Maintenance, Seal, Corrosion',
-      'Classes: Solid, Semi-solid, Liquid (V-A-M-B-S)'
+      'Solid: Graphite, MoS₂ (weak van der Waals sheet slip), Talc, Mica',
+      'Semi-Solid: Greases (Oil + Ca / Na / Li Soap), Vaseline (heavy load, slow speed, poor cooling)',
+      'Liquid (V-A-M-B-S): Vegetable, Animal, Mineral (most used), Blended (additives), Synthetic (silicones, esters)'
     ],
     story: 'Remember S-S-L as a three-tier team: Solids slide like stacks of playing cards under brutal heat, Greases stick like peanut butter in slow dusty joints, and V-A-M-B-S Liquids cool fast engines.',
     flow: 'Metal Asperities Touch &rarr; Introduce S-S-L Lubricant &rarr; Zero Welding, Cool Run, Dust Seal, High Efficiency',

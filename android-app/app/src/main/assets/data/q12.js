@@ -238,16 +238,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Hot Dipping: Galvanizing & Tinning)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Hot dipping:</strong> coating a low-melting metal (Zn 419 &deg;C, Sn 232 &deg;C, lead, aluminium) on iron or copper of higher melting point by dipping the base metal in the molten coating metal.</div>
-      <p><strong>Galvanizing:</strong> coating iron or steel with thin zinc. (1) Pickling with dil. H<sub>2</sub>SO<sub>4</sub> at 60–90 &deg;C for 15–20 min removes scale, dust, impurities; (2) washing and drying; (3) molten zinc at 425–430 &deg;C, surface covered with NH<sub>4</sub>Cl flux to prevent oxidation of zinc; (4) pair of hot rollers removes excess and gives uniform thin film; (5) heated to 650 &deg;C and cooled slowly (annealing).</p>
-      <p><strong>Uses:</strong> roofing sheets, wires, pipes, nails, bolts, screws, buckets, against atmospheric corrosion.</p>
-      <p><strong>Tinning:</strong> coating iron or steel with thin tin. (1) Dil. H<sub>2</sub>SO<sub>4</sub> for 3–5 min removes oxide film; (2) zinc chloride flux bath helps tin adhere; (3) molten tin tank; (4) rollers immersed in palm oil, which protects hot tin from oxidation; rollers remove excess and give uniform thickness.</p>
-      <p><strong>Uses:</strong> coating steel, copper and brass sheets for cans and containers for ghee and foodstuffs; tinned copper for cooking utensils and refrigeration equipment; tinned copper wire for easy soldering.</p>`
-    },
-    {
-      heading: 'Additional points — Principle of Hot Dipping & Purpose of Each Process Step',
+      heading: '1. Principle of Hot Dipping & Purpose of Each Process Step',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -257,7 +248,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Galvanizing vs. Tinning — Process Steps, Principle & Uses (Fig. 2.7 & 2.8)',
+      heading: '2. Galvanizing vs. Tinning — Process Steps, Principle & Uses (Fig. 2.7 & 2.8)',
       icon: '&#9881;',
       html: `
         <p><strong>1. Galvanizing (Anodic Sacrificial Coating with Zinc):</strong> Clean iron or steel sheets, pipes, or hardware undergo five continuous steps (Fig. 2.7A): first they are degreased with organic solvent, then <strong>pickled in dilute H<sub>2</sub>SO<sub>4</sub> at 60–90 &deg;C for 15–20 minutes</strong> to dissolve mill scale, washed thoroughly and hot-air dried, and immersed into a <strong>molten Zinc bath held at 425–430 &deg;C</strong> beneath a floating <strong>ammonium chloride (NH<sub>4</sub>Cl) flux</strong>. Emerging sheets pass through pairs of heated rollers to spread an even coating and are finally <strong>annealed at ~650 &deg;C</strong> and cooled slowly. <strong>Principle &amp; Uses:</strong> Because Zinc is <strong>anodic (more active)</strong> to iron in the galvanic series, it affords cheap, long-lasting outdoor <strong>sacrificial protection</strong>: even if scratched, surrounding Zn corrodes preferentially while exposed steel stays completely protected (Fig. 2.8). Widely used for roofing sheets, fencing wires, GI water pipes, bolts, nuts, and buckets. However, it is <strong>unsuitable for food containers</strong> because weak food acids dissolve zinc into toxic soluble salts.</p>
@@ -266,7 +257,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Comparison Table & Conclusion',
+      heading: '3. Comparison Table & Conclusion',
       icon: '&#9878;',
       html: `
         <div class="table-wrap">
@@ -294,11 +285,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Galva: P-W-Z-R-A / Tin: P-F-T-O',
+    mnemonic: 'Zinc Sacrifices (Anodic, NH4Cl, 425 C); Tin Only Shields (Cathodic, ZnCl2 + Palm Oil, 240 C)',
     expansion: [
-      'Pickle 60–90 °C / 15–20 min, Wash–dry, Zinc 425–430 °C + NH₄Cl, Rollers, Anneal 650 °C',
-      'Tinning: Pickle 3–5 min, Flux ZnCl₂, Tin, Oil rollers',
-      'Uses: roofing/pipes (Zn) vs food cans/utensils/soldering (Sn)'
+      'G-Z-A-N — Galvanizing uses Zinc, Anodic sacrificial protection, NH₄Cl flux at 425–430 °C',
+      'T-S-C-Z-P — Tinning uses Sn (Tin), Cathodic barrier, ZnCl₂ flux + Palm oil at 240–250 °C',
+      'Food Rule: Acidic foods dissolve toxic Zn, so food cans use Sn!'
     ],
     story: 'Think of Zinc as a brave bodyguard standing in front of Iron (takes the hit when scratched), whereas Tin is only a shiny raincoat—the moment a pinhole rips open, Iron inside corrodes furiously.',
     flow: 'Degrease &rarr; Pickle (dil. H₂SO₄) &rarr; Flux &rarr; Molten Bath &rarr; Rollers / Palm Oil &rarr; Anneal',

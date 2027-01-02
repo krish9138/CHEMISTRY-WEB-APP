@@ -14,14 +14,12 @@ const root = path.resolve(__dirname, '..');
 const distDir = path.join(root, 'dist');
 const androidAssetsDir = path.join(root, 'android-app', 'app', 'src', 'main', 'assets');
 
-const APP_VERSION = '4.2.0';
+const APP_VERSION = '4.2.1';
 const WHATS_NEW = [
-  'v4.2.0 Class-Notes Merge: Q1–Q6 & Q8–Q22 updated with handwritten class notes as primary answers',
-  'All prior unique equations, tables & numericals kept cleanly under Additional points',
-  'Matching Trick Cards (HOOK, UNPACK, EQUATIONS) updated across Recall, Tricks Only, All Tricks & Test Me',
-  'All 9 handwritten-note CHECK corrections verified & logged in VERIFY.md (#17–#25)',
-  'All 27 diagrams, 71 drawSvg sketches, Q7, Q23–Q27 & all 44 ME1308 files 100% untouched',
-  'Includes Security System 2.0, Android BiometricPrompt & pinch-to-zoom fix'
+  'Restored all 27 complete original Engineering Chemistry answers, definitions, equations, tables, numericals & diagrams',
+  'Restored original matching Trick Cards & mnemonics across all 27 Chemistry questions',
+  'Kept all 44 Mechanical Measurements (ME1308) answers & diagrams intact',
+  'Kept Gold HUD v4, Trick Column, Pinch-Zoom fix (100%–400%), Security System 2.0 & Android BiometricPrompt'
 ];
 
 const PUBLIC_ITEMS = [

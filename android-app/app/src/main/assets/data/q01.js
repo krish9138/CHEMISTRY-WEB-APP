@@ -374,35 +374,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Hardness & Lime-Soda Process)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Hardness:</strong> the soap-consuming capacity of a water sample. With soft water soap gives lather; with hard water no lather forms. Hardness is the characteristic that prevents lathering of soap. It is due to bicarbonates, chlorides and sulphates of Ca, Mg and other heavy metals dissolved in water.</div>
-      <p><strong>Temporary hardness:</strong> due to soluble bicarbonates of Ca and Mg; removed easily by boiling, which decomposes them to insoluble carbonates removed by filtration.</p>
-      <div class="eq">Ca(HCO<sub>3</sub>)<sub>2</sub> &rarr; CaCO<sub>3</sub>&darr; + H<sub>2</sub>O + CO<sub>2</sub>&uarr;<br>Mg(HCO<sub>3</sub>)<sub>2</sub> &rarr; MgCO<sub>3</sub>&darr; + H<sub>2</sub>O + CO<sub>2</sub>&uarr;</div>
-      <p><strong>Permanent hardness:</strong> due to chlorides and sulphates of Ca and Mg; cannot be removed by boiling.</p>
-      <p><strong>Softening methods:</strong> (1) lime-soda, (2) ion exchange, (3) zeolite.</p>
-      <p><strong>Lime-soda method (most common):</strong> Ca and Mg salts are chemically converted into insoluble compounds removed by filtration. Hard water is treated with slaked lime Ca(OH)<sub>2</sub> and soda ash Na<sub>2</sub>CO<sub>3</sub> in a reaction tank with stirrers. Ca<sup>2+</sup> is precipitated as CaCO<sub>3</sub> (by CO<sub>3</sub><sup>2&minus;</sup> from soda ash) and Mg<sup>2+</sup> as Mg(OH)<sub>2</sub> (by OH<sup>&minus;</sup> from lime). The precipitates settle as sludge and the softened water is filtered off.</p>
-      <p><strong>Lime removes:</strong></p>
-      <ul>
-        <li><strong>Temporary:</strong> Ca(HCO<sub>3</sub>)<sub>2</sub> + Ca(OH)<sub>2</sub> &rarr; 2CaCO<sub>3</sub>&darr; + 2H<sub>2</sub>O; Mg(HCO<sub>3</sub>)<sub>2</sub> + 2Ca(OH)<sub>2</sub> &rarr; Mg(OH)<sub>2</sub>&darr; + 2CaCO<sub>3</sub>&darr; + 2H<sub>2</sub>O</li>
-        <li><strong>Permanent Mg:</strong> MgCl<sub>2</sub> + Ca(OH)<sub>2</sub> &rarr; Mg(OH)<sub>2</sub>&darr; + CaCl<sub>2</sub>; MgSO<sub>4</sub> + Ca(OH)<sub>2</sub> &rarr; Mg(OH)<sub>2</sub>&darr; + CaSO<sub>4</sub></li>
-        <li><strong>Dissolved iron and aluminium salts:</strong> FeSO<sub>4</sub> + Ca(OH)<sub>2</sub> &rarr; Fe(OH)<sub>2</sub>&darr; + CaSO<sub>4</sub>; 2Fe(OH)<sub>2</sub> + H<sub>2</sub>O + [O] &rarr; 2Fe(OH)<sub>3</sub>&darr;; Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + 3Ca(OH)<sub>2</sub> &rarr; 2Al(OH)<sub>3</sub>&darr; + 3CaSO<sub>4</sub></li>
-        <li><strong>Free mineral acids:</strong> 2HCl + Ca(OH)<sub>2</sub> &rarr; CaCl<sub>2</sub> + 2H<sub>2</sub>O; H<sub>2</sub>SO<sub>4</sub> + Ca(OH)<sub>2</sub> &rarr; CaSO<sub>4</sub> + 2H<sub>2</sub>O</li>
-        <li><strong>Dissolved gases:</strong> Ca(OH)<sub>2</sub> + CO<sub>2</sub> &rarr; CaCO<sub>3</sub>&darr; + H<sub>2</sub>O; Ca(OH)<sub>2</sub> + H<sub>2</sub>S &rarr; CaS + 2H<sub>2</sub>O</li>
-      </ul>
-      <div class="eq"><strong>Soda removes Ca permanent hardness:</strong> CaCl<sub>2</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + 2NaCl; &nbsp; CaSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub></div>
-      <p><strong>Why lime first:</strong> natural water has much temporary hardness; lime is cheap and removes it without adding soluble salt.</p>
-      <p><strong>Cold process:</strong> lime and soda are mixed with water at room temperature. Precipitates are very fine, do not settle or filter easily, so coagulants (alum, aluminium sulphate, sodium aluminate) are added; they hydrolyse to gelatinous Al(OH)<sub>3</sub> which traps fine particles.</p>
-      <ul>
-        <li><em>Batch:</em> in a large tank with stirrer, chemicals and coagulant are mixed; the tank is left undisturbed; clear water is pumped out through a sand filter; sludge is removed and the tank washed.</li>
-        <li><em>Continuous:</em> raw water, lime, soda and coagulant are fed from the top into an inner vertical chamber with a rotating shaft carrying paddles. Vigorous stirring softens the water, which then rises through the outer co-axial chamber; heavy precipitate settles and water passes through a filtering medium.</li>
-      </ul>
-      <p><strong>Hot process (80–150 &deg;C):</strong> advantages: reaction is faster; softening capacity increases; dissolved CO<sub>2</sub> and air are driven out; precipitate settles rapidly so no coagulant is needed; viscosity is lower so filtration is easier. It has three parts: (1) reaction tank where raw water, chemicals and steam are thoroughly mixed, (2) conical sedimentation vessel where sludge settles, (3) sand filter for complete removal of sludge.</p>
-      <div class="block-adv"><strong>Advantages:</strong> very economical; raises pH so corrosion of distribution pipes is reduced; mineral content is reduced; alkaline nature reduces pathogenic bacteria; less coagulant needed.</div>
-      <div class="block-lim"><strong>Disadvantages:</strong> careful operation and skilled supervision; disposal of large sludge; water still has about 15 ppm hardness, not good for boilers.</div>`
-    },
-    {
-      heading: 'Additional points — Definition & Units of Hardness',
+      heading: '1. Definition & Units of Hardness',
       icon: '&#128167;',
       html: `
         <div class="block-def">
@@ -420,7 +392,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Types of Hardness & Principle of Lime-Soda Process',
+      heading: '2. Types of Hardness & Principle of Lime-Soda Process',
       icon: '&#9879;',
       html: `
         <p><strong>Types of Hardness:</strong></p>
@@ -439,7 +411,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Balanced Chemical Equations (Lime & Soda Reactions)',
+      heading: '3. Balanced Chemical Equations (Lime & Soda Reactions)',
       icon: '&#9883;',
       html: `
         <h4>A. Lime Reactions [Slaked Lime: Ca(OH)<sub>2</sub>]</h4>
@@ -460,7 +432,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Cold Process (25–30 °C) & Hot Process (80–150 °C)',
+      heading: '4. Cold Process (25–30 °C) & Hot Process (80–150 °C)',
       icon: '&#9881;',
       html: `
         <h4>A. Cold Continuous Lime-Soda Process (25–30 &deg;C — Fig. 1.2)</h4>
@@ -483,7 +455,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Advantages, Limitations, Applications & Comparison Table',
+      heading: '5. Advantages, Limitations, Applications & Comparison Table',
       icon: '&#9878;',
       html: `
         <div class="block-adv">
@@ -524,15 +496,13 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'BOIL? LIME-SODA!',
+    mnemonic: 'L-M-A-G, S-C',
     expansion: [
-      'Boil removes temporary; permanent needs chemicals',
-      'Lime = temp, Mg, Fe/Al, acids, gases',
-      'Soda = permanent Ca',
-      'Cold = coagulant (batch, continuous)',
-      'Hot = 80–150 °C, three parts Tank–Cone–Sand',
-      'Merits P-H-M-B (price, pH, minerals, bacteria)',
-      'Demerits Skill–Sludge–15 ppm'
+      'L — Lime [Ca(OH)2] removes Temporary Ca, Magnesium (2x temp Mg, 1x perm Mg), Acids, Gases.',
+      'M — Magnesium temporary hardness needs TWO moles of Lime to precipitate Mg(OH)2.',
+      'A — Acids (HCl, H2SO4) consume Lime and create CaCl2/CaSO4 needing Soda.',
+      'G — Gases (CO2, H2S) consume Lime only.',
+      'S-C — Soda [Na2CO3] removes permanent Calcium (CaCl2, CaSO4) plus generated Ca salts.'
     ],
     story: 'Think of cleaning a cold vs. hot kitchen pot: in Cold water (25–30 °C) grease settles slowly, so you add a sticky helper (Alum/NaAlO2 coagulant) and pour through a wooden pad (wood-fibre filter), leaving 50–60 ppm behind. In Boiling Hot steam (80–150 °C), everything reacts fast with zero coagulant, gases bubble out, and a 3-tier sand sieve leaves just 15–30 ppm!',
     flow: 'Raw Water + Lime/Soda -> Reaction Tank (Stirrer) -> Conical Settling (Sludge out) -> Filter -> Soft Water',

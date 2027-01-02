@@ -262,18 +262,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — IC Engine, Knocking, Octane & Cetane)',
-      icon: '&#128221;',
-      html: `<p><strong>IC (SI) engine:</strong> suction stroke draws petrol + air through inlet valve; compression stroke compresses it; at the end the spark plug ignites it; temperature and pressure rise and push the piston, giving power; exhaust stroke removes gases.</p>
-      <p><strong>Knocking:</strong> sometimes the compressed mixture ignites spontaneously and explosively before the spark and proper compression, giving a sharp metallic sound.</p>
-      <p><strong>Causes:</strong> not yet fully understood; excessive compression ratio (volume before compression to volume after) causes pre-ignition; straight-chain hydrocarbons knock more than branched or aromatic; also engine design, spark plug position, running conditions.</p>
-      <p><strong>Effects:</strong> lower power and efficiency; vibration and rough running; damage to piston and cylinder; more carbon deposit.</p>
-      <p><strong>Octane number:</strong> % of iso-octane (2,2,4-trimethylpentane) in a mixture with n-heptane having the same knocking tendency as the fuel in a standard engine under standard conditions. Iso-octane (branched) = 100; n-heptane C<sub>7</sub>H<sub>16</sub> (straight) = 0. A fuel knocking like 60% iso-octane + 40% heptane has octane number 60.</p>
-      <p><strong>Anti-knocking agents:</strong> compounds added to petrol to reduce knocking and raise octane number. TEL (C<sub>2</sub>H<sub>5</sub>)<sub>4</sub>Pb: forms lead oxide which slows chain oxidation. Lead oxide deposits harm the engine, so ethylene dibromide is added to remove it as volatile lead bromide with exhaust. <em>(Leaded petrol is now banned — see Additional points below.)</em></p>
-      <p><strong>Cetane number:</strong> diesel (CI) engines need straight-chain fuel. Air alone is compressed and heats up; fuel injected near the end of compression ignites without spark (note: 290–340/360 &deg;C; <em>CHECK: many books give about 500 &deg;C or more for the compressed air — see VERIFY.md</em>). Ignition delay 0.5–10 ms. Cetane number = % cetane (n-hexadecane, 100) in a mixture with &alpha;-methylnaphthalene (0) having the same ignition quality as the fuel. Diesel needs cetane number above 45.</p>`
-    },
-    {
-      heading: 'Additional points — Working of a Four-Stroke Spark-Ignition (Petrol) IC Engine (Fig. 3.5)',
+      heading: '1. Working of a Four-Stroke Spark-Ignition (Petrol) IC Engine (Fig. 3.5)',
       icon: '&#9881;',
       html: `
         <p>In a four-stroke petrol engine, the piston completes four sequential strokes (one power stroke per <strong>two crankshaft revolutions</strong>):</p>
@@ -286,7 +275,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Knocking, Fuel Structure Order, Anti-Knock Additives & Prevention (Fig. 3.6)',
+      heading: '2. Knocking, Fuel Structure Order, Anti-Knock Additives & Prevention (Fig. 3.6)',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -300,7 +289,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Octane vs. Cetane Number, Diesel Knock & Comparison Table',
+      heading: '3. Octane vs. Cetane Number, Diesel Knock & Comparison Table',
       icon: '&#9878;',
       html: `
         <p><strong>Octane Number (Petrol Rating):</strong> Percentage by volume of <strong>iso-octane (rating 100</strong>, very low knock) in a standard blend of <strong>iso-octane + n-heptane (rating 0</strong>, severe knock) that matches the knocking behaviour of a test petrol sample in a standard CFR test engine.</p>
@@ -327,12 +316,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: '4S – K-C-E – 100/0',
+    mnemonic: 'Petrol Likes Branches (Octane), Diesel Likes Straight Lines (Cetane) | 4 Strokes = S-C-P-E',
     expansion: [
-      'Four strokes (Suction, Compression, Power, Exhaust)',
-      'Knock definition, Causes (compression, chain, design), Effects P-V-D-C (power, vibration, damage, carbon)',
-      'Octane: iso 100 / heptane 0; TEL + EDB',
-      'Cetane: 100 / MN 0, >45'
+      'S-C-P-E — Suction (In open), Compression (Both closed), Power (Spark, Both closed), Exhaust (Ex open)',
+      'Octane Standards: Iso-octane = 100, n-Heptane = 0 | Anti-knock: MTBE, Ethanol (TEL + C₂H₄Br₂ banned)',
+      'Cetane Standards: Cetane = 100, alpha-methylnaphthalene = 0 | Boosters: Isoamyl nitrite, Alkyl nitrates'
     ],
     story: 'Think of Spark-Ignition Petrol waiting politely for the spark (branched iso-octane holds still = no knock), while Compression-Ignition Diesel must catch fire IMMEDIATELY inside 500 °C compressed air (long straight cetane chains snap instantly = zero diesel knock).',
     flow: 'Suction &rarr; Compression (CR = V₁/V₂) &rarr; Spark Power Stroke &rarr; Exhaust | Knock Control via Octane/Cetane Match',

@@ -11,8 +11,8 @@ android {
         applicationId = "com.sh1222.chemistry"
         minSdk = 24
         targetSdk = 35
-        versionCode = 8
-        versionName = "4.2.0"
+        versionCode = 9
+        versionName = "4.2.1"
     }
 
     buildTypes {

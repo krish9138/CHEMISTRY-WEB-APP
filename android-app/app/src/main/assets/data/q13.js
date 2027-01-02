@@ -183,17 +183,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Composite Materials)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Definition:</strong> a material system of two or more micro-constituents, mutually insoluble, differing in form and composition and forming distinct phases; the combination usually has properties different in kind and scale from any constituent.</div>
-      <p><strong>Classification:</strong> (A) particle reinforced: large particle, dispersion strengthened; (B) fibre: continuous aligned, discontinuous aligned, discontinuous randomly oriented; (C) structural: laminates, sandwich panels.</p>
-      <p><strong>Large particle:</strong> particles larger than in dispersion type, a few microns; carry a major portion of load; raise modulus and lower ductility of matrix, e.g. automobile tyre: carbon black in polyisobutylene elastomer.</p>
-      <p><strong>Dispersion strengthened:</strong> particles of 10–100 nm make the composite harder and stronger; they resist deformation of the matrix; the matrix is the major load bearer.</p>
-      <p><strong>Fibre reinforced:</strong> dispersed phase is fibre; technologically very important: high strength and stiffness on weight basis. <em>Continuous aligned:</em> highly anisotropic; maximum strength along alignment (longitudinal); in transverse direction reinforcement is virtually absent and fracture occurs. <em>Discontinuous:</em> aligned or random; reinforcement efficiency lower than continuous.</p>
-      <p><strong>Applications:</strong> glass-fibre resins: automobile fenders, sailboat hulls; glass-fibre plastics: construction, electrical, transportation, agriculture, consumer goods, sports; asbestos-phenolic resins were used for brake linings; carbon fibre composites: military aircraft, spacecraft, sports cars, fishing rods, golf clubs, tennis rackets, skis, boats, yachts, masts, light engine rotors and machinery.</p>`
-    },
-    {
-      heading: 'Additional points — Definition, Constituents & Roles of Matrix, Reinforcement and Interface',
+      heading: '1. Definition, Constituents & Roles of Matrix, Reinforcement and Interface',
       icon: '&#129518;',
       html: `
         <div class="block-def">
@@ -208,7 +198,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Detailed Classification (By Matrix & By Reinforcement, Fig. 2.9)',
+      heading: '2. Detailed Classification (By Matrix & By Reinforcement, Fig. 2.9)',
       icon: '&#9881;',
       html: `
         <div class="table-wrap">
@@ -225,7 +215,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Why Better Than Alloys, Superior Properties, Limitations & Applications',
+      heading: '3. Why Better Than Alloys, Superior Properties, Limitations & Applications',
       icon: '&#9878;',
       html: `
         <p><strong>Why Composites Outperform Conventional Alloys:</strong> Traditional steels and aluminium alloys are heavy, isotropic, and vulnerable to rusting or fatigue cracking across grain boundaries. Engineering composites deliver <strong>far lower density for comparable or greater tensile strength</strong>, yielding unmatched <strong>strength-to-weight and stiffness-to-weight ratios</strong>. Crucially, engineers can orient continuous carbon or glass fibres strictly along known load trajectories so zero material is wasted carrying unloaded directions.</p>
@@ -247,12 +237,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'PFS: 2-3-2',
+    mnemonic: 'Matrix = P-M-C | Reinforcement = P-F-S | Uses = A-A-M-S',
     expansion: [
-      'Particle (2: large microns, dispersion 10–100 nm)',
-      'Fibre (3: continuous, aligned short, random)',
-      'Structural (2: laminate, sandwich)',
-      'Uses: Glass = cars/boats, Asbestos = brakes, Carbon = air/space/sport'
+      'Matrix Classes (P-M-C): Polymer (PMC), Metal (MMC), Ceramic (CMC)',
+      'Reinforcement Classes (P-F-S): Particle (concrete, cermet), Fibre (GFRP, CFRP, Kevlar), Structural (laminar, sandwich)',
+      'Applications (A-A-M-S): Aerospace, Automobile, Marine/Civil, Sports/Armour'
     ],
     story: 'Think of Concrete and Fibreglass: soft cement or polyester Matrix hugs strong steel/glass Reinforcement tightly across the Interface so cracks cannot run away.',
     flow: 'Matrix (Protects &amp; Transfers) + Reinforcement (Carries Strength/Stiffness) &rarr; Synergistic Lightweight Composite',

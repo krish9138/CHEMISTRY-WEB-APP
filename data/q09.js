@@ -274,18 +274,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Wet / Electrochemical Corrosion)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Definition:</strong> loss of metal due to electrochemical attack of the environment. It involves movement of electrons and arises from an emf because different potentials develop over two areas. Electrons flow from anodic to cathodic area.</div>
-      <p><strong>Anode:</strong> M &rarr; M<sup>n+</sup> + ne<sup>&minus;</sup>; ions pass into solution, so metal dissolves. <strong>Cathode:</strong> reduction always occurs, with either H<sub>2</sub> evolution or O<sub>2</sub> absorption, depending on the environment.</p>
-      <h4>1. Hydrogen evolution</h4>
-      <p>Environment free of oxygen; anodic area large, cathodic area very small. Cathode: acidic: <strong>2H<sup>+</sup> + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>&uarr;</strong>; neutral or basic: <strong>2H<sub>2</sub>O + 2e<sup>&minus;</sup> &rarr; 2OH<sup>&minus;</sup> + H<sub>2</sub>&uarr;</strong>. H<sub>2</sub> is evolved and the small cathodic area is protected.</p>
-      <h4>2. Oxygen absorption</h4>
-      <p>O<sub>2</sub> dissolved in aqueous environment; anodic area very small (crack in oxide film), cathodic area large.</p>
-      <div class="eq">Anode: Fe &rarr; Fe<sup>2+</sup> + 2e<sup>&minus;</sup><br>Cathode (neutral): H<sub>2</sub>O + &frac12;O<sub>2</sub> + 2e<sup>&minus;</sup> &rarr; 2OH<sup>&minus;</sup> &nbsp;|&nbsp; (acidic): 2H<sup>+</sup> + &frac12;O<sub>2</sub> + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>O<br>Overall: Fe + H<sub>2</sub>O + &frac12;O<sub>2</sub> &rarr; Fe(OH)<sub>2</sub><br>4Fe(OH)<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &rarr; 4Fe(OH)<sub>3</sub> (yellow rust: ferric hydroxide / hydrated ferric oxide)</div>`
-    },
-    {
-      heading: 'Additional points — Definition, Essential Conditions & Mechanism Overview',
+      heading: '1. Definition, Essential Conditions & Mechanism Overview',
       icon: '&#9883;',
       html: `
         <div class="block-def">
@@ -295,7 +284,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Hydrogen Evolution & Oxygen Absorption (Rusting) Mechanisms',
+      heading: '2. Hydrogen Evolution & Oxygen Absorption (Rusting) Mechanisms',
       icon: '&#128167;',
       html: `
         <p>Depending upon the acidity (pH) and availability of dissolved oxygen in the surrounding electrolyte, cathodic electron consumption follows two distinct mechanisms (Fig. 2.3 &amp; 2.4):</p>
@@ -316,7 +305,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Galvanic vs Differential Aeration, Dry vs Wet Table & Prevention',
+      heading: '3. Galvanic vs Differential Aeration, Dry vs Wet Table & Prevention',
       icon: '&#9878;',
       html: `
         <p><strong>Galvanic &amp; Concentration Cell (Differential Aeration) Corrosion:</strong> Whenever two dissimilar metals such as <strong>Zinc and Copper</strong> are coupled electrically inside an electrolyte, the more active metal (<strong>Zn</strong>) acts as the anode and dissolves rapidly while noble Copper remains protected as the cathode. Similarly, even on a single pure iron sheet, unequal oxygen access sets up a <strong>concentration cell (differential aeration corrosion)</strong>: the poorly oxygenated zone beneath a water droplet, dirt heap, washer, or biofilm becomes <strong>anodic</strong> and pits, whereas the oxygen-rich perimeter acts as the <strong>cathode</strong> (Fig. 2.4).</p>
@@ -342,11 +331,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Big A–H2, Small A–O2',
+    mnemonic: 'An Ox, Red Cat (Anode Oxidation, Reduction Cathode)',
     expansion: [
-      'emf, A→C electrons, anode dissolves',
-      'H₂ type: no oxygen, big anode, two cathode reactions',
-      'O₂ type: oxygen, crack anode, yellow rust'
+      'An Ox — Anode always suffers Oxidation (Fe -> Fe²⁺ + 2e⁻; metal is lost)',
+      'Red Cat — Cathode always receives electrons for Reduction (H₂ evolution or O₂ absorption)',
+      'Acid/No O₂ -> H₂ bubbles rise | Neutral/Aerated -> O₂ forms OH⁻ -> Yellow Rust Fe(OH)₃'
     ],
     story: 'Think of An Ox carrying lost iron ions out of the crack while Red Cat waits on the giant oxide roof to catch electrons with O2 and drop OH- down to build rust.',
     flow: 'Anode Crack (Fe²⁺ + 2e⁻) &rarr; e⁻ in Metal to Oxide Cathode &rarr; OH⁻ Forms &rarr; Fe(OH)₂ &rarr; Yellow Rust Fe(OH)₃',

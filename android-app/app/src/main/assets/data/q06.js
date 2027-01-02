@@ -116,14 +116,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Internal Treatment)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Internal treatment:</strong> chemicals are added to boiler water (a) to precipitate scale-forming impurities as sludge, removable by blow-down, or (b) to convert them into compounds that stay dissolved and do no harm.</div>
-      <p><strong>Phosphate conditioning:</strong> sodium phosphate reacts with hardness to form non-adherent soft sludge of Ca and Mg phosphates, removed by blow-down.</p>
-      <p><strong>Carbonate conditioning (low-pressure boilers):</strong> sodium carbonate converts CaSO<sub>4</sub> into <strong>calcium carbonate</strong> as loose sludge, so hard scale does not form. <em>(CHECK: note says &ldquo;converted into sodium carbonate&rdquo;; the product is calcium carbonate: CaSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub>.)</em></p>`
-    },
-    {
-      heading: 'Additional points — Definition, Principle & Internal vs. External Treatment',
+      heading: '1. Definition, Principle & Internal vs. External Treatment',
       icon: '&#128167;',
       html: `
         <div class="block-def">
@@ -133,7 +126,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Five Internal Conditioning Methods & Balanced Equations',
+      heading: '2. Five Internal Conditioning Methods & Balanced Equations',
       icon: '&#9883;',
       html: `
         <ol>
@@ -158,7 +151,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Selection, Advantages, Limitations & Comparison',
+      heading: '3. Selection, Advantages, Limitations & Comparison',
       icon: '&#9878;',
       html: `
         <p><strong>Selection Criteria:</strong> Choice of conditioning method depends on <strong>boiler pressure, water pH, residual hardness, and operating cost</strong>.</p>
@@ -198,12 +191,13 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'SLUDGE or DISSOLVE',
+    mnemonic: 'P-C-C-C (+ S)',
     expansion: [
-      'Two aims: precipitate sludge OR keep dissolved',
-      'Phosphate (any, soft sludge)',
-      'Carbonate (low pressure)',
-      'Keep old points: Calgon (dissolves) and Colloidal (coats)'
+      'P — Phosphate (High pressure -> soft Ca3(PO4)2 sludge matched to water pH).',
+      'C — Carbonate (Low pressure only -> CaCO3 sludge; avoid at high P).',
+      'C — Calgon (Locks Ca2+ in soluble complex Na2[Ca2(PO3)6] with zero sludge).',
+      'C — Colloidal (Tannin, agar-agar, kerosene, glue coat crystals).',
+      '+ S — Sodium aluminate (Al(OH)3 floc traps silica & fines).'
     ],
     story: 'Imagine keeping four helpers inside a boiling kettle: Colloidal wraps crystals in slippery raincoats; Carbonate & Phosphate drop loose soft mud ready for the drain; Calgon locks calcium inside a transparent cage so it stays completely dissolved; and Sodium Aluminate sweeps up floating silica dust!',
     flow: 'Residual Boiler Hardness -> Dosing (P-C-C-C + NaAlO2) -> Soft Sludge or Soluble Complex -> Blow-Down',

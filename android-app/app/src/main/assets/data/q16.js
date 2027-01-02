@@ -205,19 +205,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Fuels, Calorific Value & Bomb Calorimeter)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Fuel:</strong> any combustible substance with carbon as main constituent which on proper burning gives a large amount of heat, usable economically for industrial and domestic purposes.</div>
-      <p><strong>Classification:</strong> primary (natural): solid wood, coal, peat, lignite; liquid petroleum; gas natural gas. Secondary (derived): coke, charcoal; kerosene, diesel, gasoline, spirit; producer gas, water gas, coke-oven gas.</p>
-      <p><strong>Calorific value:</strong> heat given out when unit mass or volume is completely burnt in excess air. <strong>GCV/HCV:</strong> products cooled to 15 &deg;C or room temperature; steam from hydrogen condenses and latent heat is added. <strong>NCV/LCV:</strong> hot products escape, latent heat not included: <strong>NCV = GCV &minus; latent heat of steam</strong>.</p>
-      <h4>Bomb calorimeter (for solid and liquid fuels)</h4>
-      <p><strong>Construction:</strong> cylindrical stainless steel bomb with two electrodes connected to electric supply and a support for silica or quartz crucible; lid with oxygen supply valve and release valve. Bomb sits in a water bath with stirrer and Beckmann thermometer, placed in an outer container as heat insulator.</p>
-      <p><strong>Working:</strong> known mass of fuel in crucible, fuse wire touching fuel; fill O<sub>2</sub> to 25 atm; close valves; place bomb in water; stir till temperature steady; pass current to ignite; read temperature at regular intervals of about <strong>every minute (or half minute)</strong> till maximum <em>(CHECK: note writes &ldquo;intervals of 10 min&rdquo;; see VERIFY.md)</em>.</p>
-      <p><strong>Calculation:</strong> m<sub>f</sub> mass of fuel; m<sub>wf</sub> mass of fuse wire; m<sub>w</sub> mass of water; m<sub>e</sub> water equivalent; &theta; maximum temperature rise; CV of fuse wire.</p>
-      <div class="eq">(m<sub>w</sub> + m<sub>e</sub>)&theta; = HCV &times; m<sub>f</sub> + m<sub>wf</sub> &times; CV<br><strong>HCV = [(m<sub>w</sub> + m<sub>e</sub>)&theta; &minus; (m<sub>wf</sub> &times; CV)] / m<sub>f</sub></strong></div>`
-    },
-    {
-      heading: 'Additional points — Fuel Classification, Good Fuel Criteria & GCV vs NCV',
+      heading: '1. Fuel Classification, Good Fuel Criteria & GCV vs NCV',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -242,7 +230,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Bomb Calorimeter — Principle, Construction, Working & Corrections (Fig. 3.1)',
+      heading: '2. Bomb Calorimeter — Principle, Construction, Working & Corrections (Fig. 3.1)',
       icon: '&#9881;',
       html: `
         <p><strong>Principle:</strong> A weighed mass <code>x</code> g of solid or non-volatile liquid fuel is burnt completely in compressed pure oxygen at constant volume; all liberated heat raises the temperature of a known weight <code>W</code> of water and the calorimeter apparatus (water equivalent <code>w</code>).</p>
@@ -256,7 +244,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Dulong’s Formula & Solved University Numerical',
+      heading: '3. Dulong’s Formula & Solved University Numerical',
       icon: '&#128221;',
       html: `
         <p><strong>Dulong’s Empirical Formula:</strong> Estimates GCV directly from elemental percentages (C, H, O, S):</p>
@@ -281,12 +269,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'PS-GN-BOMB',
+    mnemonic: '8080 C, 34500 Available H, 2240 S | GCV Cooled 15 C, NCV Steam Escaped',
     expansion: [
-      'Primary / Secondary fuels',
-      'Gross (cooled, latent added) / Net (escapes)',
-      'Bomb parts: Bomb, electrodes, crucible, 2 valves, bath, stirrer, Beckmann, jacket',
-      'Working: Weigh, Wire, O₂ 25 atm, Water, Fire, Read'
+      'Dulong Constants: Carbon = 8080, Available H (H - O/8) = 34500, Sulphur = 2240 kcal/kg',
+      'Steam Latent Heat Deduction: NCV = GCV - 0.09 × %H × 587',
+      'Correction Sign Rule: ADD cooling loss (+c); SUBTRACT fuse wire, cotton thread, and acid heats (-)'
     ],
     story: 'Remember Dulong as three numbers on your phone PIN (8080-34500-2240) and Bomb Calorimeter corrections as money: heat lost out the wall is added back (+), while extra flame from fuse/thread/acids is subtracted (-).',
     flow: 'Weigh Sample x &rarr; 10 mL Water + 25–30 atm O₂ &rarr; Record t₁ &rarr; 6V Fire &rarr; Peak t₂ &rarr; Apply Corrections',

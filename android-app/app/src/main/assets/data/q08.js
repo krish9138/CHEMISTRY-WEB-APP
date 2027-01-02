@@ -303,25 +303,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Corrosion & Dry Corrosion)',
-      icon: '&#128221;',
-      html: `<div class="block-def"><strong>Corrosion:</strong> deterioration or destruction of metallic material due to unwanted chemical or electrochemical attack of the environment, e.g. rusting of iron. It is a slow but continuous process depending on the metal and the environment: Na and Ca corrode to a high extent, Cu and Cr considerably less, noble metals Ag, Au, Pt very little.</div>
-      <p><strong>Types:</strong> (1) direct chemical (dry) corrosion, (2) electrochemical (wet) corrosion.</p>
-      <p><strong>Dry / chemical / atmospheric corrosion:</strong> direct chemical attack of dry gases (O<sub>2</sub>, Cl<sub>2</sub>, H<sub>2</sub>S, SO<sub>2</sub>, CO<sub>2</sub>) or anhydrous liquids on metals or alloys. Types: by oxygen, by other gases, by liquids.</p>
-      <h4>(a) Oxygen</h4>
-      <p>Alkali metals (Li, Na, K) and alkaline earth metals (Be, Ca), high in the electrochemical series, oxidise rapidly even at low temperature; for others the rate is low at ordinary temperature and fast at high temperature.</p>
-      <p>Mechanism: O<sub>2</sub> molecules are rapidly adsorbed on the surface; heat is evolved, the temperature rises and molecules dissociate into atoms; metal atoms lose electrons to oxygen atoms.</p>
-      <div class="eq">2M &rarr; 2M<sup>n+</sup> + 2ne<sup>&minus;</sup><br>nO + 2ne<sup>&minus;</sup> &rarr; nO<sup>2&minus;</sup><br>2M<sup>n+</sup> + nO<sup>2&minus;</sup> &rarr; M<sub>2</sub>O<sub>n</sub><br>(divalent form) M + &frac12;O<sub>2</sub> &rarr; M<sup>2+</sup> + O<sup>2&minus;</sup> &rarr; MO</div>
-      <p>The oxide forms a layer; with time the layer thickens and the rate decreases, but corrosion continues, so it is slow but continuous.</p>
-      <p><strong>Nature of oxide:</strong> stable, porous, unstable, volatile. Of the four, volatile oxide gives continuous rapid corrosion.</p>
-      <h4>(b) Other gases</h4>
-      <p>Dry H<sub>2</sub>, Cl<sub>2</sub>, F<sub>2</sub>, CO<sub>2</sub>, SO<sub>2</sub>, H<sub>2</sub>S attack metals. Greater affinity gives more corrosion; rate rises with temperature; a volatile product gives fast corrosion till the metal is destroyed: <strong>Sn + 2Cl<sub>2</sub> &rarr; SnCl<sub>4</sub></strong>.</p>
-      <p><strong>Hydrogen corrosion:</strong> atomic H forms on the surface: <strong>Fe + H<sub>2</sub>S &rarr; FeS + 2H</strong>. At ordinary temperature it diffuses inside and recombines (2H &rarr; H<sub>2</sub>); the gas pressure lowers strength and ductility: <strong>hydrogen embrittlement</strong>. At high temperature it combines with C, N, O, S in the lattice: <strong>C + 4H &rarr; CH<sub>4</sub></strong>. High gas pressure causes intergranular cracking and blistering: <strong>decarburisation</strong> of steel <em>(CHECK: note writes &ldquo;decarbonisation&rdquo;; see VERIFY.md)</em>.</p>
-      <h4>(c) Anhydrous liquids</h4>
-      <p>Organic (phenol, picric acid) and inorganic (HF, Br<sub>2</sub>) attack at ordinary temperature; flowing liquid metals attack at high temperature, e.g. nuclear power devices and heat-exchanger tubing.</p>`
-    },
-    {
-      heading: 'Additional points — Definition, Why We Study Corrosion & Dry Corrosion',
+      heading: '1. Definition, Why We Study Corrosion & Dry Corrosion',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -332,7 +314,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Type 1 — Oxidation Corrosion, Diffusion Mechanism & Oxide Films',
+      heading: '2. Type 1 — Oxidation Corrosion, Diffusion Mechanism & Oxide Films',
       icon: '&#9883;',
       html: `
         <p><strong>Oxidation Corrosion:</strong> At ambient or elevated temperature, dry oxygen directly attacks most metals (except noble metals Au, Pt, Ag) in three sequential stages (Fig. 2.1): molecular O<sub>2</sub> adsorbs on the metal surface, dissociates and accepts electrons to form oxide ions, and combines with metal cations to yield a solid oxide film:</p>
@@ -356,7 +338,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Corrosion by Other Gases, Liquid Metals, Factors & Protection',
+      heading: '3. Corrosion by Other Gases, Liquid Metals, Factors & Protection',
       icon: '&#9881;',
       html: `
         <p><strong>2. Corrosion by Other Gases:</strong> Attack by dry SO<sub>2</sub>, CO<sub>2</sub>, Cl<sub>2</sub>, H<sub>2</sub>S, or F<sub>2</sub> depends strictly on <strong>chemical affinity</strong> and product volatility. For instance, dry Cl<sub>2</sub> forms a dense protective <strong>AgCl</strong> film on silver, stopping attack, whereas dry Cl<sub>2</sub> on tin produces volatile <strong>SnCl<sub>4</sub></strong> fumes causing rapid destruction:</p>
@@ -384,13 +366,12 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'OGL, then A-D-E-O',
+    mnemonic: 'O-G-L Types | S-P-U-V Films',
     expansion: [
-      'Oxygen, Gases, Liquids',
-      'Oxygen mechanism: Adsorb, Dissociate, Electron transfer, Oxide',
-      'Films S-P-U-V (Volatile fastest)',
-      'Gas rules: Affinity, Temperature, Volatile',
-      'Hydrogen: cold = embrittlement, hot = decarburisation'
+      'O — Oxidation corrosion (dry O₂: M₂Oₙ)',
+      'G — Gases other than O₂ (Cl₂ -> SnCl₄; H₂S -> Hydrogen embrittlement & Decarburisation)',
+      'L — Liquid metal corrosion (molten Na coolant in nuclear reactors)',
+      'S — Stable (Al, Cr, Cu) | P — Porous (Na, K, Ca) | U — Unstable (Au, Ag, Pt) | V — Volatile (MoO₃, fastest)'
     ],
     story: 'Think of O-G-L as three dry weapons attacking bare metal, while S-P-U-V ranks the shield: Stable seals like a vault, Porous leaks like a sieve, Unstable vanishes instantly, and Volatile fumes away exposing fresh metal.',
     flow: 'Dry Gas Adsorbs &rarr; Dissociates (O²⁻) &rarr; Mⁿ⁺ Diffuses Outward &rarr; Film Check (S/P/U/V)',

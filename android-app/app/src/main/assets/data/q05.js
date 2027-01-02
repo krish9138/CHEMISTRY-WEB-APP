@@ -208,30 +208,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Boiler Feed Water & Troubles)',
-      icon: '&#128221;',
-      html: `<p><strong>Boiler feed water:</strong> water used in a boiler to generate steam; it should be free from suspended and dissolved objectionable matter. Feeding hard water directly causes boiler troubles: (1) scale and sludge, (2) boiler corrosion, (3) priming and foaming, (4) caustic embrittlement.</p>
-      <h4>1. Scale and sludge</h4>
-      <p>As steam forms, dissolved salts concentrate; on reaching saturation they precipitate on the inner walls.</p>
-      <p><em>Sludge:</em> soft, muddy deposit that can be flushed out easily; being loose and slimy it can be scraped with a wire brush. Disadvantages: poor conductor of heat; excess disturbs boiler working; settles in and chokes pipes. Prevention: well-softened water; frequently replacing concentrated water with fresh water (blow-down).</p>
-      <p><em>Scale:</em> hard, sticky, coherent crust firmly stuck to the inner wall; difficult to remove. Causes: (a) decomposition of calcium bicarbonate into CaCO<sub>3</sub>; (b) calcium sulphate: solubility decreases with temperature, so it deposits as hard scale on heated parts; (c) hydrolysis of Mg salts at high temperature giving Mg(OH)<sub>2</sub> soft scale; (d) silica depositing as calcium or magnesium silicate, very difficult to remove.</p>
-      <p>Disadvantages: fuel wastage (low thermal conductivity); overheating needed, metal weakens and becomes unsafe for high pressure; efficiency falls due to deposits in valves and condenser; explosion danger when thick scale cracks, water suddenly touches overheated plates and much steam forms. Removal: thermal shock; chemicals; frequent blow-down if loosely adhering. Prevention: external or internal treatment.</p>
-      <h4>2. Boiler corrosion</h4>
-      <p>Destruction of boiler material by chemical or electrochemical attack of its environment.</p>
-      <ul>
-        <li><strong>Dissolved O<sub>2</sub></strong> attacks at high temperature. Remove by hydrazine or sodium sulphide/sulphite, or mechanical deaeration: Na<sub>2</sub>S + 2O<sub>2</sub> &rarr; Na<sub>2</sub>SO<sub>4</sub>; N<sub>2</sub>H<sub>4</sub> + O<sub>2</sub> &rarr; N<sub>2</sub> + 2H<sub>2</sub>O</li>
-        <li><strong>Dissolved CO<sub>2</sub>:</strong> CO<sub>2</sub> + H<sub>2</sub>O &rarr; H<sub>2</sub>CO<sub>3</sub> (slow corrosion); also released from Mg(HCO<sub>3</sub>)<sub>2</sub> &rarr; MgCO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub>. Remove by ammonia: 2NH<sub>4</sub>OH + CO<sub>2</sub> &rarr; (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O, or mechanical deaeration along with O<sub>2</sub>.</li>
-        <li><strong>Acid from dissolved salts:</strong> MgCl<sub>2</sub> + 2H<sub>2</sub>O &rarr; Mg(OH)<sub>2</sub>&darr; + 2HCl; Fe + 2HCl &rarr; FeCl<sub>2</sub> + H<sub>2</sub>; FeCl<sub>2</sub> + 2H<sub>2</sub>O &rarr; Fe(OH)<sub>2</sub> + 2HCl. Acid is regenerated, so a little MgCl<sub>2</sub> corrodes to a large extent.</li>
-      </ul>
-      <h4>3. Priming &amp; Foaming</h4>
-      <p><strong>Priming:</strong> when a boiler steams rapidly, droplets of liquid water are carried with steam (wet steam). Causes: much dissolved salt and solids; sudden boiling; high steam velocity; unsuitable boiler design; sudden increase in steam production.</p>
-      <p><strong>Foaming:</strong> persistent foam or bubbles that do not break easily, due to substances such as oil which lower surface tension.</p>
-      <h4>4. Caustic embrittlement</h4>
-      <div class="eq">Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O &rarr; 2NaOH + CO<sub>2</sub></div>
-      <p>The caustic soda attacks the boiler surface. Prevention: NaNO<sub>3</sub> to neutralise excess alkali; Na<sub>3</sub>PO<sub>4</sub> instead of Na<sub>2</sub>CO<sub>3</sub> for softening; tannin or lignin to block minute cracks.</p>`
-    },
-    {
-      heading: 'Additional points — Requirements of Boiler Feed Water',
+      heading: '1. Requirements of Boiler Feed Water',
       icon: '&#128167;',
       html: `
         <div class="block-def">
@@ -240,7 +217,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Sludge and Scale Formation',
+      heading: '2. Sludge and Scale Formation',
       icon: '&#9888;',
       html: `
         <p><strong>1. Sludge:</strong> Soft, loose, slimy precipitate formed in colder parts of the boiler by salts whose solubility increases with temperature (<code>MgCO<sub>3</sub>, MgCl<sub>2</sub>, CaCl<sub>2</sub>, MgSO<sub>4</sub></code>). Sludge is a poor conductor too, wastes heat, and may choke pipes, but it is easily flushed out by regular <strong>blow-down</strong>.</p>
@@ -250,7 +227,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Boiler Corrosion (O2, CO2 & MgCl2 Hydrolysis)',
+      heading: '3. Boiler Corrosion (O2, CO2 & MgCl2 Hydrolysis)',
       icon: '&#9883;',
       html: `
         <p>Decay of boiler iron shell and tubes by chemical or electrochemical attack from three agents:</p>
@@ -274,7 +251,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Caustic Embrittlement, Priming & Foaming',
+      heading: '4. Caustic Embrittlement, Priming & Foaming',
       icon: '&#128295;',
       html: `
         <p><strong>3. Caustic Embrittlement:</strong> Intergranular brittle cracking at stressed rivets and bends (Fig. 1.7). Residual <code>Na<sub>2</sub>CO<sub>3</sub></code> hydrolyzes inside high-pressure boilers:</p>
@@ -307,12 +284,12 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'SCPC',
+    mnemonic: 'S-C-C-P',
     expansion: [
-      'Sludge soft (flush) / Scale hard (causes B-S-H-S: bicarbonate, sulphate, hydrolysis, silica; harms Fuel, Safety, Efficiency, Explosion)',
-      'Corrosion O-C-A (oxygen, CO₂, acid)',
-      'Priming + foaming (wet steam, oil)',
-      'Caustic (cure N-P-T: nitrate, phosphate, tannin)'
+      'S — Scale & Sludge (Sludge is soft/cold; Scale is hard/hot, causes fuel waste & explosion).',
+      'C — Corrosion (Dissolved O2 -> Hydrazine; CO2 -> NH4OH; MgCl2 -> Cyclic HCl).',
+      'C — Caustic Embrittlement (NaOH concentrates in rivet cracks -> Fe forms sodium ferroate Na2FeO2).',
+      'P — Priming & Foaming (Wet steam droplets + persistent oil bubbles; castor oil stops foam).'
     ],
     story: 'Picture an old iron steamship boiler: mud settles at the bottom (Sludge) while concrete bakes onto the firebox walls (Scale); acid eats holes in the hull (Corrosion); salty caustic soda sneaks into stressed rivet cracks turning iron into sodium ferroate (Caustic Embrittlement); and soapy waves splash wet droplets straight up the smokestack (Priming & Foaming)!',
     flow: 'Impure Feed Water -> Scale/Sludge + O2/CO2/MgCl2 Corrosion + Rivet Na2FeO2 Cracks + Wet Steam Priming/Foaming',

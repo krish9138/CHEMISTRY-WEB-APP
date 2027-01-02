@@ -292,28 +292,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Proximate & Ultimate Analysis of Coal)',
-      icon: '&#128221;',
-      html: `<p><strong>Why:</strong> coal composition varies widely; its quality is found by proximate and ultimate analysis.</p>
-      <h4>Proximate analysis</h4>
-      <p>Moisture, volatile matter, ash, fixed carbon; quick information for commercial classification and suitability.</p>
-      <ul>
-        <li><strong>Moisture:</strong> 1 g powdered coal in silica crucible at 105 &deg;C for 1 h, cool in desiccator, weigh. % = loss &times; 100 / mass of sample.</li>
-        <li><strong>Volatile matter:</strong> dried sample heated in covered silica crucible at <strong>925 &plusmn; 20 &deg;C for 7 min</strong>, cool, weigh. % = loss &times; 100 / mass. <em>(CHECK: note says 95–120 &deg;C for 45 min, which is a copying error; see VERIFY.md.)</em></li>
-        <li><strong>Ash:</strong> 1 g dried coal burnt in open crucible at 700–750 &deg;C in muffle furnace to constant mass. % = ash &times; 100 / mass.</li>
-        <li><strong>Fixed carbon</strong> = 100 &minus; (% moisture + % VM + % ash).</li>
-      </ul>
-      <h4>Ultimate analysis (C, H, N, S, O)</h4>
-      <ul>
-        <li><strong>C and H:</strong> burn known mass in stream of pure O<sub>2</sub>; CO<sub>2</sub> and H<sub>2</sub>O absorbed in separate tubes; calculate from increase in mass.</li>
-        <li><strong>N (Kjeldahl):</strong> digest 1 g with H<sub>2</sub>SO<sub>4</sub>, K<sub>2</sub>SO<sub>4</sub>, HgSO<sub>4</sub> to ammonium sulphate; when clear add excess KOH: (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> + 2KOH &rarr; K<sub>2</sub>SO<sub>4</sub> + 2NH<sub>4</sub>OH. NH<sub>3</sub> is absorbed in known volume of standard acid; unused acid back-titrated with standard NaOH. <strong>%N = volume of acid neutralised &times; normality &times; 1.4 / mass of coal</strong>.</li>
-        <li><strong>S:</strong> treat with fuming HNO<sub>3</sub>; S becomes H<sub>2</sub>SO<sub>4</sub>; add BaCl<sub>2</sub> &rarr; BaSO<sub>4</sub>; filter, dry, weigh. <strong>%S = 32 &times; a &times; 100 / (233 &times; x)</strong>, a = mass BaSO<sub>4</sub>, x = mass coal.</li>
-        <li><strong>O</strong> = 100 &minus; (%C + %H + %N + %S) and subtract % ash also.</li>
-      </ul>
-      <p><strong>Significance:</strong> H and O: O is present as combined water needing heat to turn into steam, lowering CV, so undesirable. N: inert, no CV, keep low. S: adds CV but gives SO<sub>2</sub> and SO<sub>3</sub> which corrode equipment and pollute.</p>`
-    },
-    {
-      heading: 'Additional points — Representative Coal Sampling & Proximate Analysis (Fig. 3.2)',
+      heading: '1. Representative Coal Sampling & Proximate Analysis (Fig. 3.2)',
       icon: '&#128269;',
       html: `
         <div class="block-def">
@@ -332,7 +311,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Ultimate (Elemental) Analysis of Coal — Methods & Formulas (Fig. 3.3)',
+      heading: '2. Ultimate (Elemental) Analysis of Coal — Methods & Formulas (Fig. 3.3)',
       icon: '&#9883;',
       html: `
         <p><strong>Ultimate Analysis</strong> determines exact elemental percentages of <strong>Carbon, Hydrogen, Nitrogen, Sulphur, and Oxygen</strong> to calculate theoretical air requirements, combustion flue-gas stoichiometry, and calorific value via Dulong’s formula:</p>
@@ -355,7 +334,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Industrial Significance, Uses & Requisites of Good Coal',
+      heading: '3. Industrial Significance, Uses & Requisites of Good Coal',
       icon: '&#9878;',
       html: `
         <p><strong>Significance of Elements in Ultimate Analysis:</strong> High <strong>%C and %H</strong> boost calorific value directly; <strong>%N</strong> is inert and gives zero heat (simply dilutes combustion); <strong>%S</strong> forms corrosive SO<sub>2</sub>/SO<sub>3</sub> and sulphuric acid mist causing air pollution and economizer corrosion; and high <strong>%O</strong> lowers CV because oxygen ties up part of fuel hydrogen as non-heating moisture.</p>
@@ -374,11 +353,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'M-V-A-F / CH-N-S-O',
+    mnemonic: 'Proximate = M-V-A-F (Only F high!) | Ultimate = C-H-N-S-O (KOH=C, CaCl2=H, Kjeldahl=N, BaSO4=S)',
     expansion: [
-      'Proximate: 105 °C/1 h, 925 °C/7 min, 750 °C open, by difference',
-      'Ultimate: tubes for CH, Kjeldahl for N, BaSO₄ for S, difference for O',
-      'Bad guys: O, N, S'
+      'M — Moisture (105–110 °C, 1 h) | V — Volatile Matter (925 °C, 7 min, Covered!)',
+      'A — Ash (700–750 °C, Open) | F — Fixed Carbon = 100 - (M + VM + Ash)',
+      'Ultimate Absorbers: H₂O -> CaCl₂ (2/18); CO₂ -> KOH (12/44); N -> Kjeldahl (1.4VN/W); S -> BaSO₄ (32/233)'
     ],
     story: 'Notice the temperature zigzag: Moisture leaves gently at 105 °C, Ash burns cleanly open at 750 °C, while Volatile Matter boils out under a lid at 925 °C!',
     flow: 'Air-Dried Powder Coal &rarr; Proximate (Grade/Price) &amp; Ultimate (Air/Dulong CV) &rarr; Rank Good Coal',

@@ -165,14 +165,7 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: 'Class Notes Answer (Primary — Corrosion Control by Design)',
-      icon: '&#128221;',
-      html: `<p><strong>Corrosion control methods:</strong> design and selection of metal; protective coating; cathodic and anodic protection. Proper selection and design of the article must be considered.</p>
-      <p><strong>Principles:</strong> (1) avoid contact of dissimilar metals in a corroding medium, otherwise the more active metal corrodes and the less active is protected; (2) if two must touch, choose electrode potentials as near as possible; (3) if direct joining is unavoidable, apply insulating fitting between them; (4) avoid crevices and sharp bends.</p>
-      <p>Weld joint: overlapping joint is poor design; flush butt weld is best. Sharp corners are poor; rounded corners good, because sharp corners favour stagnant areas, accumulation of solids and dust, and stress corrosion.</p>`
-    },
-    {
-      heading: 'Additional points — Principle & Why Engineering Design Matters',
+      heading: '1. Principle & Why Engineering Design Matters',
       icon: '&#9998;',
       html: `
         <div class="block-def">
@@ -182,7 +175,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Nine Engineering Design Rules to Prevent Corrosion (Fig. 2.5)',
+      heading: '2. Nine Engineering Design Rules to Prevent Corrosion (Fig. 2.5)',
       icon: '&#9881;',
       html: `
         <ol>
@@ -199,7 +192,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: 'Additional points — Practical Design Examples, Crevice Mechanism & Benefits',
+      heading: '3. Practical Design Examples, Crevice Mechanism & Benefits',
       icon: '&#9878;',
       html: `
         <p><strong>Detailed Crevice Corrosion Mechanism at Joints:</strong> Whenever a bolted lap seam or flat washer leaves a microscopic gap (~0.05–0.2 mm wide), stagnant solution enters by capillary action. Oxygen dissolved inside the confined gap is consumed rapidly by early metal oxidation and cannot be replenished easily because diffusion through the narrow channel is slow. Meanwhile, exterior open metal remains continuously bathed in fresh oxygenated water. This concentration difference creates a powerful <strong>differential aeration cell</strong> where the oxygen-starved crevice interior turns strongly <strong>anodic</strong> and corrodes rapidly, whereas the vast exterior sheet becomes cathodic and speeds up inner crevice pitting.</p>
@@ -221,12 +214,12 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'D-N-I-C',
+    mnemonic: 'No D-S-C + B-R-G (Avoid Dissimilar, Sharp, Crevices | Use Butt weld, Rounded drain, Gasket)',
     expansion: [
-      'No Dissimilar contact',
-      'Near electrode potentials',
-      'Insulate if unavoidable',
-      'No Crevice / sharp Corner'
+      'D — Dissimilar metals avoided (or separated by Insulating Gasket/Sleeve)',
+      'S — Sharp 90° corners avoided (use smooth Large-Radius Bends & Sloped Drainage)',
+      'C — Crevices avoided (use Continuous Flush Butt Welds instead of Lap Joints)',
+      'Ratio Rule: Always keep Anode Area >> Cathode Area (Cu rivets in Steel OK; Steel rivets in Cu FAILS!)'
     ],
     story: 'Imagine water hiding inside a sharp corner or narrow lap-joint crevice: starved of air, that dark gap turns into a hungry anode. Smooth curves, butt welds, gaskets, and sloped bottom drains leave water nowhere to hide.',
     flow: 'Blueprint Review &rarr; Remove Crevices &amp; Sharp Corners &rarr; Insulate Contacts &rarr; Slope Tank Drain &rarr; Anneal Stress',

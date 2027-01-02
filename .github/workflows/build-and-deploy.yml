@@ -77,13 +77,13 @@ jobs:
           if gh release view apk-latest >/dev/null 2>&1; then
             gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
             gh release edit apk-latest \
-              --title "SH1222 & ME1308 Study Vault Android APK (v4.2.0 Notes Edition)" \
-              --notes "Auto-built Android APK (v4.2.0): Merged class-notes answers for Chemistry Q1–Q6 & Q8–Q22 (old unique points kept under Additional points), updated matching Trick Cards, 9 CHECK corrections logged in VERIFY.md, all 27 diagrams & ME1308 untouched."
+              --title "SH1222 & ME1308 Study Vault Android APK (v4.2.1 Complete 27 Chem)" \
+              --notes "Auto-built Android APK (v4.2.1): Restored all 27 complete original Engineering Chemistry answers, definitions, equations, tables, numericals, diagrams & tricks, plus ME1308 (44 Qs), BiometricPrompt, FLAG_SECURE & pinch-to-zoom."
           else
             gh release create apk-latest build-apk/SH1222-Chemistry.apk \
               --target "${{ github.sha }}" \
-              --title "SH1222 & ME1308 Study Vault Android APK (v4.2.0 Notes Edition)" \
-              --notes "Auto-built Android APK (v4.2.0): Merged class-notes answers for Chemistry Q1–Q6 & Q8–Q22 (old unique points kept under Additional points), updated matching Trick Cards, 9 CHECK corrections logged in VERIFY.md, all 27 diagrams & ME1308 untouched."
+              --title "SH1222 & ME1308 Study Vault Android APK (v4.2.1 Complete 27 Chem)" \
+              --notes "Auto-built Android APK (v4.2.1): Restored all 27 complete original Engineering Chemistry answers, definitions, equations, tables, numericals, diagrams & tricks, plus ME1308 (44 Qs), BiometricPrompt, FLAG_SECURE & pinch-to-zoom."
           fi
 
   deploy_pages:
