@@ -172,7 +172,14 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Definition & Geometrical Principle of Structural Composites',
+      heading: 'Class Notes Answer (Primary — Structural Composites)',
+      icon: '&#128221;',
+      html: `<div class="block-def"><strong>Definition:</strong> consist of both homogeneous and composite materials; properties depend on constituents and also on geometrical design. Types: laminar composites and sandwich panels.</div>
+      <p><strong>Laminar:</strong> two-dimensional sheets or panels with a preferred high-strength direction (as in wood and aligned fibre plastics), stacked with successive orientations and bonded.</p>
+      <p><strong>Sandwich panel:</strong> two strong outer sheets (faces) separated by a less dense core of lower strength and stiffness. Faces: plywood, titanium, steel, aluminium alloys. Cores: synthetic rubber, foamed polymer, balsa wood, inorganic cements.</p>`
+    },
+    {
+      heading: 'Additional points — Definition & Geometrical Principle of Structural Composites',
       icon: '&#128736;',
       html: `
         <div class="block-def">
@@ -182,7 +189,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Type 1 — Laminar Composites & Type 2 — Sandwich Panels (Fig. 2.10)',
+      heading: 'Additional points — Type 1 — Laminar Composites & Type 2 — Sandwich Panels (Fig. 2.10)',
       icon: '&#9881;',
       html: `
         <p><strong>1. Laminar Composites (Multi-Angle Laminates):</strong> Constructed by stacking thin 2D fibre sheets or veneers impregnated with resin adhesive while alternating principal fibre directions across successive layers—commonly <strong>0&deg;, 90&deg;, +45&deg;, and &minus;45&deg;</strong> (Fig. 2.10, left). Because each unidirectional ply resists tension cleanly only parallel to its fibres, cross-orienting multiple plies builds uniform <strong>multidirectional strength</strong> and stops cupping or warping.</p>
@@ -201,7 +208,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Comparison Table, Advantages, Limitations & Applications',
+      heading: 'Additional points — Comparison Table, Advantages, Limitations & Applications',
       icon: '&#9878;',
       html: `
         <div class="table-wrap">
@@ -233,11 +240,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Layers for Direction (Laminar 0/90/±45), Core for Stiffness (Sandwich I-Beam)',
+    mnemonic: 'Stack or Sandwich',
     expansion: [
-      'Laminar = Stacked Plies (0°, 90°, +45°, -45°) -> Plywood, Laminated safety glass, CFRP skin, Alclad',
-      'Sandwich = Face Sheets (Tension/Compression) + Adhesive Film + Core (Shear: Honeycomb / Foam / Balsa)',
-      'Core Pick: Honeycomb (Aircraft stiffness), Foam (Insulation), Balsa (Marine)'
+      'Property = material + geometry',
+      'Laminate = oriented sheets',
+      'Sandwich = faces PTSA (plywood, titanium, steel, aluminium) + core RFBC (rubber, foam, balsa, cement)'
     ],
     story: 'Compare a multi-layer stack of plywood (Laminar: crossed grains stop cracking in any direction) with an ice-cream sandwich acting like a steel I-beam (Sandwich: tough outer skins separated by a light core resist bending effortlessly).',
     flow: 'Lay Plies / Faces + Core &rarr; Structural Adhesive &amp; Cure &rarr; High Stiffness + Low Weight',

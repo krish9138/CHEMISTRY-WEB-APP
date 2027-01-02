@@ -251,7 +251,28 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Definition & Chemical Classification of Refractories (Fig. 2.12)',
+      heading: 'Class Notes Answer (Primary — Refractories)',
+      icon: '&#128221;',
+      html: `<div class="block-def"><strong>Definition:</strong> inorganic materials that withstand very high temperature without softening, melting or deforming. Their essential function is to serve as structural material and keep mechanical function at high temperature in service. Used for furnaces, kilns, ladles, crucibles; in cement, oil refining, power generation, glass and ceramics.</div>
+      <p><strong>Requisites:</strong> good physical, chemical and mechanical properties unchanged at high temperature; chemically stable in service; no reaction with corrosive acidic or basic slags and hot gases; good thermal strength; resistance to abrasion by dusty gases and erosion by molten metal; low permeability; able to bear the charge load at working temperature.</p>
+      <p><strong>Classification:</strong> acid (not attacked by acid slags: silica, fire clay); basic (not attacked by basic or neutral media: magnesite, dolomite); neutral (not attacked by slightly acidic or neutral media: carbon, graphite, chromite). Shapes: bricks, crucibles, tubes, granules, castables, cements.</p>
+      <h4>Properties (10)</h4>
+      <ol>
+        <li><strong>Chemical:</strong> silica brick must not contact alkaline products; magnesite brick must not contact acidic products; reaction may occur with furnace gases, slags, fuel ash, steel, glass.</li>
+        <li><strong>Refractoriness:</strong> ability to withstand high temperature without softening or deformation; measured by PCE (pyrometric cone equivalent) test.</li>
+        <li><strong>Porosity:</strong> pore volume / bulk volume; higher porosity lets gases and fluxes penetrate; lower porosity gives higher strength, heat capacity and conductivity.</li>
+        <li><strong>Thermal spalling:</strong> breaking, cracking, flaking or peeling at high temperature, e.g. by molten slag penetrating pores.</li>
+        <li><strong>Strength:</strong> must bear varying load of the charge.</li>
+        <li><strong>Thermal conductivity:</strong> decides heat flow through furnace wall.</li>
+        <li><strong>Heat capacity:</strong> depends on conductivity, specific heat, specific gravity. Light bricks have low heat capacity, suit intermittent furnaces; dense fire clay bricks suit coke ovens and blast-furnace stoves.</li>
+        <li><strong>Resistance to temperature change:</strong> needed against thermal shock; such bricks may be susceptible to corrosion and abrasion and have low crushing strength.</li>
+        <li><strong>Electrical conductivity:</strong> poor conductors except graphite; electric furnace linings need heat and electrical resistance.</li>
+        <li><strong>Bulk density:</strong> high value improves strength, volume stability, heat capacity and spalling resistance.</li>
+      </ol>
+      <p><strong>Raw materials:</strong> (1) minerals: fire clay, bauxite, kyanite, sillimanite, magnesite, dolomite, graphite, chromite, zircon, mica, silicon carbide, quartzite; (2) fuel: commonly non-caking steam coal of selected grade; (3) binder: organic (starch, sawdust, shellac, gum, dextrin, cellulose) or inorganic (sodium silicate, calcined gypsum, plastic clay, bentonite).</p>`
+    },
+    {
+      heading: 'Additional points — Definition & Chemical Classification of Refractories (Fig. 2.12)',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -269,7 +290,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Essential Properties: PCE (Seger Cone), RUL, Spalling & Porosity (Fig. 2.11 & 2.12)',
+      heading: 'Additional points — Essential Properties: PCE (Seger Cone), RUL, Spalling & Porosity (Fig. 2.11 & 2.12)',
       icon: '&#9881;',
       html: `
         <ol>
@@ -281,7 +302,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Manufacture, Failure Causes, Requisites & Industrial Applications',
+      heading: 'Additional points — Manufacture, Failure Causes, Requisites & Industrial Applications',
       icon: '&#9878;',
       html: `
         <p><strong>Brief Five-Step Manufacture:</strong> Raw refractory ore is converted into finished bricks through: (1) <strong>crushing and grinding</strong> to graded particle sizes for dense packing, (2) <strong>mixing</strong> intimately with water and refractory binder/clay, (3) <strong>moulding</strong> under high mechanical/hydraulic press pressure, (4) <strong>controlled slow drying</strong> to prevent steam cracking, and (5) <strong>kiln firing</strong> at elevated temperature to form strong ceramic bonds.</p>
@@ -303,12 +324,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Types = A-B-N | 5 Properties = R-R-S-P-D (PCE, RUL 1.75, Spalling, Porosity, Dimensional)',
+    mnemonic: 'R-PSTHEB',
     expansion: [
-      'A-B-N — Acidic (Silica/Fireclay), Basic (Magnesite/Dolomite), Neutral (Graphite/SiC/Chromite)',
-      'R — Refractoriness via Seger Cone PCE (10 °C/min, tip touches plaque)',
-      'R — RUL (1.75 kg/cm² load, 10% deformation temperature)',
-      'S — Spalling (thermal shock flaking) | P — Porosity | D — Dimensional stability'
+      'Define; Requisites; A-B-N classes',
+      'Properties: Chemical, Refractoriness (PCE), Porosity, Spalling, Strength, Thermal conductivity, Heat capacity, Temp-change resistance, Electrical, Bulk density',
+      'Raw M-F-B (minerals, fuel, binder)'
     ],
     story: 'Think of Furnace Walls (A-B-N) taking five tough exams (R-R-S-P-D): surviving heat alone (Seger Cone PCE), surviving heat PLUS heavy roof bricks (RUL 1.75 kg/cm²), surviving rapid cold-hot shock (Spalling), blocking slag (low Porosity), and staying the exact brick size (Dimensional stability).',
     flow: 'Crush &rarr; Mix Binder &rarr; Mould &rarr; Dry &rarr; Fire &rarr; Match Chemical Class (A/B/N) to Slag',

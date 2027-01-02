@@ -5,7 +5,7 @@
  *   - Never intercepts /api/* or /cdn-cgi/* authentication flows.
  *   - Clears ALL old `study-*` and `study-vault-*` caches on activate and on `CLEAR_PRIVATE_CACHES`.
  */
-const CACHE = 'study-vault-8c022c74bd16';
+const CACHE = 'study-vault-ca6a1b0fdf60';
 const PUBLIC_SHELL = [
   "./assets/apple-touch-icon.png",
   "./assets/icon-192.png",

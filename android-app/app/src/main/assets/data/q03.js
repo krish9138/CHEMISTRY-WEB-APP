@@ -146,7 +146,21 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Definition, Introduction & Ion-Exchange Resins',
+      heading: 'Class Notes Answer (Primary — Ion-Exchange Process)',
+      icon: '&#128221;',
+      html: `<div class="block-def"><strong>Principle:</strong> reversible exchange of ions between a stationary ion-exchange phase and the external liquid mobile phase.</div>
+      <p><strong>Resins:</strong> insoluble, cross-linked organic polymers with micro-porous structure; functional groups on the chain do the exchange. Acidic groups exchange H<sup>+</sup> for other cations: cation exchange resin RH<sup>+</sup>. Basic groups exchange anions: anion exchange resin ROH<sup>&minus;</sup>.</p>
+      <p><strong>Process:</strong> hard water first passes through the cation column which removes all cations and releases equal H<sup>+</sup>:</p>
+      <div class="eq">2RH<sup>+</sup> + Ca<sup>2+</sup> &rarr; R<sub>2</sub>Ca<sup>2+</sup> + 2H<sup>+</sup><br>2RH<sup>+</sup> + Mg<sup>2+</sup> &rarr; R<sub>2</sub>Mg<sup>2+</sup> + 2H<sup>+</sup></div>
+      <p>Then through the anion column which removes all anions and releases equal OH<sup>&minus;</sup>:</p>
+      <div class="eq">ROH<sup>&minus;</sup> + Cl<sup>&minus;</sup> &rarr; RCl + OH<sup>&minus;</sup><br>2ROH + SO<sub>4</sub><sup>2&minus;</sup> &rarr; R<sub>2</sub>SO<sub>4</sub> + 2OH<sup>&minus;</sup><br>2ROH + CO<sub>3</sub><sup>2&minus;</sup> &rarr; R<sub>2</sub>CO<sub>3</sub> + 2OH<sup>&minus;</sup><br>H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O</div>
+      <p>Water free from cations and anions is <strong>demineralised water</strong>.</p>
+      <p><strong>Regeneration:</strong> cation resin by HCl or dil. H<sub>2</sub>SO<sub>4</sub>: R<sub>2</sub>Ca<sup>2+</sup> + 2H<sup>+</sup> &rarr; 2RH<sup>+</sup> + Ca<sup>2+</sup>, then wash with deionised water. Anion resin by dil. NaOH: R<sub>2</sub>SO<sub>4</sub><sup>2&minus;</sup> + 2OH<sup>&minus;</sup> &rarr; 2ROH + SO<sub>4</sub><sup>2&minus;</sup>, then wash. Both are reused.</p>
+      <div class="block-adv"><strong>Advantages:</strong> softens highly acidic or alkaline water; very low hardness.</div>
+      <div class="block-lim"><strong>Disadvantages:</strong> costly equipment and chemicals; turbidity reduces output.</div>`
+    },
+    {
+      heading: 'Additional points — Definition, Introduction & Ion-Exchange Resins',
       icon: '&#128167;',
       html: `
         <div class="block-def">
@@ -160,7 +174,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Working, Degasifier, Mixed-Bed Option & Reactions',
+      heading: 'Additional points — Working, Degasifier, Mixed-Bed Option & Reactions',
       icon: '&#9883;',
       html: `
         <p><strong>Why Two Columns Are Needed:</strong> In the first column, cation resin replaces every metal cation with <strong>H<sup>+</sup></strong>, converting all salts into their corresponding mineral acids (HCl, H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>CO<sub>3</sub>), so the effluent is strongly acidic (low pH). In the second column, anion resin replaces all acid anions with <strong>OH<sup>&minus;</sup></strong>, which instantaneously neutralizes H<sup>+</sup> to form pure H<sub>2</sub>O.</p>
@@ -180,7 +194,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Exhaustion, Regeneration, Advantages & Limitations',
+      heading: 'Additional points — Exhaustion, Regeneration, Advantages & Limitations',
       icon: '&#9881;',
       html: `
         <p><strong>Exhaustion &amp; Four-Step Regeneration Cycle:</strong> When active H<sup>+</sup> and OH<sup>&minus;</sup> sites become saturated with Ca<sup>2+</sup>/Mg<sup>2+</sup> and Cl<sup>&minus;</sup>/SO<sub>4</sub><sup>2&minus;</sup>, outlet <strong>electrical conductivity rises</strong> and pH shifts abruptly. Regeneration follows four steps: (i) <strong>Backwash</strong> (upward water flow loosens trapped fines), (ii) <strong>Chemical Injection</strong> (2–5% dilute HCl or H<sub>2</sub>SO<sub>4</sub> to cation bed; 4% dilute NaOH to anion bed), (iii) <strong>Slow Rinse</strong> (displaces regenerant evenly), and (iv) <strong>Fast Rinse</strong> until effluent conductivity returns to baseline:</p>
@@ -197,7 +211,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '4. Comparison Table & Conclusion',
+      heading: 'Additional points — Comparison Table & Conclusion',
       icon: '&#9878;',
       html: `
         <div class="table-wrap">
@@ -228,11 +242,14 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'C-A-W',
+    mnemonic: 'CAT first, AN next, WATER last',
     expansion: [
-      'C — Cation resin (RH+) removes metals first and releases H+ (recharged with Acid HCl).',
-      'A — Anion resin (R\'OH-) removes anions after the Degasifier and releases OH- (recharged with Alkali NaOH).',
-      'W — Water forms immediately (H+ + OH- -> H2O) at 0–2 ppm residual hardness.'
+      'Resin = insoluble, cross-linked, porous',
+      'Cation releases H⁺',
+      'Anion releases OH⁻',
+      'H⁺ + OH⁻ = demineralised water',
+      'Acid recharges cation; alkali recharges anion',
+      'Merits: acid/alkali water, very soft; Demerits: cost, turbidity'
     ],
     story: 'Think of a two-step security checkpoint: Guard 1 (Cation) swaps every metal troublemaker for a hydrogen pass (H+). Before Guard 2, a fan (Degasifier) blows away fizzy CO2 gas so Guard 2 (Anion) works less hard swapping anions for OH-. Inside the exit hall, H+ and OH- shake hands and become pure H2O!',
     flow: 'Hard Water -> Cation (H+) -> Degasifier (-CO2) -> Pump -> Anion (OH-) -> Pure DM Water (0–2 ppm)',

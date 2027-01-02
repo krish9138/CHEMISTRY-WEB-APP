@@ -158,7 +158,14 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Principle, Need & Systematic Material Selection Steps',
+      heading: 'Class Notes Answer (Primary — Material Selection)',
+      icon: '&#128221;',
+      html: `<p><strong>Pure metal:</strong> choose not only on cost but on chemical properties and environment; metal should be as pure as possible because a very small impurity may cause corrosion.</p>
+      <p><strong>Alloy:</strong> corrosion resistance and strength of many metals improve by alloying, e.g. stainless steel.</p>
+      <p><strong>Protective coating:</strong> applied on base metal; metallic coatings by hot dipping, metal cladding, cementation, electroplating.</p>`
+    },
+    {
+      heading: 'Additional points — Principle, Need & Systematic Material Selection Steps',
       icon: '&#128269;',
       html: `
         <div class="block-def">
@@ -168,7 +175,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Six Material Strategies: Pure Metals, Alloying, Passivity, Galvanic & Non-Metals',
+      heading: 'Additional points — Six Material Strategies: Pure Metals, Alloying, Passivity, Galvanic & Non-Metals',
       icon: '&#9881;',
       html: `
         <ol>
@@ -184,7 +191,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Environment-to-Material Selection Table & Engineering Factors',
+      heading: 'Additional points — Environment-to-Material Selection Table & Engineering Factors',
       icon: '&#9878;',
       html: `
         <div class="table-wrap">
@@ -211,13 +218,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'P-A-G-E-N (Pure, Alloy, Galvanic Series, Environment, Non-Metals)',
+    mnemonic: 'PAC: HMCE',
     expansion: [
-      'P — Pure metals (99.99% Al removes local impurity cells) & Passivity (Al, Ti, Cr)',
-      'A — Alloying (18-8 SS forms Cr₂O₃; Monel, Inconel, Hastelloy, Alclad) + Annealing',
-      'G — Galvanic series compatibility (pick close pairs or noble metals)',
-      'E — Environment matching (HNO₃->SS/Ti; H₂SO₄->Pb/Monel; NaOH->Ni; Seawater->Ti)',
-      'N — Non-metallic linings (PVC, PTFE, FRP, glass, rubber)'
+      'Pure metal, Alloy, Coating',
+      'Coatings: Hot dip, cladding Metal, Cementation, Electroplating',
+      'Then existing galvanic series and environment points'
     ],
     story: 'Remember P-A-G-E-N like a five-stage armor tailor: start with Pure cloth, strengthen with Chromium Alloy shield, check Galvanic harmony, match the Environment weather, or switch to Non-metal PTFE/FRP raincoats.',
     flow: 'Study Medium (Conc/Temp) &rarr; Shortlist Candidates &rarr; Galvanic Check &rarr; Life-Cycle Cost &rarr; Coupon Test',

@@ -167,7 +167,17 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Definition, Need & Thermal vs. Catalytic Mechanism',
+      heading: 'Class Notes Answer (Primary — Cracking)',
+      icon: '&#128221;',
+      html: `<p><strong>Why:</strong> fractional distillation of crude gives only about 20% gasoline (straight-run), which knocks badly and needs anti-knock blending.</p>
+      <div class="block-def"><strong>Cracking:</strong> decomposition of heavy high-molecular-weight compounds into simple low-molecular-weight compounds: <strong>C<sub>10</sub>H<sub>22</sub> &rarr; C<sub>5</sub>H<sub>12</sub> + C<sub>5</sub>H<sub>10</sub></strong>. Cracked gasoline knocks less than straight-run. Methods: thermal and catalytic.</div>
+      <p><strong>Thermal:</strong> by temperature and pressure. <em>Liquid phase:</em> 475–530 &deg;C, 100 kg/cm<sup>2</sup>, octane 65–70. <em>Vapour phase:</em> 600–650 &deg;C, 10 kg/cm<sup>2</sup>; only low-boiling oils that can be vaporised; less time, higher octane.</p>
+      <p><strong>Catalytic:</strong> catalyst alumina Al<sub>2</sub>O<sub>3</sub> or aluminium silicate Al<sub>2</sub>(SiO<sub>3</sub>)<sub>3</sub>. Methods: fixed bed and moving bed.</p>
+      <p><strong>Fixed bed:</strong> heavy oil heated to 420–450 &deg;C and forced through catalytic chamber; about 40% converted to gasoline, 2–4% carbon forms and is adsorbed on the bed. Vapours go to fractionating column (heavy oil condenses), cooler (gasoline condenses with dissolved gases), stabilizer (gases removed, pure gasoline).</p>
+      <p><strong>Moving (fluid) bed:</strong> finely powdered catalyst mixed with oil vapour is forced up into a large reactor; cracking near the top. A cyclone separator lets vapours pass and retains catalyst. Catalyst gets heavy with carbon, settles, and goes to a regenerator at 600 &deg;C where carbon is burnt; regenerated catalyst mixes with fresh oil vapour. Vapours go to fractionating column, cooler, stabilizer.</p>`
+    },
+    {
+      heading: 'Additional points — Definition, Need & Thermal vs. Catalytic Mechanism',
       icon: '&#128293;',
       html: `
         <div class="block-def">
@@ -180,7 +190,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Fluidized-Bed Catalytic Cracking (FCC) Working vs Moving-Bed (Fig. 3.4)',
+      heading: 'Additional points — Fluidized-Bed Catalytic Cracking (FCC) Working vs Moving-Bed (Fig. 3.4)',
       icon: '&#9881;',
       html: `
         <p>In <strong>Fluidized-Bed Catalytic Cracking (FCC)</strong>, finely divided alumino-silicate catalyst powder behaves exactly like a boiling fluid whenever vapour or air streams upward through it:</p>
@@ -194,7 +204,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Thermal vs Catalytic Comparison Table & Advantages',
+      heading: 'Additional points — Thermal vs Catalytic Comparison Table & Advantages',
       icon: '&#9878;',
       html: `
         <div class="table-wrap">
@@ -222,11 +232,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'R-C-F-C-S (Reactor 500 -> Cyclone -> Fractionator -> Cooler -> Stabilizer) + Regenerator 600',
+    mnemonic: 'T-C, F-M',
     expansion: [
-      'R — Reactor (~500 °C, fluidized catalyst + heavy oil feed)',
-      'C — Cyclone (returns fines back) + Stripper -> Spent line to Regenerator (600 °C + Air)',
-      'F — Fractionator (heavy oil recycled) -> C — Cooler -> S — Stabilizer (Gases top, Octane 80-85 Petrol bottom)'
+      'Thermal: liquid 500/100/65–70, vapour 625/10/higher',
+      'Catalytic: Fixed 420–450 °C, 40%, 2–4% C; Moving: powder, cyclone, regenerator 600 °C',
+      'Exit path: F–C–S (Fractionator → Cooler → Stabilizer)'
     ],
     story: 'Think of FCC catalyst powder riding a continuous Ferris wheel: down into the 500 °C Reactor to crack oil, getting coated in black soot, then up to the 600 °C Regenerator spa to burn soot clean and pick up fresh heat.',
     flow: 'Heavy Oil + Hot Catalyst &rarr; Riser &rarr; Reactor (500 °C) &rarr; Cyclone &rarr; Fractionator &rarr; Cooler &rarr; Stabilizer',

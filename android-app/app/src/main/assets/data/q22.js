@@ -277,7 +277,16 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Viscosity, Redwood Viscometer & Viscosity Index (Fig. 4.3)',
+      heading: 'Class Notes Answer (Primary — Properties of Lubricating Oils)',
+      icon: '&#128221;',
+      html: `<p><strong>List:</strong> viscosity and viscosity index; flash and fire point; carbon residue; cloud and pour point; neutralisation number (acid value).</p>
+      <p><strong>Flash point:</strong> minimum temperature at which oil gives enough vapour to ignite momentarily when a standard flame is brought near it in standard apparatus. <strong>Fire point:</strong> minimum temperature at which vapours burn continuously for at least 5 s. Good oil: flash point above working temperature, for safety in storage, transport and use.</p>
+      <p><strong>Abel&rsquo;s apparatus</strong> <em>(CHECK: as in notes; Pensky-Martens is the usual apparatus for lubricating oils — see VERIFY.md)</em>: brass oil cup with lid and test-flame arrangement; copper water bath with outlet tap and heating coil; stirrer for uniform temperature; three legs with levelling screws. <strong>Working:</strong> fill bath and cup; insert stirrer and thermometer; close shutter; light test flame; heat at about 1 &deg;C per min; at every degree open shutter and apply flame; first flash = flash point; continue till it burns 5 s = fire point.</p>
+      <p><strong>Carbon residue:</strong> oil decomposes on heating and deposits carbon in IC engine, leading to detonation; less deposit is better. <strong>Conradson apparatus:</strong> known mass of oil in silica crucible, inside an iron crucible with lid for escape of volatiles, inside a wrought iron crucible with chimney-shaped iron hood. Heat about 10 min till flame appears, slow heating 5 min more, then strong heating about 15 min; cool and weigh. <strong>% carbon = mass of residue &times; 100 / mass of oil</strong>.</p>
+      <p><strong>Cloud point:</strong> temperature at which oil cooled at a standard rate turns cloudy. <strong>Pour point:</strong> temperature at which it stops flowing. They show suitability for cold conditions. <strong>Apparatus and working:</strong> flat-bottomed glass tube with oil and cork, in an air jacket, in ice + salt freezing mixture; thermometers in mixture and tube; at every 1 &deg;C fall take out and observe; cloudiness = cloud point; no flow = pour point.</p>`
+    },
+    {
+      heading: 'Additional points — Viscosity, Redwood Viscometer & Viscosity Index (Fig. 4.3)',
       icon: '&#128208;',
       html: `
         <p><strong>1. Viscosity (Redwood Viscometer):</strong> Internal resistance of oil layers sliding past one another. Too low viscosity fails to sustain an oil film under load, causing wear; excessively high viscosity creates fluid drag and wastes power. Measured in the <strong>Redwood Viscometer</strong> (Fig. 4.3) as the <strong>time in seconds required for 50 mL of test oil</strong> to drain through a standard agate jet orifice at a fixed temperature.</p>
@@ -286,7 +295,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Flash & Fire Point, Cloud & Pour Point, and Carbon Residue (Fig. 4.3 & 4.4)',
+      heading: 'Additional points — Flash & Fire Point, Cloud & Pour Point, and Carbon Residue (Fig. 4.3 & 4.4)',
       icon: '&#128293;',
       html: `
         <p><strong>3. Flash Point &amp; Fire Point (Pensky&ndash;Martens Apparatus):</strong> <strong>Flash point</strong> is the lowest temperature at which oil releases sufficient vapour to give a <strong>momentary flash</strong> when a small test flame is applied; <strong>Fire point</strong> is the lowest temperature at which vapours continue burning steadily for <strong>at least 5 seconds</strong>. For lubricating oils, determined using the <strong>Pensky&ndash;Martens closed-cup apparatus</strong> (<strong>Abel apparatus</strong> is used for low-flash-point oils such as kerosene). <em>Method:</em> Fill brass cup to mark, close shutter lid, heat slowly via air bath with constant stirring, introduce test flame at regular temperature intervals to note momentary flash, and continue heating to observe 5 s continuous flame. Both points must lie safely above machine operating temperature.</p>
@@ -295,7 +304,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Aniline Point, Chemical Values, Grease Tests & Ideal Summary',
+      heading: 'Additional points — Aniline Point, Chemical Values, Grease Tests & Ideal Summary',
       icon: '&#9878;',
       html: `
         <p><strong>6. Aniline Point &amp; Chemical Stability Numbers:</strong></p>
@@ -324,12 +333,13 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Flash HIGH, Pour LOW, VI HIGH, Carbon LOW | Aniline Protects Seals, Drop Fixes Grease Heat',
+    mnemonic: 'V-F-C-C-N',
     expansion: [
-      'Flash / Fire (HIGH): Pensky-Martens cup (5 s continuous = Fire; Abel = low-flash oils)',
-      'Cloud / Pour (LOW): Freezing mixture + air jacket -> wax haze (Cloud), stops flowing (Pour)',
-      'VI (HIGH): (L-U)×100/(L-H) using 100 °F & 210 °F | Redwood = 50 mL outflow seconds',
-      'Conradson Carbon (LOW): Air-free pyrolysis | Grease = Drop Point (upper temp) & Cone Penetration (softer = higher)'
+      'Viscosity / VI',
+      'Flash (momentary) & Fire (5 s); Abel: Cup–Bath–Stirrer–Screws, 1 °C/min',
+      'Carbon: Conradson 3 crucibles, 10–5–15 min',
+      'Cloud (hazy) / Pour (stops), ice + salt',
+      'Neutralisation number'
     ],
     story: 'Think of driving a car from Antarctica (-20 C) to Sahara (+50 C): oil needs LOW Pour point not to freeze, HIGH Flash point not to catch fire, HIGH VI not to thin out, LOW Carbon so pistons stay spotless, and HIGH Aniline so seals never swell!',
     flow: 'Viscosity (Redwood 50 mL) &amp; VI &rarr; Flash/Fire &rarr; Cloud/Pour &rarr; Carbon Residue &rarr; Aniline &rarr; Grease Drop/Cone',

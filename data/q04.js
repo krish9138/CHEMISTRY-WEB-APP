@@ -93,7 +93,26 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Rules, Multiplication Factors & Master Formulas',
+      heading: 'Class Notes Answer (Primary — Lime-Soda Numericals & 5 Problems)',
+      icon: '&#128221;',
+      html: `<p><strong>Rules:</strong> (1) Ignore substances that give no hardness: KCl, NaCl, SiO<sub>2</sub>, Na<sub>2</sub>SO<sub>4</sub>, Fe<sub>2</sub>O<sub>3</sub>. (2) Convert every hardness-causing impurity into CaCO<sub>3</sub> equivalent = mass of impurity &times; equivalent (or molecular) mass of CaCO<sub>3</sub> / equivalent (or molecular) mass of impurity.</p>
+      <p><strong>Factors:</strong> Ca(HCO<sub>3</sub>)<sub>2</sub> 100/162; Mg(HCO<sub>3</sub>)<sub>2</sub> 100/146; CaSO<sub>4</sub> 100/136; MgSO<sub>4</sub> 100/120; CaCl<sub>2</sub> 100/111; MgCl<sub>2</sub> 100/95; Mg(NO<sub>3</sub>)<sub>2</sub> 100/148; CaCO<sub>3</sub> 100/100; MgCO<sub>3</sub> 100/84; FeSO<sub>4</sub>&middot;7H<sub>2</sub>O <strong>100/278</strong> <em>(CHECK: note says 274; see VERIFY.md)</em>; HCO<sub>3</sub><sup>&minus;</sup> 100/122; HCl 100/73; Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> 100/114.</p>
+      <p>Example: 136 parts of CaSO<sub>4</sub> contain the same Ca as 100 parts of CaCO<sub>3</sub>, so multiply by 100/136.</p>
+      <div class="eq">
+        <strong>Lime</strong> = (74/100) &times; [temp Ca + 2 &times; temp Mg + perm Mg + CO<sub>2</sub> + HCl + H<sub>2</sub>SO<sub>4</sub> + Fe salts + Al salts + HCO<sub>3</sub><sup>&minus;</sup> &minus; NaAlO<sub>2</sub>]<br>
+        <strong>Soda</strong> = (106/100) &times; [perm Ca + perm Mg + HCl + H<sub>2</sub>SO<sub>4</sub> + Fe and Al salts &minus; HCO<sub>3</sub><sup>&minus;</sup>]<br>
+        Multiply by volume and by 100 / % purity.
+      </div>
+      <ul>
+        <li><strong>Hardness problem A:</strong> Mg(HCO<sub>3</sub>)<sub>2</sub> 7.3, Ca(HCO<sub>3</sub>)<sub>2</sub> 16.2, MgCl<sub>2</sub> 9.5, CaSO<sub>4</sub> 13.6 mg/L. Equivalents 5, 10, 10, 10 <em>(CHECK: note writes 13.6 &times; 13.6/100 for CaSO<sub>4</sub>; correct is 13.6 &times; 100/136 = 10)</em>. Temporary <strong>15</strong>, permanent <strong>20</strong>, total <strong>35 mg/L</strong>.</li>
+        <li><strong>Hardness problem B:</strong> Mg(HCO<sub>3</sub>)<sub>2</sub> 16.8, MgCl<sub>2</sub> 19, Mg(NO<sub>3</sub>)<sub>2</sub> 29.6, MgSO<sub>4</sub> 24, CaCO<sub>3</sub> 20, KCl 0.4. Equivalents 11.5, 20, 20, 20, 20, KCl ignored. Temporary <strong>31.5</strong>, permanent <strong>60 mg/L</strong>.</li>
+        <li><strong>Cost problem 1:</strong> MgCl<sub>2</sub> 95, CaSO<sub>4</sub> 272, MgSO<sub>4</sub> 120, H<sub>2</sub>SO<sub>4</sub> 49 ppm, SiO<sub>2</sub> ignored; 1 million L; lime 95% at Rs 40/100 kg, soda 97% at Rs 2000/100 kg. Equivalents 100, 200, 100, 50. Lime = 0.74 &times; (100+100+50) &times; 100/95 = <strong>194.74 kg = Rs 77.90</strong>. Soda = 1.06 &times; (100+200+100+50) &times; 100/97 = <strong>491.75 kg = Rs 9835.05</strong>. Total <strong>Rs 9912.95</strong>.</li>
+        <li><strong>Cost problem 2 (grains per gallon; 1 lb = 7000 grains):</strong> MgCl<sub>2</sub> 9.5, CaSO<sub>4</sub> 3.4, CaCO<sub>3</sub> 5, Mg(HCO<sub>3</sub>)<sub>2</sub> 7.3, MgSO<sub>4</sub> 6, SiO<sub>2</sub> 2.4; 20,000 gallons; lime 95% Rs 28/100 lb, soda 90% Rs 96/100 lb. Equivalents 10, 2.5, 5, 5, 5. Lime hardness = 5 + 10 + 15 = 30; cost = 0.74 &times; 30 &times; 20000/7000 &times; 100/95 &times; 28/100 = <strong>Rs 18.69</strong>. Soda hardness = 2.5+10+5 = 17.5; cost = <strong>Rs 56.53</strong>. Total <strong>Rs 75.22</strong>.</li>
+        <li><strong>Cost problem 3:</strong> Mg(HCO<sub>3</sub>)<sub>2</sub> 14.6, CaSO<sub>4</sub> 6.8, MgCl<sub>2</sub> 19, MgSO<sub>4</sub> 12, CaCO<sub>3</sub> 10, NaCl 4.8, SiO<sub>2</sub> 2.2 gpg; 20,000 gallons; lime 95% Rs 14/100 lb, soda 90% Rs 48/100 lb. Equivalents 10, 5, 20, 10, 10. Lime = 10 + 2&times;10 + 30 = 60 gpg, <strong>Rs 18.69</strong>. Soda = 5+20+10 = 35 gpg, <strong>Rs 56.53</strong>. Total <strong>Rs 75.22</strong>.</li>
+      </ul>`
+    },
+    {
+      heading: 'Additional points — Rules, Multiplication Factors & Master Formulas',
       icon: '&#128208;',
       html: `
         <div class="block-def">
@@ -124,7 +143,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Solved Problem 1 (V = 10,000 L, 100% Pure)',
+      heading: 'Additional points — Solved Problem 1 (V = 10,000 L, 100% Pure)',
       icon: '&#129518;',
       html: `
         <p><strong>Given:</strong> Volume V = 10,000 L, Purity = 100%. Impurities: Ca(HCO<sub>3</sub>)<sub>2</sub> = 16.2, Mg(HCO<sub>3</sub>)<sub>2</sub> = 14.6, CaCl<sub>2</sub> = 22.2, MgCl<sub>2</sub> = 9.5, CaSO<sub>4</sub> = 13.6, MgSO<sub>4</sub> = 12.0 ppm.</p>
@@ -147,7 +166,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '3. Solved Problem 2 (V = 20,000 L, Lime 84%, Soda 92%)',
+      heading: 'Additional points — Solved Problem 2 (V = 20,000 L, Lime 84%, Soda 92%)',
       icon: '&#129518;',
       html: `
         <p><strong>Given:</strong> Volume V = 20,000 L, Lime purity = 84%, Soda purity = 92%. Impurities: Ca(HCO<sub>3</sub>)<sub>2</sub> = 40.5, Mg(HCO<sub>3</sub>)<sub>2</sub> = 36.5, MgSO<sub>4</sub> = 30, CaSO<sub>4</sub> = 34, CaCl<sub>2</sub> = 27.75, NaCl = 10 ppm.</p>
@@ -170,7 +189,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '4. Solved Problem 3 (V = 1,000,000 L, Lime 90%, Soda 98%)',
+      heading: 'Additional points — Solved Problem 3 (V = 1,000,000 L, Lime 90%, Soda 98%)',
       icon: '&#129518;',
       html: `
         <p><strong>Given:</strong> Volume V = 1,000,000 L, Lime purity = 90%, Soda purity = 98%. Impurities: Ca(HCO<sub>3</sub>)<sub>2</sub> = 81, CaCl<sub>2</sub> = 33.3, NaHCO<sub>3</sub> = 91.5, MgCl<sub>2</sub> = 37.5, Mg(HCO<sub>3</sub>)<sub>2</sub> = 146, Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> = 17.1 ppm.</p>
@@ -209,12 +228,14 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: '74 Lime, 106 Soda; double temporary Mg; NaHCO3 is +L, -S',
+    mnemonic: 'IGNORE-CONVERT-74-106',
     expansion: [
-      '74 Lime — Molar mass of Ca(OH)2 = 74, so multiply CaCO3 equivalent sum by 74/100.',
-      '106 Soda — Molar mass of Na2CO3 = 106, so multiply CaCO3 equivalent sum by 106/100.',
-      'Double temporary Mg — Mg(HCO3)2 requires 2 equivalents of Lime (2 x 100/146).',
-      'NaHCO3 is +L, -S — Factor is 100/168 because 2 moles NaHCO3 react with 1 mole Ca(OH)2 producing 1 mole Na2CO3.'
+      'Ignore KCl, NaCl, SiO₂, Na₂SO₄, Fe₂O₃',
+      'Convert to CaCO₃ equivalent',
+      'Lime list (2×temp Mg, minus NaAlO₂)',
+      'Soda list (minus HCO₃⁻)',
+      'Purity and cost',
+      'Grains: divide by 7000 for pounds'
     ],
     story: 'Think of Lime (74) and Soda (106) as two checkout counters: non-hardness guests (NaCl, SiO2) walk straight out without paying; Temporary Mg brings a twin so pays double at the Lime counter; and NaHCO3 pays 1 ticket at Lime but drops off a free Soda voucher (-1 Soda)!',
     flow: 'List Salts -> Reject Inert -> Multiply 50/Eq.Wt -> Sort +L / +2L / +S / -S -> Multiply 74 or 106 -> Purity & Volume',

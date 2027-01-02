@@ -175,7 +175,15 @@ window.QUESTIONS.push({
   ],
   sections: [
     {
-      heading: '1. Hydrodynamic (Thick-Film) & Boundary (Thin-Film) Mechanisms (Fig. 4.2)',
+      heading: 'Class Notes Answer (Primary — Mechanisms of Lubrication)',
+      icon: '&#128221;',
+      html: `<p><strong>Three:</strong> fluid film (hydrodynamic), boundary (thin film), extreme pressure.</p>
+      <p><strong>Fluid film:</strong> lubricant covers surface irregularities as a thick layer; no direct contact; friction much reduced and depends on film thickness and viscosity. In a shaft at fair speed the film covers all irregularities; resistance is only the internal resistance of the lubricant. Lubricant must have minimum adequate viscosity under working conditions. Used in watches, clocks, guns, sewing machines, scientific instruments; petroleum oil blended with long-chain hydrocarbons.</p>
+      <p><strong>Boundary:</strong> used when a continuous film cannot persist (very high load or very low viscosity). Lubricant is adsorbed physically, chemically or both on the metals, which come very close but are separated by a very thin boundary layer carrying the load; some react to form a metal soap film. Friction is reduced by oiliness; animal and vegetable oils have more oiliness than petroleum oil; effectiveness depends on oiliness, set by structure and chemical properties.</p>
+      <p><strong>Extreme pressure:</strong> at very high pressure and speed, high local temperature makes liquid lubricants fail to stick, decompose or vaporise. Extreme pressure additives (organic compounds with Cl, S, P) are added to mineral oil; at high temperature they react with metal forming durable solid films of chlorides, sulphides or phosphides with high melting points.</p>`
+    },
+    {
+      heading: 'Additional points — Hydrodynamic (Thick-Film) & Boundary (Thin-Film) Mechanisms (Fig. 4.2)',
       icon: '&#128167;',
       html: `
         <p><strong>Introduction:</strong> Depending on applied shaft load, sliding speed, surface roughness, and lubricant chemistry, industrial bearings operate under three distinct lubrication mechanisms—often transitioning smoothly from boundary at startup to hydrodynamic at rated speed, or relying on extreme-pressure chemical reaction under shock overloads:</p>
@@ -186,7 +194,7 @@ window.QUESTIONS.push({
       `
     },
     {
-      heading: '2. Extreme Pressure (EP) Lubrication & Comparison Table',
+      heading: 'Additional points — Extreme Pressure (EP) Lubrication & Comparison Table',
       icon: '&#9889;',
       html: `
         <p><strong>3. Extreme Pressure (EP) Lubrication:</strong> When machine components experience <strong>extremely high contact pressures combined with rapid sliding speeds</strong>—as in automotive hypoid differential gears, heavy rolling mills, metal cutting, and high-speed wire drawing—intense local flash heat vaporizes, decomposes, or melts ordinary mineral oils and adsorbed boundary films cleanly away. Without intervention, colliding bare metal asperities instantly cold-weld and tear catastrophically (scuffing and seizure).</p>
@@ -214,11 +222,11 @@ window.QUESTIONS.push({
     ]
   },
   memory: {
-    mnemonic: 'Thick Oil Wedge (1000 A) -> Thin Polar Carpet (Oiliness) -> Chemical Solid Film (Cl, S, P)',
+    mnemonic: 'THICK-THIN-TOUGH',
     expansion: [
-      'Hydrodynamic: Thick film (>=1000 Å), Light load + High speed, Oil wedge pressure lifts shaft, mu = 0.001-0.03',
-      'Boundary: Thin adsorbed film, High load + Low speed/Start-stop, Polar heads bind metal / tails out, mu = 0.05-0.15',
-      'EP: Very high load/temp, Cl/S/P (chlorinated esters, S-oils, TCP) form solid FeCl₂ / FeS / iron phosphide at hot spots'
+      'Thick: no contact, viscosity, watches/guns/sewing',
+      'Thin: high load, adsorbed, oiliness, soap',
+      'Tough: high P + speed, Cl-S-P additives, high m.p. film'
     ],
     story: 'Think of Hydrodynamic as hydroplaning smoothly over a thick puddle (1000 Å), Boundary as velvety grass hairs anchored by roots onto metal, and EP as emergency armor plating welded strictly at sizzling hot spots.',
     flow: 'At Rest (Boundary) &rarr; Speed Builds Oil Wedge (Hydrodynamic) &rarr; Extreme Shock Hot Spot (EP Cl/S/P Film)',

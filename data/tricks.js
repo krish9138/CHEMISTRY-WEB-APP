@@ -9,16 +9,17 @@ Object.assign(window.TRICKS, {
   1: {
     id: 1, subject: 'chem', code: 'Q1', refCode: 'C1',
     title: 'Hardness of Water & Lime-Soda Process',
-    hook: 'SOAP-LM',
+    hook: 'BOIL? LIME-SODA!',
     unpack: [
-      'S — Soap-consuming capacity of water (units: ppm, mg/L, °Cl, °Fr)',
-      'O — Origin: Ca²⁺ & Mg²⁺ salts (Temporary bicarbonates boil out; Permanent Cl⁻/SO₄²⁻ stay)',
-      'A — Add Lime Ca(OH)₂ + Soda Na₂CO₃ to precipitate CaCO₃↓ & Mg(OH)₂↓',
-      'P — Plant: Cold (25–30 °C, 50–60 ppm) vs Hot (80–150 °C, 15–30 ppm, no coagulant)',
-      'L — Lime removes temp Ca, 2×temp Mg, perm Mg, acids & dissolved gases (CO₂, H₂S)',
-      'M — Merits (economical, removes Fe/Mn/acids) & Limits (sludge, cannot reach 0 ppm)'
+      'Boil removes temporary; permanent needs chemicals',
+      'Lime = temp, Mg, Fe/Al, acids, gases',
+      'Soda = permanent Ca',
+      'Cold = coagulant (batch, continuous)',
+      'Hot = 80–150 °C, three parts Tank–Cone–Sand',
+      'Merits P-H-M-B (price, pH, minerals, bacteria)',
+      'Demerits Skill–Sludge–15 ppm'
     ],
-    equations: 'Ca(HCO<sub>3</sub>)<sub>2</sub> + Ca(OH)<sub>2</sub> &rarr; 2CaCO<sub>3</sub>&darr; + 2H<sub>2</sub>O<br>CaSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub><br><small>Residual: Cold 50–60 ppm &bull; Hot 15–30 ppm</small>',
+    equations: 'Ca(HCO<sub>3</sub>)<sub>2</sub> + Ca(OH)<sub>2</sub> &rarr; 2CaCO<sub>3</sub>&darr;<br>CaSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub>',
     symbols: ['Ca(OH)<sub>2</sub> = Slaked lime (L)', 'Na<sub>2</sub>CO<sub>3</sub> = Soda ash (S)', '1 ppm = 1 mg/L = 0.1 °Fr = 0.07 °Cl'],
     story: 'Imagine dropping soap in hard water — no lather! So you run it through a hot tea-boiler, a funnel that drops out heavy mud (sludge), and a three-layer beach sand filter until it pours crystal soft.',
     drawSteps: ['1. Reaction Tank with 3 inlets (water, chemicals, steam)', '2. Conical Settler with falling sludge arrow', '3. Sand Filter with 3 layers (fine, coarse, gravel)', '4. Add flow arrows and outlet labels'],
@@ -58,16 +59,16 @@ Object.assign(window.TRICKS, {
   2: {
     id: 2, subject: 'chem', code: 'Q2', refCode: 'C2',
     title: 'Zeolite (Permutit) Water Softening Process',
-    hook: 'SWAP-BACK',
+    hook: 'BOIL-STONE SWAPS',
     unpack: [
-      'S — Sodium alumino-silicate (Na₂O·Al₂O₃·xSiO₂·yH₂O = Na₂Ze)',
-      'W — Water percolates down through the porous zeolite bed',
-      'A — All Ca²⁺ and Mg²⁺ ions are swapped for Na⁺ ions',
-      'P — Pros: compact, zero sludge, auto-adjusting, down to ~10 ppm',
-      'BACK — Recharge exhausted CaZe/MgZe using 10% Brine (NaCl) solution',
-      'Limits T-A-H — Avoid Turbid (clogs pores), Acidic (dissolves bed), Hot water'
+      'Stone name (Greek zein + lithos)',
+      'Two types (natural non-porous, synthetic porous)',
+      'Swap Ca/Mg for Na',
+      'Brine 10% recharges',
+      'Merits: 10-ppm, small, self-adjusting, no sludge',
+      'Limits A-A-T-H-25 (acid radicals, acidity/alkali, turbid, hot, 25% more solids)'
     ],
-    equations: 'Na<sub>2</sub>Ze + Ca<sup>2+</sup> &rarr; CaZe + 2Na<sup>+</sup><br>CaZe + 2NaCl (10% brine) &rarr; Na<sub>2</sub>Ze + CaCl<sub>2</sub>',
+    equations: 'Na<sub>2</sub>Ze + CaCl<sub>2</sub> &rarr; CaZe + 2NaCl<br>CaZe + 2NaCl &rarr; Na<sub>2</sub>Ze + CaCl<sub>2</sub><br>NaCl &rarr; CaCO<sub>3</sub> &times; 50/58.5',
     symbols: ['Na₂Ze = Active sodium zeolite', 'CaZe / MgZe = Exhausted zeolite', 'T-A-H = Turbid, Acidic, Hot'],
     story: 'Picture a ticket-exchange booth packed with Na⁺ coins. Hard Ca²⁺ walks in and trades places for two Na⁺ coins. At night you pour salty brine backwards to SWAP them BACK and reset the booth!',
     drawSteps: ['1. Outer cylindrical capsule & support plate', '2. Two bed layers: Zeolite over Gravel', '3. Side Brine (10% NaCl) tank on legs', '4. Hard water in top, soft out side, drain below'],
@@ -100,15 +101,16 @@ Object.assign(window.TRICKS, {
   3: {
     id: 3, subject: 'chem', code: 'Q3', refCode: 'C3',
     title: 'Ion-Exchange (Demineralization) Process',
-    hook: 'CAD-W',
+    hook: 'CAT first, AN next, WATER last',
     unpack: [
-      'C — Cation resin (RH⁺) traps Ca²⁺, Mg²⁺, Na⁺ and releases H⁺',
-      'A — Air degasifier tower strips dissolved CO₂ upwards',
-      'D — De-anion (Anion resin R′OH⁻) traps Cl⁻, SO₄²⁻, CO₃²⁻ and releases OH⁻',
-      'W — Water output is pure (0–2 ppm); H⁺ + OH⁻ → H₂O',
-      'Recharge: dil. HCl/H₂SO₄ for Column 1; dil. NaOH for Column 3'
+      'Resin = insoluble, cross-linked, porous',
+      'Cation releases H⁺',
+      'Anion releases OH⁻',
+      'H⁺ + OH⁻ = demineralised water',
+      'Acid recharges cation; alkali recharges anion',
+      'Merits: acid/alkali water, very soft; Demerits: cost, turbidity'
     ],
-    equations: 'RH + Na<sup>+</sup> &rarr; RNa + H<sup>+</sup><br>R&prime;OH + Cl<sup>&minus;</sup> &rarr; R&prime;Cl + OH<sup>&minus;</sup><br>H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O <small>(0–2 ppm)</small>',
+    equations: '2RH + Ca &rarr; R<sub>2</sub>Ca + 2H<br>ROH + Cl &rarr; RCl + OH<br>H + OH &rarr; H<sub>2</sub>O',
     symbols: ['RH⁺ = Acidic cation resin (-SO₃H / -COOH)', 'R′OH⁻ = Basic anion resin (-NH₂ / -OH)', 'Degasser = CO₂ removal tower'],
     story: 'Think of a 3-room car wash: Room 1 trades dirt metals for H⁺ soap using acid recharge; Room 2 blows CO₂ bubbles out the chimney; Room 3 trades sour anions for OH⁻ rinse — leaving pure H₂O!',
     drawSteps: ['1. Three vertical towers (middle one shorter)', '2. Acid HCl feed above Tower 1, NaOH above Tower 3', '3. Pipes linking 1 → 2 → 3 with CO₂ vent on 2', '4. Pure water out right & drains below'],
@@ -150,15 +152,16 @@ Object.assign(window.TRICKS, {
   4: {
     id: 4, subject: 'chem', code: 'Q4', refCode: 'C4',
     title: 'Lime-Soda Process Numericals',
-    hook: 'IRCAP',
+    hook: 'IGNORE-CONVERT-74-106',
     unpack: [
-      'I — Ignore non-hardness salts: NaCl, KCl, SiO₂, Na₂SO₄, Fe₂O₃',
-      'R — Reduce every salt to CaCO₃ equivalent = mass × (100 / MW)',
-      'C — Code each term: +L, +2L (Temp Mg!), +S, −S (NaHCO₃), −L (NaAlO₂)',
-      'A — Apply Lime factor 74/100 (0.74) and Soda factor 106/100 (1.06)',
-      'P — Multiply by Volume V (L) and Purity (100 / %Purity)'
+      'Ignore KCl, NaCl, SiO₂, Na₂SO₄, Fe₂O₃',
+      'Convert to CaCO₃ equivalent',
+      'Lime list (2×temp Mg, minus NaAlO₂)',
+      'Soda list (minus HCO₃⁻)',
+      'Purity and cost',
+      'Grains: divide by 7000 for pounds'
     ],
-    equations: 'eq = mass &times; <span class="v4-frac"><span>100</span><span>M</span></span><br>Lime = 0.74 [TempCa + 2TempMg + PermMg + CO<sub>2</sub> + acids + Fe/Al + NaHCO<sub>3</sub> &minus; NaAlO<sub>2</sub>] &times; V &times; <span class="v4-frac"><span>100</span><span>%P</span></span><br>Soda = 1.06 [PermCa + PermMg + acids + Fe/Al &minus; NaHCO<sub>3</sub>] &times; V &times; <span class="v4-frac"><span>100</span><span>%P</span></span>',
+    equations: 'Lime = 74/100 [...]<br>Soda = 106/100 [...]',
     symbols: ['74 = MW of Ca(OH)₂', '106 = MW of Na₂CO₃', '100 = MW of CaCO₃', '2× Temp Mg'],
     story: 'Think of customs check at an airport: I throw out harmless baggage (NaCl), convert all money to one currency (CaCO₃), stamp L or S tags, multiply by exchange rate (0.74 / 1.06), and adjust for Purity!',
     drawSteps: ['1. Five flowchart boxes left to right', '2. Connect with forward arrows', '3. Put I, R, C, A, P keys inside each box'],
@@ -189,14 +192,14 @@ Object.assign(window.TRICKS, {
   5: {
     id: 5, subject: 'chem', code: 'Q5', refCode: 'C5',
     title: 'Boiler Feed Water & Boiler Troubles',
-    hook: 'SCCP',
+    hook: 'SCPC',
     unpack: [
-      'S — Sludge (soft, loose mud) & Scale (hard crust → fuel waste, overheating, burst)',
-      'C — Corrosion by dissolved O₂ (hydrazine removes), CO₂ & MgCl₂ acid chain',
-      'C — Caustic embrittlement: NaOH cracks stressed rivets (intergranular)',
-      'P — Priming (wet steam droplets) & Foaming (persistent surface bubbles)'
+      'Sludge soft (flush) / Scale hard (causes B-S-H-S: bicarbonate, sulphate, hydrolysis, silica; harms Fuel, Safety, Efficiency, Explosion)',
+      'Corrosion O-C-A (oxygen, CO₂, acid)',
+      'Priming + foaming (wet steam, oil)',
+      'Caustic (cure N-P-T: nitrate, phosphate, tannin)'
     ],
-    equations: 'N<sub>2</sub>H<sub>4</sub> + O<sub>2</sub> &rarr; N<sub>2</sub> + 2H<sub>2</sub>O<br>Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O &rarr; 2NaOH + CO<sub>2</sub><br>Fe + 2NaOH &rarr; Na<sub>2</sub>FeO<sub>2</sub> + H<sub>2</sub>',
+    equations: 'N<sub>2</sub>H<sub>4</sub> + O<sub>2</sub> &rarr; N<sub>2</sub> + 2H<sub>2</sub>O<br>2NH<sub>4</sub>OH + CO<sub>2</sub> &rarr; (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O<br>MgCl<sub>2</sub> + 2H<sub>2</sub>O &rarr; Mg(OH)<sub>2</sub> + 2HCl<br>Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O &rarr; 2NaOH + CO<sub>2</sub>',
     symbols: ['N₂H₄ = Hydrazine O₂ scavenger', 'Na₂FeO₂ = Sodium ferrate', 'MgCl₂ + 2H₂O → Mg(OH)₂ + 2HCl'],
     story: 'A kettle left on too long gets rocky crust (Scale), rusty pinholes (Corrosion), a cracked riveted handle (Caustic), and boils dirty water over the rim (Priming/Foaming).',
     drawSteps: ['1. Boiler drum circle with water line', '2. Hard scale crust on heated wall + mud at bottom', '3. Overlapping plates with rivet on right', '4. Zig-zag crack marked Anode'],
@@ -229,15 +232,14 @@ Object.assign(window.TRICKS, {
   6: {
     id: 6, subject: 'chem', code: 'Q6', refCode: 'C6',
     title: 'Internal Treatment Methods',
-    hook: '4C-PA',
+    hook: 'SLUDGE or DISSOLVE',
     unpack: [
-      'C — Colloidal conditioning (tannin, agar-agar coat sludge particles)',
-      'C — Carbonate conditioning (Na₂CO₃ for low-pressure boilers only)',
-      'C — Calgon conditioning (keeps Ca²⁺ dissolved in soluble complex)',
-      'C / P — Complex Phosphate conditioning (Na₃PO₄ for high-pressure boilers)',
-      'A — Aluminate (NaAlO₂) traps dissolved silica as loose precipitates'
+      'Two aims: precipitate sludge OR keep dissolved',
+      'Phosphate (any, soft sludge)',
+      'Carbonate (low pressure)',
+      'Keep old points: Calgon (dissolves) and Colloidal (coats)'
     ],
-    equations: '3CaCl<sub>2</sub> + 2Na<sub>3</sub>PO<sub>4</sub> &rarr; Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>&darr; + 6NaCl<br>2CaSO<sub>4</sub> + Na<sub>2</sub>[Na<sub>4</sub>(PO<sub>3</sub>)<sub>6</sub>] &rarr; Na<sub>2</sub>[Ca<sub>2</sub>(PO<sub>3</sub>)<sub>6</sub>] + 2Na<sub>2</sub>SO<sub>4</sub>',
+    equations: '3CaCl<sub>2</sub> + 2Na<sub>3</sub>PO<sub>4</sub> &rarr; Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>&darr; + 6NaCl<br>CaSO<sub>4</sub> + Na<sub>2</sub>CO<sub>3</sub> &rarr; CaCO<sub>3</sub>&darr; + Na<sub>2</sub>SO<sub>4</sub>',
     symbols: ['Na₂[Na₄(PO₃)₆] = Calgon', 'NaH₂PO₄ / Na₂HPO₄ / Na₃PO₄ by pH', 'Low P = Carbonate; High P = Phosphate'],
     story: 'Inside one boiler doctor room, 5 specialists walk in: Colloid wraps mud in jelly, Carbonate drops chalk at low pressure, Calgon handcuffs Ca²⁺ inside a soluble cage, Phosphate works under high pressure, and Aluminate traps silica sand.',
     drawSteps: ['1. Central boiler circle', '2. Five dosing arrows entering around circle', '3. Label all 5 methods concisely'],
@@ -309,17 +311,15 @@ Object.assign(window.TRICKS, {
   8: {
     id: 8, subject: 'chem', code: 'Q8', refCode: 'C8',
     title: 'Dry (Direct Chemical) Corrosion Mechanism',
-    hook: 'OGL-SPUV',
+    hook: 'OGL, then A-D-E-O',
     unpack: [
-      'O — Oxidation corrosion by dry O₂ (most common)',
-      'G — Other Gases (Cl₂ → volatile SnCl₄; H₂S → hydrogen embrittlement & decarburization)',
-      'L — Liquid metal / anhydrous liquid attack (e.g. nuclear heat exchangers)',
-      'S — Stable non-porous film protects (Al, Cr, Cu; PBR ≈ 1–2)',
-      'P — Porous film lets O₂ keep attacking (Na, K, Ca; PBR < 1)',
-      'U — Unstable film decomposes back (Ag, Au, Pt)',
-      'V — Volatile film evaporates immediately → FASTEST (MoO₃)'
+      'Oxygen, Gases, Liquids',
+      'Oxygen mechanism: Adsorb, Dissociate, Electron transfer, Oxide',
+      'Films S-P-U-V (Volatile fastest)',
+      'Gas rules: Affinity, Temperature, Volatile',
+      'Hydrogen: cold = embrittlement, hot = decarburisation'
     ],
-    equations: '2M &rarr; 2M<sup>n+</sup> + 2ne<sup>&minus;</sup> &nbsp;(Oxidation)<br><span class="v4-frac"><span>n</span><span>2</span></span>O<sub>2</sub> + 2ne<sup>&minus;</sup> &rarr; nO<sup>2&minus;</sup> &nbsp;(Reduction)<br>2M + <span class="v4-frac"><span>n</span><span>2</span></span>O<sub>2</sub> &rarr; M<sub>2</sub>O<sub>n</sub>',
+    equations: '2M &rarr; 2M<sup>n+</sup> + 2ne<sup>&minus;</sup>; nO + 2ne<sup>&minus;</sup> &rarr; nO<sup>2&minus;</sup><br>Sn + 2Cl<sub>2</sub> &rarr; SnCl<sub>4</sub>; Fe + H<sub>2</sub>S &rarr; FeS + 2H; C + 4H &rarr; CH<sub>4</sub>',
     symbols: ['M = Metal lattice', 'M₂Oₙ = Oxide scale', 'PBR = Vol(oxide) / Vol(metal)'],
     story: 'Think of 4 raincoats in dry wind: Stable is a sealed raincoat, Porous has holes, Unstable blows off right away, and Volatile vanishes into thin air leaving the metal naked (MoO₃)!',
     drawSteps: ['1. Bottom metal slab M', '2. Oxide film layer M₂Oₙ on top', '3. Upward arrows for Mⁿ⁺ and e⁻', '4. Downward O²⁻ arrow + 4 mini film icons'],
@@ -353,15 +353,13 @@ Object.assign(window.TRICKS, {
   9: {
     id: 9, subject: 'chem', code: 'Q9', refCode: 'C9',
     title: 'Wet (Electrochemical) Corrosion — Rusting of Iron',
-    hook: 'ACE-HO',
+    hook: 'Big A–H2, Small A–O2',
     unpack: [
-      'A — Anode oxidises & corrodes (Fe → Fe²⁺ + 2e⁻); small anode = severe!',
-      'C — Cathode reduces (does NOT corrode)',
-      'E — Electrolyte completes ionic circuit',
-      'H — Hydrogen evolution (acidic, O₂-free): 2H⁺ + 2e⁻ → H₂↑',
-      'O — Oxygen absorption (neutral, aerated): ½O₂ + H₂O + 2e⁻ → 2OH⁻ → yellow rust Fe(OH)₃'
+      'emf, A→C electrons, anode dissolves',
+      'H₂ type: no oxygen, big anode, two cathode reactions',
+      'O₂ type: oxygen, crack anode, yellow rust'
     ],
-    equations: 'Fe &rarr; Fe<sup>2+</sup> + 2e<sup>&minus;</sup> &nbsp;(Anode)<br>2H<sup>+</sup> + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub>&uarr; &nbsp;(Acid)<br>&frac12;O<sub>2</sub> + H<sub>2</sub>O + 2e<sup>&minus;</sup> &rarr; 2OH<sup>&minus;</sup> &nbsp;(Neutral)<br>4Fe(OH)<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &rarr; 4Fe(OH)<sub>3</sub>',
+    equations: 'M &rarr; M<sup>n+</sup> + ne<sup>&minus;</sup>; 2H<sup>+</sup> + 2e<sup>&minus;</sup> &rarr; H<sub>2</sub><br>H<sub>2</sub>O + &frac12;O<sub>2</sub> + 2e<sup>&minus;</sup> &rarr; 2OH<sup>&minus;</sup>; 4Fe(OH)<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &rarr; 4Fe(OH)<sub>3</sub>',
     symbols: ['Fe²⁺ = Ferrous ion leaving crack', 'Fe(OH)₃ = Yellow/brown rust', 'A-O, C-R rule'],
     story: 'A scratched car door in rainwater forms a tiny battery! Inside the V-crack (Anode) iron dissolves and fires electrons along the steel to the painted roof (Cathode), where water + O₂ turn them into flaky orange rust at the crack mouth.',
     drawSteps: ['1. Iron block Fe at bottom', '2. Oxide/paint coating with a V-crack', '3. Water line above coating', '4. Electrons V→coating, Fe²⁺ + OH⁻ → rust mound'],
@@ -394,16 +392,14 @@ Object.assign(window.TRICKS, {
   10: {
     id: 10, subject: 'chem', code: 'Q10', refCode: 'C10',
     title: 'Corrosion Control by Proper Design',
-    hook: 'SAFE-DJ',
+    hook: 'D-N-I-C',
     unpack: [
-      'S — Same or close metals in galvanic series',
-      'A — Anode area LARGE compared to cathode area',
-      'F — Free complete drainage (sloped tank bottoms, no puddles)',
-      'E — Edges & pipe bends rounded (no stagnant 90° corners)',
-      'D — Dissimilar metals separated with insulating gaskets/washers',
-      'J — Joints flush butt-welded (avoid riveted lap crevices)'
+      'No Dissimilar contact',
+      'Near electrode potentials',
+      'Insulate if unavoidable',
+      'No Crevice / sharp Corner'
     ],
-    equations: 'No chemical equation &bull; Key Rule: <strong>Large Anode Area &divide; Small Cathode Area = Minimum Corrosion</strong>',
+    equations: 'No equation &bull; Use flush butt weld &amp; rounded bends',
     symbols: ['Butt weld = No crevice', 'Insulating gasket = Breaks galvanic circuit', 'Rounded bend = Smooth flow'],
     story: 'Design pipes like a water slide: smooth curves, zero sharp traps, welded seams with no hidden gaps, and always drain the pool dry at night!',
     drawSteps: ['1. Split BAD (left) vs GOOD (right) columns', '2. Sharp 90° corner vs smooth rounded bend', '3. Riveted lap crevice vs flush butt weld'],
@@ -437,15 +433,13 @@ Object.assign(window.TRICKS, {
   11: {
     id: 11, subject: 'chem', code: 'Q11', refCode: 'C11',
     title: 'Material Selection for Corrosion Control',
-    hook: 'PAGE-N',
+    hook: 'PAC: HMCE',
     unpack: [
-      'P — Pure metals eliminate local galvanic micro-cells (low strength/costly)',
-      'A — Alloying builds self-healing passive film (SS: >12% Cr → Cr₂O₃)',
-      'G — Galvanic series: pick noble/close metals (Mg active → Au noble)',
-      'E — Environment match: HNO₃→SS/Ti; H₂SO₄→Pb/Hastelloy; NaOH→Ni; Sea→Ti',
-      'N — Non-metallic linings: PVC, PTFE/Teflon, FRP, glass, rubber'
+      'Pure metal, Alloy, Coating',
+      'Coatings: Hot dip, cladding Metal, Cementation, Electroplating',
+      'Then existing galvanic series and environment points'
     ],
-    equations: '4Cr + 3O<sub>2</sub> &rarr; 2Cr<sub>2</sub>O<sub>3</sub> <small>(Stainless steel, Cr &gt; 12%)</small>',
+    equations: '4Cr + 3O<sub>2</sub> &rarr; 2Cr<sub>2</sub>O<sub>3</sub>',
     symbols: ['Mg/Zn/Al = Active (Anodic)', 'SS/Ti/Au/Pt = Noble (Cathodic)', 'Cr₂O₃ = Self-healing shield'],
     story: 'Think of choosing shoes by weather — rain boots for acids, armour plates for heat, and stainless-steel Cr₂O₃ invisible raincoat that repairs itself if scratched!',
     drawSteps: ['1. Galvanic Series ladder (Mg bottom → Au top)', '2. Steel block Fe + >12% Cr', '3. Thin Cr₂O₃ shield bouncing acid arrows'],
@@ -477,15 +471,13 @@ Object.assign(window.TRICKS, {
   12: {
     id: 12, subject: 'chem', code: 'Q12', refCode: 'C12',
     title: 'Hot Dipping: Galvanizing & Tinning',
-    hook: 'PWD-MRA',
+    hook: 'Galva: P-W-Z-R-A / Tin: P-F-T-O',
     unpack: [
-      'P-W-D — Pickle (dil. H₂SO₄), Wash, Dry base iron/steel sheet',
-      'M — Molten bath: Zn 425–430 °C (NH₄Cl flux) vs Sn 240–250 °C (ZnCl₂ flux)',
-      'R — Rollers squeeze uniform coat (Tinning uses PALM OIL bath to stop oxidation)',
-      'A — Anneal at 650 °C (Galvanizing) & slow cool',
-      'Zn = Anodic/sacrificial (pipes, roofs; NOT food!); Sn = Cathodic (food cans, utensils)'
+      'Pickle 60–90 °C / 15–20 min, Wash–dry, Zinc 425–430 °C + NH₄Cl, Rollers, Anneal 650 °C',
+      'Tinning: Pickle 3–5 min, Flux ZnCl₂, Tin, Oil rollers',
+      'Uses: roofing/pipes (Zn) vs food cans/utensils/soldering (Sn)'
     ],
-    equations: 'Scratch on Galvanized: Zn &rarr; Zn<sup>2+</sup> + 2e<sup>&minus;</sup> <small>(Zn protects Fe)</small><br>Scratch on Tinned: Fe &rarr; Fe<sup>2+</sup> + 2e<sup>&minus;</sup> <small>(Fe rusts fast!)</small>',
+    equations: 'm.p. Zn = 419 &deg;C &bull; m.p. Sn = 232 &deg;C',
     symbols: ['MP Zn = 419 °C (bath 425–430 °C)', 'MP Sn = 232 °C (bath 240–250 °C)', 'NH₄Cl = Zn flux; ZnCl₂ = Sn flux'],
     story: 'A sheet rides a 5-car train: bath-tub clean (Pickle), shower & blow-dry (Wash/Dry), hot Zn pool with NH₄Cl foam, wringer rollers, and warm blanket (Anneal). Tin’s train ends in a palm-oil tub!',
     drawSteps: ['1. Five stations left to right like a train', '2. Continuous sheet threading across rollers', '3. Label Pickle, Wash/Dry, Molten Zn, Rolls, Anneal'],
@@ -515,15 +507,14 @@ Object.assign(window.TRICKS, {
   13: {
     id: 13, subject: 'chem', code: 'Q13', refCode: 'C13',
     title: 'Composite Materials',
-    hook: 'MRI; PFS',
+    hook: 'PFS: 2-3-2',
     unpack: [
-      'M — Matrix phase binds & transfers load (continuous phase)',
-      'R — Reinforcement phase carries strength & stiffness (dispersed)',
-      'I — Interface bonds both phases cleanly',
-      'By Matrix: PMC (polymers/FRP), MMC (metals + SiC), CMC (ceramics)',
-      'PFS by Reinforcement: Particle (concrete, cermet), Fibre (GFRP, CFRP, Kevlar), Structural (laminar, sandwich)'
+      'Particle (2: large microns, dispersion 10–100 nm)',
+      'Fibre (3: continuous, aligned short, random)',
+      'Structural (2: laminate, sandwich)',
+      'Uses: Glass = cars/boats, Asbestos = brakes, Carbon = air/space/sport'
     ],
-    equations: 'No equation &bull; Key Advantage: <strong>High Strength-to-Weight Ratio</strong>',
+    equations: 'No equation &bull; High strength/weight ratio',
     symbols: ['PMC/MMC/CMC = Polymer/Metal/Ceramic matrix', 'GFRP = Glass fibre', 'CFRP = Carbon fibre'],
     story: 'Think of mud-and-straw bricks or RCC concrete: gravel/fibres (Reinforcement) bear the heavy load, cement (Matrix) glues them together, and the grip (Interface) stops them sliding apart.',
     drawSteps: ['1. Square 1: Particle-reinforced (dots)', '2. Square 2: Fibre-reinforced (lines)', '3. Square 3: Structural sandwich'],
@@ -553,14 +544,13 @@ Object.assign(window.TRICKS, {
   14: {
     id: 14, subject: 'chem', code: 'Q14', refCode: 'C14',
     title: 'Structural Composites (Laminar & Sandwich)',
-    hook: 'LASA',
+    hook: 'Stack or Sandwich',
     unpack: [
-      'L — Laminar: stacked 2D plies bonded at 0°, 90°, +45°, −45°',
-      'A — Aim: all-direction (quasi-isotropic) strength, prevents warping (plywood, bulletproof glass)',
-      'SA — Sandwich: thin stiff Face sheets take bending + thick light Honeycomb/foam Core takes shear',
-      'I-beam principle: bending stiffness grows as t³ at very low weight (aircraft wings)'
+      'Property = material + geometry',
+      'Laminate = oriented sheets',
+      'Sandwich = faces PTSA (plywood, titanium, steel, aluminium) + core RFBC (rubber, foam, balsa, cement)'
     ],
-    equations: 'No equation &bull; Analogy: <strong>Steel I-Beam (Faces = Flanges, Core = Web)</strong>',
+    equations: 'No equation &bull; I-beam stiffness principle',
     symbols: ['0°/90°/±45° = Ply angles', 'Faces = Al / Ti / CFRP', 'Core = Honeycomb / Foam / Balsa'],
     story: 'Think of a biscuit sandwich vs a layered cake: the Laminar cake stacks angled slices for strength in every direction; the Sandwich biscuit puts hard wafers on top/bottom with airy honeycomb inside so it stays stiff yet feather-light!',
     drawSteps: ['1. Four slanted plies showing 0°, 90°, +45°, −45°', '2. Sandwich top & bottom face sheets', '3. Honeycomb core cells & bending arrow'],
@@ -593,16 +583,13 @@ Object.assign(window.TRICKS, {
   15: {
     id: 15, subject: 'chem', code: 'Q15', refCode: 'C15',
     title: 'Refractories (Classification, PCE, RUL & Properties)',
-    hook: 'ABN; PRSPD',
+    hook: 'R-PSTHEB',
     unpack: [
-      'A — Acidic (Silica, Fireclay, Alumina — resists acid slag)',
-      'B — Basic (Magnesite MgCO₃, Dolomite — resists basic slag)',
-      'N — Neutral (Graphite, SiC, Chromite — resists both)',
-      'P — PCE via Seger Cones (tip touches base plate at 10 °C/min)',
-      'R — RUL (10% collapse under 1.75 kg/cm² load)',
-      'S-P-D — Thermal Spalling, Porosity (strength vs insulation), Dimensional stability'
+      'Define; Requisites; A-B-N classes',
+      'Properties: Chemical, Refractoriness (PCE), Porosity, Spalling, Strength, Thermal conductivity, Heat capacity, Temp-change resistance, Electrical, Bulk density',
+      'Raw M-F-B (minerals, fuel, binder)'
     ],
-    equations: 'Conditions: Heating rate <strong>10 &deg;C/min</strong> &bull; Stability <strong>&gt; 1500 &deg;C</strong> &bull; RUL load <strong>1.75 kg/cm<sup>2</sup></strong>',
+    equations: 'Porosity = pore volume / bulk volume',
     symbols: ['PCE = Pyrometric Cone Equivalent', 'RUL = Refractoriness Under Load', 'Match brick = slag chemistry'],
     story: 'Bake 3 pyramid sugar cones in an oven at 10 °C/min: the weak standard melts flat, the test cone bows until its nose touches the plate (its PCE!), and the strong standard still stands tall.',
     drawSteps: ['1. Refractory base plate left & right', '2. BEFORE: 3 upright cones', '3. AFTER: low flat, test tip touching, high upright'],
@@ -635,15 +622,14 @@ Object.assign(window.TRICKS, {
   16: {
     id: 16, subject: 'chem', code: 'Q16', refCode: 'C16',
     title: 'Bomb Calorimeter & Dulong’s Formula',
-    hook: 'FILL-FIRE',
+    hook: 'PS-GN-BOMB',
     unpack: [
-      'F — Fuel sample weighed (x g) inside silica crucible',
-      'I — Inside steel bomb pressurised with O₂ (25–30 atm)',
-      'L — Lower bomb into copper calorimeter holding water W g',
-      'L — Log initial temp t₁; FIRE via 6V battery & Mg wire; log max t₂',
-      'GCV cooled (latent heat included); NCV steam escapes; corrections (fuse, acid, cooling)'
+      'Primary / Secondary fuels',
+      'Gross (cooled, latent added) / Net (escapes)',
+      'Bomb parts: Bomb, electrodes, crucible, 2 valves, bath, stirrer, Beckmann, jacket',
+      'Working: Weigh, Wire, O₂ 25 atm, Water, Fire, Read'
     ],
-    equations: 'GCV = <span class="v4-frac"><span>(W + w)(t<sub>2</sub> &minus; t<sub>1</sub>)</span><span>x</span></span><br>NCV = GCV &minus; 0.09 H &times; 587<br>Dulong HCV = <span class="v4-frac"><span>1</span><span>100</span></span> [8080 C + 34500(H &minus; <span class="v4-frac"><span>O</span><span>8</span></span>) + 2240 S]',
+    equations: 'NCV = GCV &minus; latent heat<br>HCV = [(m<sub>w</sub> + m<sub>e</sub>)&theta; &minus; m<sub>wf</sub>&middot;CV] / m<sub>f</sub>',
     symbols: ['W = Water mass; w = Water eq.', 'x = Fuel mass', 't₂ − t₁ = Temp rise', '587 kcal/kg = Latent heat'],
     story: 'Think of Russian nesting dolls: wooden insulating jacket → copper water bucket → steel bomb → tiny silica cup. Dip a thermometer left, spinning stirrer right, and clip two battery wires up top to FIRE!',
     drawSteps: ['1. Outer jacket & copper calorimeter', '2. Inner steel bomb & crucible', '3. Thermometer left, stirrer right', '4. Two electrode wires to 6V battery'],
@@ -676,15 +662,13 @@ Object.assign(window.TRICKS, {
   17: {
     id: 17, subject: 'chem', code: 'Q17', refCode: 'C17',
     title: 'Proximate & Ultimate Analysis of Coal',
-    hook: 'MVAF; CHNSO',
+    hook: 'M-V-A-F / CH-N-S-O',
     unpack: [
-      'Proximate M — Moisture (105–110 °C, 1 hr)',
-      'V — Volatile matter (925 °C ± 20 °C, 7 min covered)',
-      'A — Ash (700–750 °C, open muffle furnace)',
-      'F — Fixed carbon = 100 − (%M + %VM + %Ash) [ONLY F should be HIGH!]',
-      'Ultimate C-H-N-S-O: C→KOH, H→CaCl₂, N→Kjeldahl, S→BaSO₄, O→by difference'
+      'Proximate: 105 °C/1 h, 925 °C/7 min, 750 °C open, by difference',
+      'Ultimate: tubes for CH, Kjeldahl for N, BaSO₄ for S, difference for O',
+      'Bad guys: O, N, S'
     ],
-    equations: '%C = <span class="v4-frac"><span>1200 &Delta;CO<sub>2</sub></span><span>44 W</span></span> &nbsp;|&nbsp; %H = <span class="v4-frac"><span>200 &Delta;H<sub>2</sub>O</span><span>18 W</span></span><br>%N = <span class="v4-frac"><span>1.4 V N</span><span>W</span></span> &nbsp;|&nbsp; %S = <span class="v4-frac"><span>3200 m</span><span>233 W</span></span>',
+    equations: 'FC = 100 &minus; (M + V + A)<br>%N = 1.4 V N / w &nbsp;|&nbsp; %S = 3200 a / 233 x',
     symbols: ['KOH absorbs CO₂ (12/44)', 'CaCl₂ absorbs H₂O (2/18)', 'W = Coal sample mass'],
     story: 'Walk up the heat staircase: 105 °C dries sweat (M), 750 °C burns to dust (A), 925 °C puffs out gas (V). In the train tube, coal puffs steam into CaCl₂ FIRST, then CO₂ into KOH!',
     drawSteps: ['1. Heat staircase: 105° → 750° → 925°C', '2. Tube train: Coal boat in furnace', '3. CaCl₂ U-tube (H₂O) → KOH bulbs (CO₂)'],
@@ -716,16 +700,13 @@ Object.assign(window.TRICKS, {
   18: {
     id: 18, subject: 'chem', code: 'Q18', refCode: 'C18',
     title: 'Thermal & Fluidized Bed Catalytic Cracking',
-    hook: 'R-CFCS',
+    hook: 'T-C, F-M',
     unpack: [
-      'R — Reactor (500 °C) cracks heavy oil into petrol vapours',
-      'C — Cyclone separator traps catalyst dust & sends it down',
-      'F — Fractionating column splits vapours (heavy oil recycles)',
-      'C — Cooler / condenser turns vapours to liquid',
-      'S — Stabilizer strips dissolved gases → pure gasoline (octane 80–85)',
-      'Side loop: Regenerator (600 °C) burns carbon off spent catalyst with air'
+      'Thermal: liquid 500/100/65–70, vapour 625/10/higher',
+      'Catalytic: Fixed 420–450 °C, 40%, 2–4% C; Moving: powder, cyclone, regenerator 600 °C',
+      'Exit path: F–C–S (Fractionator → Cooler → Stabilizer)'
     ],
-    equations: 'C<sub>10</sub>H<sub>22</sub> &rarr; C<sub>5</sub>H<sub>12</sub> + C<sub>5</sub>H<sub>10</sub> <small>(Heavy alkane &rarr; lighter alkane + alkene)</small>',
+    equations: 'C<sub>10</sub>H<sub>22</sub> &rarr; C<sub>5</sub>H<sub>12</sub> + C<sub>5</sub>H<sub>10</sub>',
     symbols: ['Al₂O₃ / Al₂(SiO₃)₃ = Catalyst', '500 °C Reactor; 600 °C Regenerator', 'Thermal: Liq 475–530° / Vap 600–650°'],
     story: 'A chef chops long spaghetti (heavy oil) in the Reactor, shakes off dust in the Cyclone, sorts plates in the Fractionator, chills in the Cooler, bottles pure petrol in the Stabilizer — while a side dishwasher (Regenerator) burns soot at 600 °C nonstop!',
     drawSteps: ['1. Two tall vessels (Reactor & Regenerator)', '2. Continuous catalyst loop between them', '3. Three boxes right: Fractionator, Cooler, Stabilizer'],
@@ -762,15 +743,14 @@ Object.assign(window.TRICKS, {
   19: {
     id: 19, subject: 'chem', code: 'Q19', refCode: 'C19',
     title: '4-Stroke IC Engine, Knocking, Octane & Cetane',
-    hook: 'SCPE; 100-0',
+    hook: '4S – K-C-E – 100/0',
     unpack: [
-      'S-C-P-E — Suction (inlet open ↓), Compression (both closed ↑), Power (spark ↓), Exhaust (exhaust open ↑)',
-      'Knocking — explosive pre-ignition of end gas (metallic ping, loss of power)',
-      'Anti-knock — TEL Pb(C₂H₅)₄ + ethylene dibromide C₂H₄Br₂ (banned leaded; now ethanol/MTBE)',
-      'Octane (Petrol) — Iso-octane = 100, n-Heptane = 0 (branched wins!)',
-      'Cetane (Diesel) — n-Hexadecane = 100, α-methylnaphthalene = 0 (straight wins!)'
+      'Four strokes (Suction, Compression, Power, Exhaust)',
+      'Knock definition, Causes (compression, chain, design), Effects P-V-D-C (power, vibration, damage, carbon)',
+      'Octane: iso 100 / heptane 0; TEL + EDB',
+      'Cetane: 100 / MN 0, >45'
     ],
-    equations: 'Octane = % iso-octane in matching iso-octane/n-heptane blend<br>Anti-knock: Pb(C<sub>2</sub>H<sub>5</sub>)<sub>4</sub> + C<sub>2</sub>H<sub>4</sub>Br<sub>2</sub> &rarr; volatile PbBr<sub>2</sub>&uarr;',
+    equations: 'Pb(C<sub>2</sub>H<sub>5</sub>)<sub>4</sub> &nbsp;|&nbsp; ON = % iso-octane',
     symbols: ['SI = Spark Ignition (Petrol)', 'CI = Compression Ignition (Diesel >45 Cetane)', 'C₂H₄Br₂ = Pb scavenger'],
     story: 'Remember the golden rule: “Petrol Likes Branches (iso-octane = 100), Diesel Likes Straight Lines (cetane = 100)!” And the piston dances S-C-P-E: sip, squeeze, spark-bang, spit out.',
     drawSteps: ['1. Four identical cylinder boxes', '2. Piston position (↓ ↑ ↓ ↑)', '3. Inlet/Exhaust valves + spark flame in Power'],
@@ -799,15 +779,12 @@ Object.assign(window.TRICKS, {
   20: {
     id: 20, subject: 'chem', code: 'Q20', refCode: 'C20',
     title: 'Lubricants: Functions & Classification',
-    hook: 'CASE; SSL',
+    hook: 'WC-EM-SC; S-S-L',
     unpack: [
-      'C — Cool moving metal surfaces',
-      'A — Anti-wear (reduces friction & repair cost)',
-      'S — Seal IC engine piston rings',
-      'E — Escape rust / prevents corrosion',
-      'SSL Classes: Solid (graphite, MoS₂), Semi-solid (grease), Liquid (vegetable, animal, mineral, blended, synthetic)'
+      'Functions: Wear, Coolant, Efficiency, Maintenance, Seal, Corrosion',
+      'Classes: Solid, Semi-solid, Liquid (V-A-M-B-S)'
     ],
-    equations: 'No equation &bull; Structure: Graphite &amp; MoS<sub>2</sub> slide in weak van der Waals layers',
+    equations: 'No equation',
     symbols: ['Grease = Oil + Ca/Na/Li/Al soap', 'Blended = Mineral + additives', 'MoS₂ = High-temp sandwich'],
     story: 'Think of a bike chain before a race: oil Cools, stops Anti-wear, Seals gaps, and lets it Escape rust. Pick Solid powder, thick Grease paste, or Liquid oil from a 3-branch tree.',
     drawSteps: ['1. Root box "Lubricants"', '2. Three branches: Solid, Semi-solid, Liquid', '3. Add examples below each branch'],
@@ -840,13 +817,13 @@ Object.assign(window.TRICKS, {
   21: {
     id: 21, subject: 'chem', code: 'Q21', refCode: 'C21',
     title: 'Mechanisms of Lubrication (Hydrodynamic, Boundary, EP)',
-    hook: 'HBE: float, carpet, armour',
+    hook: 'THICK-THIN-TOUGH',
     unpack: [
-      'H — Hydrodynamic (thick film): oil wedge floats shaft; light load, high speed, f = 0.001–0.03',
-      'B — Boundary (thin film): polar molecules stand like a carpet; high load, slow speed, f = 0.05–0.15',
-      'E — Extreme Pressure (EP): Cl, S, P additives react with hot metal → solid sacrificial armour'
+      'Thick: no contact, viscosity, watches/guns/sewing',
+      'Thin: high load, adsorbed, oiliness, soap',
+      'Tough: high P + speed, Cl-S-P additives, high m.p. film'
     ],
-    equations: 'Fe + Cl<sub>2</sub> &rarr; FeCl<sub>2</sub> &nbsp;|&nbsp; Fe + S &rarr; FeS <small>(Solid EP protective film)</small>',
+    equations: 'Fe + Cl<sub>2</sub> &rarr; FeCl<sub>2</sub> &nbsp;|&nbsp; Fe + S &rarr; FeS',
     symbols: ['f = Coefficient of friction', 'EP additives = Chlorinated, sulphurised, phosphated', 'Polar = −COOH / −OH head'],
     story: 'Three ways to slide across metal: hydroplane on a thick wavy river (Hydrodynamic), tiptoe on a hairy lollipop carpet (Boundary), or strap on iron-sulphide battle armour when loads turn scorching hot (EP)!',
     drawSteps: ['1. Pair 1: thick wavy oil film', '2. Pair 2: polar lollipop carpet molecules', '3. Pair 3: solid black EP armour layer'],
@@ -877,16 +854,15 @@ Object.assign(window.TRICKS, {
   22: {
     id: 22, subject: 'chem', code: 'Q22', refCode: 'C22',
     title: 'Properties of Lubricating Oils',
-    hook: 'V-FCCAD',
+    hook: 'V-F-C-C-N',
     unpack: [
-      'V — Viscosity & Viscosity Index (VI) should be HIGH',
-      'F — Flash & Fire point (Pensky-Martens closed cup) should be HIGH',
-      'C — Cloud & Pour point (ice jacket tube) should be LOW',
-      'C — Carbon residue (Conradson) should be LOW',
-      'A — Aniline point (aromatic content indicator) should be HIGH',
-      'D — Drop point & consistency (grease)'
+      'Viscosity / VI',
+      'Flash (momentary) & Fire (5 s); Abel: Cup–Bath–Stirrer–Screws, 1 °C/min',
+      'Carbon: Conradson 3 crucibles, 10–5–15 min',
+      'Cloud (hazy) / Pour (stops), ice + salt',
+      'Neutralisation number'
     ],
-    equations: 'VI = <span class="v4-frac"><span>(L &minus; U) &times; 100</span><span>L &minus; H</span></span> &nbsp;|&nbsp; %Carbon = <span class="v4-frac"><span>residue &times; 100</span><span>oil sample</span></span>',
+    equations: '%C = residue &times; 100 / oil',
     symbols: ['L = Low-VI ref oil (0 VI)', 'H = High-VI ref oil (100 VI)', 'U = Test oil viscosity at 100 °F'],
     story: 'Good oil passes 3 mini-labs: a closed cup with a matchstick flame (Flash/Fire), a test tube chilled inside ice (Cloud/Pour), and a drip cup with a bottom hole (Viscosity).',
     drawSteps: ['1. Closed cup with flame (Pensky-Martens)', '2. Tube inside ice jacket (Cloud/Pour)', '3. Cup with orifice (Viscosity)'],

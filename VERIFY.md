@@ -54,3 +54,25 @@ Per Prompt v3 B1, every trick card hook and equation was cross-checked against t
     - Prompt v3 writes `dVo = 2(1 + ν)(dR/R)(Vs/4)` while `QB2-Q3` writes `(1 + ν)KεVs/2`. Since `dR/R = Kε`, both expressions are algebraically identical (`2/4 = 1/2`).
 16. **M3.22 (`Stroboscope` — Multi-image harmonic notation):**
     - Prompt v3 writes `n = f₁ f_m (m − 1) / (f₁ − f_m)` where `f_m` equals `f₂` in `QB3-Q22` (the lower flash frequency producing a single stationary mark at the `m`-th step).
+
+---
+
+## Prompt v5 Class-Notes Merge Verification (`ilovepdf_merged.pdf`, 114 Scanned Pages)
+
+All 9 `CHECK` items identified in the handwritten class notes were corrected inside `data/q01.js`–`q22.js` and logged below per Prompt v5 Rule A3.4:
+
+| # | Question | Notes Say | Corrected Value Used in App | Reason |
+|---|---|---|---|---|
+| 17 | **Q2** | Zeolite removes hardness *"completely"* | **"down to about 10 ppm"** | Small residual hardness remains |
+| 18 | **Q4** | `CaSO4`: `13.6 × 13.6/100` | **`13.6 × 100/136 = 10`** | Standard `CaCO3` equivalent conversion factor (answer `10` is correct) |
+| 19 | **Q4** | `FeSO4·7H2O` factor `100/274` | **`100/278`** | Molar mass of `FeSO4·7H2O` is `278` g/mol |
+| 20 | **Q6** | Carbonate conditioning gives *"sodium carbonate"* | **`calcium carbonate` sludge (`CaCO3↓`)** | `CaSO4 + Na2CO3 → CaCO3↓ + Na2SO4` |
+| 21 | **Q8** | *"decarbonisation of steel"* | **`decarburisation of steel`** | Carbon is removed as `CH4` at high temperature |
+| 22 | **Q16** | Bomb readings *"every 10 min"* | **about every minute (or half minute)** | Maximum temperature rise would be missed at 10-min intervals |
+| 23 | **Q17** | Volatile matter: *"95–120 °C, 45 min"* | **`925 ± 20 °C, 7 min`** | Standard proximate method; 95–120 °C cannot drive off volatile matter |
+| 24 | **Q19** | Compressed air *"290–340/360 °C"* | Kept verbatim with note: **many books quote ~500 °C or more** | Textbooks differ; confirm preferred figure with faculty |
+| 25 | **Q22** | *Abel's apparatus* for lubricating oil | Kept as taught + note: **Pensky-Martens is usual** | Abel's is normally used for lower flash-point fuels |
+
+- **Diagrams byte-identity:** All `27/27` `diagrams` blocks in `data/q01.js`–`q27.js` and all `71/71` `drawSvg` blocks in `data/tricks.js` verified **100% byte-identical** to `backup/v4.1.0-pre-v5/data/`.
+- **Untouched questions:** `Q7, Q23, Q24, Q25, Q26, Q27` verified **100% byte-identical** to backup.
+- **Untouched subject:** All 44 `data/me/*.js` files untouched.
