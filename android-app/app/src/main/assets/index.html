@@ -118,14 +118,19 @@
     <div class="modal-head">
       <strong id="zoomTitle">Diagram Preview</strong>
       <div class="zoom-controls">
+        <button class="action-btn zoom-step-btn" onclick="window.adjustDiagramZoom(-0.4)" aria-label="Zoom out" title="Zoom Out">&#8722;</button>
+        <button class="action-btn zoom-scale-pill" id="zoomScaleBtn" onclick="window.resetDiagramZoom()" title="Tap to reset zoom">100%</button>
+        <button class="action-btn zoom-step-btn" onclick="window.adjustDiagramZoom(0.4)" aria-label="Zoom in" title="Zoom In">+</button>
         <button class="action-btn" id="zoomModeBtn" onclick="window.toggleZoomSketch()">Exam Sketch</button>
+        <button class="action-btn v4-diag-mode-btn" id="zoomThemeBtn" onclick="window.v4ToggleDiagramMode && window.v4ToggleDiagramMode()">Paper Mode</button>
         <button class="action-btn" id="zoomLabelBtn" onclick="window.toggleZoomLabels()">Hide Labels</button>
         <button class="action-btn" id="zoomAnimBtn" onclick="window.toggleFlowPause()">Pause Flow</button>
         <button class="action-btn" onclick="window.downloadZoomPng()">Download PNG</button>
         <button class="modal-close" onclick="window.closeModal('zoomModal')">&#10005; Close</button>
       </div>
     </div>
-    <div id="zoomBody" class="svg-stage"></div>
+    <p class="zoom-gesture-hint">Pinch with 2 fingers, double-tap, or use &#8722; / + to zoom (up to 400%) &amp; drag to pan.</p>
+    <div id="zoomBody" class="svg-stage zoom-stage-pan"></div>
     <p class="diagram-cap" id="zoomCap"></p>
   </div>
 </div>

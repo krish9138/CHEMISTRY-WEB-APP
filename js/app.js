@@ -1201,12 +1201,87 @@
     const key = `${domId(qId)}-${idx}`;
     zoomState = {
       qId, diagIdx: idx,
+      scale: 1,
       sketch: document.getElementById(`tab-sk-${key}`)?.classList.contains('active') || false,
       hideLabels: document.getElementById(`stage-${key}`)?.classList.contains('labels-hidden') || false
     };
     renderZoomModal();
     document.getElementById('zoomModal').classList.add('open');
+    syncScrollLock();
   };
+
+  function applyZoomScale(scale) {
+    const clamped = Math.min(4, Math.max(1, Number((scale || 1).toFixed(2))));
+    zoomState.scale = clamped;
+    const body = document.getElementById('zoomBody');
+    const svg = body && body.querySelector('svg');
+    if (svg) {
+      svg.style.width = `${Math.round(clamped * 100)}%`;
+      svg.style.maxWidth = 'none';
+      svg.style.height = 'auto';
+    }
+    if (body) body.classList.toggle('is-zoomed', clamped > 1.01);
+    const pill = document.getElementById('zoomScaleBtn');
+    if (pill) pill.textContent = `${Math.round(clamped * 100)}%`;
+  }
+
+  window.adjustDiagramZoom = function (delta) {
+    applyZoomScale((zoomState.scale || 1) + delta);
+  };
+
+  window.resetDiagramZoom = function () {
+    applyZoomScale(1);
+    const body = document.getElementById('zoomBody');
+    if (body) { body.scrollLeft = 0; body.scrollTop = 0; }
+  };
+
+  let zoomGesturesBound = false;
+  function bindZoomGestures(body) {
+    if (!body || zoomGesturesBound) return;
+    zoomGesturesBound = true;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let lastTapTime = 0;
+
+    const getDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+    body.addEventListener('touchstart', ev => {
+      if (ev.touches.length === 2) {
+        pinchStartDist = getDist(ev.touches[0], ev.touches[1]);
+        pinchStartScale = zoomState.scale || 1;
+      } else if (ev.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          ev.preventDefault();
+          applyZoomScale((zoomState.scale || 1) > 1.2 ? 1 : 2.2);
+        }
+        lastTapTime = now;
+      }
+    }, { passive: false });
+
+    body.addEventListener('touchmove', ev => {
+      if (ev.touches.length === 2 && pinchStartDist > 10) {
+        ev.preventDefault();
+        const nextScale = pinchStartScale * (getDist(ev.touches[0], ev.touches[1]) / pinchStartDist);
+        applyZoomScale(nextScale);
+      }
+    }, { passive: false });
+
+    body.addEventListener('touchend', ev => {
+      if (ev.touches.length < 2) pinchStartDist = 0;
+    }, { passive: true });
+
+    body.addEventListener('dblclick', () => {
+      applyZoomScale((zoomState.scale || 1) > 1.2 ? 1 : 2.2);
+    });
+
+    body.addEventListener('wheel', ev => {
+      if (ev.ctrlKey || ev.metaKey) {
+        ev.preventDefault();
+        applyZoomScale((zoomState.scale || 1) + (ev.deltaY < 0 ? 0.25 : -0.25));
+      }
+    }, { passive: false });
+  }
 
   function renderZoomModal() {
     const item = qsAll().find(q => q.id === zoomState.qId);
@@ -1215,6 +1290,8 @@
     const body = document.getElementById('zoomBody');
     body.innerHTML = zoomState.sketch ? (d.examSketch || d.svg) : d.svg;
     body.classList.toggle('labels-hidden', zoomState.hideLabels);
+    bindZoomGestures(body);
+    applyZoomScale(zoomState.scale || 1);
     body.onclick = function (ev) {
       if (body.classList.contains('labels-hidden')) {
         const lbl = ev.target.closest ? ev.target.closest('.svg-label-item') : null;

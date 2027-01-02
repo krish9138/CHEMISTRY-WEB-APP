@@ -14,14 +14,15 @@ const root = path.resolve(__dirname, '..');
 const distDir = path.join(root, 'dist');
 const androidAssetsDir = path.join(root, 'android-app', 'app', 'src', 'main', 'assets');
 
-const APP_VERSION = '4.0.0';
+const APP_VERSION = '4.0.1';
 const WHATS_NEW = [
+  'Fixed pinch-to-zoom on answers, tables & diagrams in Android APK and mobile browser',
+  'Added interactive Diagram Zoom controls (−, 100%, +, double-tap & 2-finger pinch up to 400%)',
   'Gold HUD redesign with offline Orbitron, Rajdhani & Inter fonts',
   '3 themes: Gold HUD (default), Clean Light & Sepia',
   '71-card Trick Column (HOOK, UNPACK, EQUATIONS, animated DRAW, TEST ME)',
   '1 / 3 / 7 / 15-day spaced revision for tricks + real study-day streak',
   'Blueprint (dark) & Paper (white) diagram modes + Focus Reading toggle',
-  'Content-hash auto-updating PWA with "New update available" banner',
   'All 71 answers, equations, IDs & saved progress 100% preserved'
 ];
 

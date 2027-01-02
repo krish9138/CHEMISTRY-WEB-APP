@@ -1,4 +1,4 @@
-const CACHE = 'study-c52d447fbc1b';
+const CACHE = 'study-b49ce94897eb';
 const FILES = [
   "./",
   "./assets/apple-touch-icon.png",

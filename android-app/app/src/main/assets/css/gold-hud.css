@@ -1202,6 +1202,61 @@ body.v4-diagram-paper .diagram-cap { color: #334155; }
   border: 1px solid var(--warn);
   min-height: 36px;
 }
+
+/* Interactive Diagram Zoom Modal (Pinch + Buttons + Pan) */
+.modal-zoom {
+  width: min(96vw, 1120px) !important;
+  max-height: 94vh !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zoom-controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.zoom-step-btn {
+  min-width: 40px;
+  padding: 4px 10px !important;
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+}
+.zoom-scale-pill {
+  min-width: 62px;
+  font-family: 'Orbitron', system-ui, sans-serif;
+  font-size: 0.78rem !important;
+  color: var(--gold) !important;
+}
+.zoom-gesture-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}
+.zoom-stage-pan {
+  flex: 1;
+  min-height: 260px;
+  max-height: 70vh;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  padding: 10px;
+  cursor: zoom-in;
+  text-align: left;
+}
+.zoom-stage-pan.is-zoomed {
+  cursor: grab;
+}
+.zoom-stage-pan svg {
+  display: block;
+  margin: 0 auto;
+  height: auto;
+  transform-origin: top left;
+}
 .v4-seg-group {
   display: flex;
   gap: 6px;

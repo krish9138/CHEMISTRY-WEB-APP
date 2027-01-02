@@ -80,13 +80,13 @@ jobs:
           if gh release view apk-latest >/dev/null 2>&1; then
             gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
             gh release edit apk-latest \
-              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.0 Gold HUD)" \
-              --notes "Auto-built offline Android APK (v4.0.0) with Gold HUD redesign, offline Orbitron/Rajdhani/Inter fonts, 71-card Trick Column (HOOK, UNPACK, EQUATIONS, animated DRAW, TEST ME + 1/3/7/15d SRS), Blueprint/Paper diagrams, Focus Reading, and content-hash auto-updating PWA."
+              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.1 Zoom Fix)" \
+              --notes "Auto-built offline Android APK (v4.0.1): Fixed pinch-to-zoom on answers, equations, tables & diagrams, plus interactive Diagram Zoom modal (− / 100% / + / double-tap / 2-finger pinch up to 400% & drag to pan)."
           else
             gh release create apk-latest build-apk/SH1222-Chemistry.apk \
               --target "${{ github.sha }}" \
-              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.0 Gold HUD)" \
-              --notes "Auto-built offline Android APK (v4.0.0) with Gold HUD redesign, offline Orbitron/Rajdhani/Inter fonts, 71-card Trick Column (HOOK, UNPACK, EQUATIONS, animated DRAW, TEST ME + 1/3/7/15d SRS), Blueprint/Paper diagrams, Focus Reading, and content-hash auto-updating PWA."
+              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.1 Zoom Fix)" \
+              --notes "Auto-built offline Android APK (v4.0.1): Fixed pinch-to-zoom on answers, equations, tables & diagrams, plus interactive Diagram Zoom modal (− / 100% / + / double-tap / 2-finger pinch up to 400% & drag to pan)."
           fi
 
   deploy_pages:

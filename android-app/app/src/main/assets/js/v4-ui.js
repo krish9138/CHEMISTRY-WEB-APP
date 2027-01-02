@@ -551,7 +551,7 @@
 
       <div class="v4-trick-step v4-step-4">
         <div class="v4-trick-kicker"><span class="v4-step-hex">4</span> DRAW (Stroke Sketch)</div>
-        <div class="v4-draw-stage" id="v4TrickDrawStage">${t.drawSvg}</div>
+        <div class="v4-draw-stage" id="v4TrickDrawStage" style="cursor:zoom-in;" title="Tap to zoom diagram" onclick="window.openDiagramZoom && window.openDiagramZoom(${arg}, 0)">${t.drawSvg}</div>
         <div class="v4-draw-caption" id="v4TrickDrawCap">${t.drawSteps[0]}</div>
         <div class="v4-draw-controls">
           <button onclick="window.v4TrickDrawPlay()">&#9654; Play</button>

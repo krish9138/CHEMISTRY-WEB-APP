@@ -122,10 +122,10 @@ class MainActivity : AppCompatActivity() {
             domStorageEnabled = true
             allowFileAccess = false
             allowContentAccess = true
-            // Keep pinch-zoom disabled on page body so vertical touch scrolling stays buttery smooth
-            // (Users have A-/A/A+ text scaling and the full-screen Diagram Zoom modal.)
-            setSupportZoom(false)
-            builtInZoomControls = false
+            // Enable smooth native pinch-to-zoom for answers, equations, tables & diagrams
+            // while hiding the old floating +/- overlay buttons.
+            setSupportZoom(true)
+            builtInZoomControls = true
             displayZoomControls = false
             useWideViewPort = true
             loadWithOverviewMode = true
