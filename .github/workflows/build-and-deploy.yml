@@ -5,11 +5,6 @@ on:
     branches: ["main", "master"]
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
   group: "pages-and-apk"
   cancel-in-progress: false
@@ -17,6 +12,8 @@ concurrency:
 jobs:
   build_apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout repository
@@ -91,6 +88,10 @@ jobs:
 
   deploy_pages:
     needs: build_apk
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -99,6 +100,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate fresh content-hash sw.js & version.js
+        run: node tools/build.js
 
       - name: Download built APK artifact
         uses: actions/download-artifact@v4
