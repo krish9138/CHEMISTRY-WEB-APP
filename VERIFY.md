@@ -39,3 +39,18 @@ Per ME1308 rules and Case Study Section 4, doubtful or convention-sensitive poin
 12. **QB3-Q12 — Displacer Density Note:**
     - Displacer force `F = W − ρ·g·A·L` directly tracks liquid density `ρ` and submerged length `L`; load cells measure total tank mass directly without liquid contact, so density only enters when converting mass to level `h = m / (ρ·A)`.
 
+
+---
+
+## Prompt v3 Trick Column Cross-Check Log
+
+Per Prompt v3 B1, every trick card hook and equation was cross-checked against the full answer and logged here without altering any existing answer file:
+
+13. **C23 (`PRODUCTIVELY` — E-factor wording):**
+    - Prompt v3 expands `E` as `E-factor: maximise feed in product`. Standard green-chemistry definition is `E-factor = kg waste / kg product` (so **minimizing** E-factor maximizes feed incorporated into product). Both clarified in `data/tricks.js` card `23`.
+14. **C17 (`MVAF; CHNSO` — Combustion tube train order):**
+    - Confirmed order is `Coal boat (O₂) → anhydrous CaCl₂ U-tube (absorbs H₂O) → KOH bulbs (absorbs CO₂)` so moisture is removed before CO₂ is weighed.
+15. **M2.3 (`SG Load Cell` — Equivalent sensitivity expressions):**
+    - Prompt v3 writes `dVo = 2(1 + ν)(dR/R)(Vs/4)` while `QB2-Q3` writes `(1 + ν)KεVs/2`. Since `dR/R = Kε`, both expressions are algebraically identical (`2/4 = 1/2`).
+16. **M3.22 (`Stroboscope` — Multi-image harmonic notation):**
+    - Prompt v3 writes `n = f₁ f_m (m − 1) / (f₁ − f_m)` where `f_m` equals `f₂` in `QB3-Q22` (the lower flash frequency producing a single stationary mark at the `m`-th step).

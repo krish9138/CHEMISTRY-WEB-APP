@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "SH1222 Chemistry & ME1308 Mechanical Measurements — Study Portal",
-  "short_name": "SH1222 & ME1308",
-  "description": "Offline B.Tech study portal (GCOEA): SH1222 Engineering Chemistry (27 answers, 36 SVGs) & ME1308 Mechanical Measurements (44 answers, 44 SVGs), flashcards, calculators, quizzes & mock exams.",
-  "start_url": "./index.html",
+  "name": "SH1222 & ME1308 — Gold HUD Study Portal",
+  "short_name": "Study HUD",
+  "description": "Offline B.Tech study portal (GCOEA): SH1222 Engineering Chemistry (27 Qs) & ME1308 Mechanical Measurements (44 Qs) with Gold HUD theme, Trick Column, animated diagrams, spaced revision & auto-updating PWA.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f1f5f9",
-  "theme_color": "#0284C7",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
   "categories": ["education", "books", "utilities"],
   "icons": [
     {

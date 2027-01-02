@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>SH1222 Chemistry &amp; ME1308 Mechanical Measurements — Study Portal</title>
 <meta name="description" content="Offline-ready B.Tech study portal &amp; mobile app (GCOEA): SH1222 Engineering Chemistry (27 Qs, 36 SVGs) and ME1308 Mechanical Measurements (44 Qs, 44 SVGs), flashcards, calculators &amp; mock exams.">
-<meta name="theme-color" content="#0284C7">
+<meta name="theme-color" content="#0A0A0A">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="SH1222 &amp; ME1308">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Study HUD">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/gold-hud.css">
 </head>
-<body class="theme-light" data-unit="Unit 1">
+<body class="v4-theme-gold theme-dark" data-unit="Unit 1">
 
 <div class="overlay" id="overlay" onclick="window.toggleSidebar(false)"></div>
 
@@ -80,10 +81,12 @@
       <div class="topbar-left">
         <button class="action-btn" onclick="window.showDashboard()">&#127968; Home</button>
         <button class="action-btn me-tricks-btn" id="meTricksBtn" onclick="window.toggleTricksMode()" title="Quick Revision: Tricks Only">&#9889; Tricks Only</button>
+        <button class="action-btn" onclick="window.v4OpenAllTricks()" title="Open searchable All Tricks deck">&#9670; All Tricks</button>
         <button class="action-btn" id="recallBtn" onclick="window.toggleRecallMode()">&#129504; Recall</button>
         <button class="action-btn" onclick="window.openFormulaModal('formulas')">&#128208; Formulas</button>
         <button class="action-btn" onclick="window.openFlashcardsModal()">&#127183; Flashcards</button>
         <button class="action-btn" onclick="window.openQuizModal()">&#128221; Quiz</button>
+        <button class="action-btn" onclick="window.v4OpenSettings()">&#9881; Settings</button>
         <button class="action-btn" id="mobileAppBtn" onclick="window.openAppModal()">&#128241; App / Link</button>
       </div>
       <div class="topbar-actions">
@@ -303,6 +306,9 @@
 <script src="data/me/qb3-20.js"></script>
 <script src="data/me/qb3-21.js"></script>
 <script src="data/me/qb3-22.js"></script>
+<script src="js/version.js"></script>
+<script src="data/tricks.js"></script>
 <script src="js/app.js"></script>
+<script src="js/v4-ui.js"></script>
 </body>
 </html>

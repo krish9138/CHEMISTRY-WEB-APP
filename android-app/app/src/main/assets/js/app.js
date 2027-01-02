@@ -211,9 +211,11 @@
     document.body.classList.toggle('me-subject', isMe);
     document.title = c.docTitle;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', c.themeColor);
-    if (window.AndroidBridge && window.AndroidBridge.setThemeColor) {
-      try { window.AndroidBridge.setThemeColor(c.themeColor); } catch (e) {}
+    if (!document.body.classList.contains('v4-theme-gold') && !document.body.classList.contains('v4-theme-sepia') && !document.body.classList.contains('v4-theme-light')) {
+      if (metaTheme) metaTheme.setAttribute('content', c.themeColor);
+      if (window.AndroidBridge && window.AndroidBridge.setThemeColor) {
+        try { window.AndroidBridge.setThemeColor(c.themeColor); } catch (e) {}
+      }
     }
 
     document.querySelectorAll('.me-switch-btn').forEach(btn => {
@@ -1803,7 +1805,7 @@
 
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape') {
-      ['searchModal', 'zoomModal', 'formulaModal', 'flashModal', 'quizModal', 'mockModal', 'backupModal', 'appModal'].forEach(id => window.closeModal(id));
+      ['v4SettingsModal', 'searchModal', 'zoomModal', 'formulaModal', 'flashModal', 'quizModal', 'mockModal', 'backupModal', 'appModal'].forEach(id => window.closeModal(id));
       return;
     }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
@@ -1947,9 +1949,11 @@
   };
 
   function registerOfflineServiceWorker() {
+    // Service worker registration with updateViaCache:'none' + update banner is owned by js/v4-ui.js
+    if (window.__v4OwnsSW) return;
     try {
       if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol || '')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
       }
     } catch (e) {}
   }

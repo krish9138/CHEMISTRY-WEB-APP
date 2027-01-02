@@ -70,11 +70,11 @@ class MainActivity : AppCompatActivity() {
 
         // Android 15 (targetSdk 35) safe edge-to-edge handling with explicit system bar & IME insets
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        val initialBarColor = Color.parseColor("#0284C7")
+        val initialBarColor = Color.parseColor("#0A0A0A")
         @Suppress("DEPRECATION")
         window.statusBarColor = initialBarColor
         @Suppress("DEPRECATION")
-        window.navigationBarColor = Color.parseColor("#0f172a")
+        window.navigationBarColor = Color.parseColor("#0A0A0A")
 
         rootLayout = FrameLayout(this).apply {
             setBackgroundColor(initialBarColor)
