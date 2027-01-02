@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "SH1222 & ME1308 — Gold HUD Study Portal",
-  "short_name": "Study HUD",
-  "description": "Offline B.Tech study portal (GCOEA): SH1222 Engineering Chemistry (27 Qs) & ME1308 Mechanical Measurements (44 Qs) with Gold HUD theme, Trick Column, animated diagrams, spaced revision & auto-updating PWA.",
+  "name": "Private Study Vault — SH1222 & ME1308",
+  "short_name": "Study Vault",
+  "description": "Owner-only protected study portal (SH1222 Engineering Chemistry & ME1308 Mechanical Measurements) secured by Cloudflare Access.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

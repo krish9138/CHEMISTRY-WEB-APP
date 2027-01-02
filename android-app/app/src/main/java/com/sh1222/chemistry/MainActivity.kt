@@ -13,8 +13,10 @@ import android.print.PrintAttributes
 import android.print.PrintManager
 import android.provider.MediaStore
 import android.util.Base64
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -23,11 +25,17 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.biometric.BiometricManager
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -39,8 +47,13 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var rootLayout: FrameLayout
     private lateinit var webView: WebView
+    private lateinit var lockOverlay: LinearLayout
+    private lateinit var lockStatusText: TextView
     private var filePathCallback: ValueCallback<Array<Uri>>? = null
     private var pendingBytes: ByteArray? = null
+    private var isUnlocked: Boolean = false
+    private var backgroundedAtMs: Long = 0L
+    private val relockTimeoutMs: Long = 5 * 60 * 1000L // 5 min background auto-lock
 
     private val fileChooserLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -67,6 +80,12 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Block screenshots and app-switcher preview thumbnails of private study material
+        window.setFlags(
+            WindowManager.LayoutParams.FLAG_SECURE,
+            WindowManager.LayoutParams.FLAG_SECURE
+        )
 
         // Android 15 (targetSdk 35) safe edge-to-edge handling with explicit system bar & IME insets
         WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -96,6 +115,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         rootLayout.addView(webView)
+        lockOverlay = buildNativeLockOverlay()
+        rootLayout.addView(lockOverlay)
         setContentView(rootLayout)
 
         // Apply crisp system bar, notch/cutout & keyboard padding so content never slides under bars
@@ -134,6 +155,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         webView.addJavascriptInterface(AndroidBridge(), "AndroidBridge")
+        webView.addJavascriptInterface(AndroidVaultBridge(), "AndroidVaultBridge")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldInterceptRequest(
@@ -210,6 +232,128 @@ class MainActivity : AppCompatActivity() {
             webView.restoreState(savedInstanceState)
         } else {
             webView.loadUrl("https://appassets.androidplatform.net/assets/index.html")
+        }
+
+        // Gate access with native Android OS BiometricPrompt / Device Credential
+        lockVault(autoPrompt = true)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        backgroundedAtMs = System.currentTimeMillis()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (isUnlocked && backgroundedAtMs > 0L &&
+            System.currentTimeMillis() - backgroundedAtMs >= relockTimeoutMs
+        ) {
+            lockVault(autoPrompt = true)
+        }
+    }
+
+    private fun buildNativeLockOverlay(): LinearLayout {
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(Color.parseColor("#0A0A0A"))
+            setPadding(64, 64, 64, 64)
+            isClickable = true
+            isFocusable = true
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+
+            addView(TextView(context).apply {
+                text = "PRIVATE STUDY VAULT"
+                textSize = 20f
+                setTextColor(Color.parseColor("#FFC400"))
+                gravity = Gravity.CENTER
+            })
+            addView(TextView(context).apply {
+                text = "AUTHORIZED OWNER ACCESS ONLY"
+                textSize = 12f
+                setTextColor(Color.parseColor("#38BDF8"))
+                gravity = Gravity.CENTER
+                setPadding(0, 12, 0, 36)
+            })
+            lockStatusText = TextView(context).apply {
+                text = "Verify with fingerprint, face, or device PIN to unlock."
+                textSize = 14f
+                setTextColor(Color.parseColor("#CBD5E1"))
+                gravity = Gravity.CENTER
+                setPadding(0, 0, 0, 42)
+            }
+            addView(lockStatusText)
+            addView(Button(context).apply {
+                text = "Unlock with Biometrics / PIN"
+                setBackgroundColor(Color.parseColor("#FFC400"))
+                setTextColor(Color.parseColor("#0A0A0A"))
+                setOnClickListener { promptDeviceAuth() }
+            })
+        }
+    }
+
+    private fun lockVault(autoPrompt: Boolean) {
+        isUnlocked = false
+        webView.visibility = View.INVISIBLE
+        lockOverlay.visibility = View.VISIBLE
+        if (autoPrompt) promptDeviceAuth()
+    }
+
+    private fun unlockVault() {
+        isUnlocked = true
+        backgroundedAtMs = 0L
+        lockOverlay.visibility = View.GONE
+        webView.visibility = View.VISIBLE
+    }
+
+    private fun promptDeviceAuth() {
+        val authenticators =
+            BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        val bm = BiometricManager.from(this)
+        when (bm.canAuthenticate(authenticators)) {
+            BiometricManager.BIOMETRIC_SUCCESS -> {
+                val executor = ContextCompat.getMainExecutor(this)
+                val prompt = BiometricPrompt(
+                    this,
+                    executor,
+                    object : BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                            unlockVault()
+                        }
+
+                        override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
+                            lockStatusText.text = "Authentication required: $errString"
+                        }
+
+                        override fun onAuthenticationFailed() {
+                            lockStatusText.text = "Verification failed. Try again."
+                        }
+                    }
+                )
+                val info = BiometricPrompt.PromptInfo.Builder()
+                    .setTitle("Private Study Vault")
+                    .setSubtitle("Owner verification required")
+                    .setAllowedAuthenticators(authenticators)
+                    .build()
+                prompt.authenticate(info)
+            }
+            BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED -> {
+                lockStatusText.text = "No screen lock or biometric enrolled. Enable PIN/fingerprint in Android Settings."
+            }
+            else -> {
+                lockStatusText.text = "Device authentication unavailable. Enable a secure screen lock in Android Settings."
+            }
+        }
+    }
+
+    inner class AndroidVaultBridge {
+        @JavascriptInterface
+        fun lockNow() {
+            runOnUiThread { lockVault(autoPrompt = false) }
         }
     }
 

@@ -77,13 +77,13 @@ jobs:
           if gh release view apk-latest >/dev/null 2>&1; then
             gh release upload apk-latest build-apk/SH1222-Chemistry.apk --clobber
             gh release edit apk-latest \
-              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.1 Zoom Fix)" \
-              --notes "Auto-built offline Android APK (v4.0.1): Fixed pinch-to-zoom on answers, equations, tables & diagrams, plus interactive Diagram Zoom modal (− / 100% / + / double-tap / 2-finger pinch up to 400% & drag to pan)."
+              --title "SH1222 & ME1308 Study Vault Android APK (v4.1.0 Security 2.0)" \
+              --notes "Auto-built Android APK (v4.1.0): Native OS BiometricPrompt lock (Fingerprint/Face/PIN), FLAG_SECURE screenshot protection, allowBackup=false, pinch-to-zoom fix, Gold HUD & 71 trick cards."
           else
             gh release create apk-latest build-apk/SH1222-Chemistry.apk \
               --target "${{ github.sha }}" \
-              --title "SH1222 & ME1308 Study Portal Android APK (v4.0.1 Zoom Fix)" \
-              --notes "Auto-built offline Android APK (v4.0.1): Fixed pinch-to-zoom on answers, equations, tables & diagrams, plus interactive Diagram Zoom modal (− / 100% / + / double-tap / 2-finger pinch up to 400% & drag to pan)."
+              --title "SH1222 & ME1308 Study Vault Android APK (v4.1.0 Security 2.0)" \
+              --notes "Auto-built Android APK (v4.1.0): Native OS BiometricPrompt lock (Fingerprint/Face/PIN), FLAG_SECURE screenshot protection, allowBackup=false, pinch-to-zoom fix, Gold HUD & 71 trick cards."
           fi
 
   deploy_pages:

@@ -1,0 +1,39 @@
+name: Deploy Protected Cloudflare Worker (Manual)
+
+# Security System 2.0: Manual dispatch only so nothing changes live without explicit owner approval.
+# Required GitHub Repository Secrets:
+#   - CLOUDFLARE_API_TOKEN  (Workers Edit permission scoped to your account)
+#   - CLOUDFLARE_ACCOUNT_ID (Your Cloudflare Account ID)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy_worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate study content & build assets + fail-closed sw.js
+        run: |
+          node tools/validate.js
+          node tools/validate_me.js
+          node tools/validate_tricks.js
+          node tools/build.js
+
+      - name: Install Cloudflare cf CLI
+        run: npm install --global cf
+
+      - name: Deploy protected Worker sh1222-chemistry
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: cf deploy
